@@ -78,7 +78,7 @@ code { background: rgb(20 28 74 / .1); padding: .1em .35em; border-radius: 3px; 
 .isik { position: absolute; left: var(--x, -99rem); top: var(--y, 0); width: var(--cap); height: var(--cap); margin: calc(var(--cap) / -2) 0 0 calc(var(--cap) / -2); border-radius: 50%; opacity: 0; transition: opacity .3s ease-out; pointer-events: none; mix-blend-mode: screen; }
 .lamba { --cap: clamp(16rem, 34vw, 38rem); background: radial-gradient(circle, rgb(255 240 200 / .95) 0, rgb(255 214 110 / .5) 6%, rgb(255 200 90 / .17) 22%, transparent 62%); }
 .yandi .lamba { opacity: 1; transition-duration: .08s; }
-.karsi { --cap: clamp(3.2rem, 6vw, 6.4rem); background: radial-gradient(circle, #fff 0 4%, rgb(255 236 180 / .9) 8%, rgb(255 210 90 / .28) 28%, transparent 64%); }
+.karsi { --cap: clamp(4.6rem, 8.5vw, 8.5rem); background: radial-gradient(circle, #fff 0 5%, rgb(255 238 190 / .95) 9%, rgb(255 210 90 / .38) 26%, transparent 64%); }
 .cevapli .karsi { opacity: 1; transition-duration: .08s; }
 .acilis-yazi { padding: 7rem var(--kenar) clamp(2.2rem, 5vw, 4.2rem); max-width: 62rem; }
 .acilis h1 { color: var(--lamba); font-size: clamp(3.6rem, 7.5vw, 7.6rem); line-height: 1.12; margin-left: -.02em; }
@@ -93,7 +93,7 @@ code { background: rgb(20 28 74 / .1); padding: .1em .35em; border-radius: 3px; 
 .isaret::after { content: ''; position: absolute; left: 100%; top: calc(100% + 1px); width: clamp(3.6rem, 5vw, 5.4rem); height: 2px; background: linear-gradient(90deg, var(--lamba), rgb(255 210 90 / 0)); transform-origin: 0 0; transform: rotate(38deg); }
 .isaret:hover { color: var(--lamba); }
 .isaret[disabled] { cursor: default; color: var(--ay2); }
-.cevap { position: absolute; left: var(--kx, 38%); top: var(--ky, 45%); transform: translate(-50%, -4.4rem); max-width: min(22rem, 70vw); text-align: center; font-weight: 600; line-height: 1.3; opacity: 0; transition: opacity .5s; text-shadow: 0 1px 14px rgb(15 24 66 / .95); }
+.cevap { position: absolute; left: var(--kx, 38%); top: var(--ky, 45%); transform: translate(-50%, -7.2rem); max-width: min(22rem, 70vw); text-align: center; font-weight: 600; line-height: 1.3; opacity: 0; transition: opacity .5s; text-shadow: 0 1px 14px rgb(15 24 66 / .95); }
 .cevap.goster { opacity: 1; }
 
 /* fragman */
@@ -360,6 +360,7 @@ code { background: rgb(20 28 74 / .1); padding: .1em .35em; border-radius: 3px; 
 @media (max-aspect-ratio: 4/5) {
   .sahne img { object-position: 100% 30%; }
   .sahne::after { inset: 38% 0 0; background: linear-gradient(transparent, rgb(15 24 66 / .78) 42%, var(--gece) 92%); }
+  .cevap { transform: translate(-50%, -4.4rem); }
   .isaret { right: 3.6rem; top: -5rem; font-size: 1.05rem; }
   .isaret::after { width: 3rem; }
 }

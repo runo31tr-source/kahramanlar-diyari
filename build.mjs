@@ -34,6 +34,7 @@ function tarih(v, d) {
   return d === 'tr' ? `${g} ${AY.tr[a - 1]} ${y}` : `${AY.en[a - 1]} ${g}, ${y}`;
 }
 const slug = (s) => s.toLocaleLowerCase('tr').replace(/ı/g, 'i').replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's').replace(/ö/g, 'o').replace(/ç/g, 'c').replace(/â/g, 'a').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const tamAlt = (m) => m.tamSurumAlt + (A.itchSurum !== A.surum ? ' ' + m.tamSurumSimdi(A.itchSurum) : '');
 const demoAdres = (p) => (/^https?:/.test(A.demo[p]) ? A.demo[p] : varlik(A.demo[p]));
 const demoBoyut = (p) => (/^https?:/.test(A.demo[p]) ? '' : mb(fs.statSync(path.join('statik', A.demo[p])).size));
 const mb = (b) => `${Math.round(b / 1048576)} MB`;
@@ -235,7 +236,7 @@ ${fragman(d)}
   <div class="sabah-gorsel">${resim('sabah', { sizes: '100vw' })}</div>
   <div class="sar iki">
     <div class="sol"><h2>${m.indirB}</h2><p>${m.indirAlt}</p><a class="gec" href="${S.indir}">${m.indirSayfa}</a></div>
-    <div><ul class="platform">${platformlar(d)}</ul><div class="tam"><h3>${m.tamSurum}</h3><p>${m.tamSurumAlt}</p><a class="gec" href="${A.itch}" rel="noopener">${m.itchGit}</a></div></div>
+    <div><ul class="platform">${platformlar(d)}</ul><div class="tam"><h3>${m.tamSurum}</h3><p>${tamAlt(m)}</p><a class="gec" href="${A.itch}" rel="noopener">${m.itchGit}</a></div></div>
   </div>
 </section>`;
 }
@@ -271,7 +272,7 @@ const surumler = (d) => { const m = M[d]; return `${kapak('g31', m.surumlerB, m.
 <section class="sar dar surumler">${SURUM.map((s, i) => `<details id="v${s.surum.replace('.', '-')}"${i < 2 ? ' open' : ''}><summary><span class="no">${s.surum}</span><span class="su-ad">${esc(s[d])}</span><time datetime="${s.ay}">${tarih(s.ay, d)}</time>${s.surum === A.surum && A.surum !== A.itchSurum ? `<em>${m.hazirlaniyor}</em>` : s.surum === A.itchSurum ? `<em class="var">${m.itchte}</em>` : ''}</summary><div class="notlar">${md(s.govde[d], d)}${s.gorsel ? resim(s.gorsel, { sizes: '(max-width: 820px) 100vw, 800px' }) : ''}</div></details>`).join('')}</section>`; };
 const indir = (d) => { const m = M[d]; return `<div class="gunduz">${kapak('sabah', m.indirSB, m.indirSA, '50% 60%')}
 <section class="sar platform-genis">${['windows', 'android', 'linux'].map((p) => `<article><h2>${m[p]}</h2><p><a class="dugme" href="${demoAdres(p)}" download>${m.indirDugme(m[p])}</a> <span class="boyut">${demoBoyut(p)}</span></p><h3>${m.nasil}</h3><ol>${m.adimlar[p].map((a) => `<li>${a}</li>`).join('')}</ol><h3>${m.sistem}</h3><p>${m.gerek[p]}</p></article>`).join('')}</section>
-<section class="sar tam-serit"><div><h2>${m.tamSurum}</h2><p>${m.tamSurumAlt}</p></div><a class="dugme koyu" href="${A.itch}" rel="noopener">${m.itchGit}</a></section>
+<section class="sar tam-serit"><div><h2>${m.tamSurum}</h2><p>${tamAlt(m)}</p></div><a class="dugme koyu" href="${A.itch}" rel="noopener">${m.itchGit}</a></section>
 <section class="sar iki"><h2>${m.kontroller}</h2><div><h3>${m.bilgisayar}</h3><dl class="tuslar">${m.tuslar.map(([k, v]) => `<div><dt><kbd>${k}</kbd></dt><dd>${v}</dd></div>`).join('')}</dl><h3>${m.telefonda}</h3><p>${m.telefon}</p></div></section>
 <section class="sar iki"><h2>${m.sorun}</h2><dl class="sorular">${m.sorular.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></section>
 <section class="sar"><p class="uyari">${m.uyari}</p></section></div>`; };

@@ -1,6 +1,6 @@
 ---
 tarih: 2026-12-30
-sira: 2
+sira: 1
 tr: Onuncu ek paket bitti: Karşı Kıyı
 en: The tenth expansion is finished: The Far Shore
 ozet-tr: Bölümler hazır, yeni konuşmalar seslendiriliyor. Bitince tam sürüm itch.io'da güncellenecek.

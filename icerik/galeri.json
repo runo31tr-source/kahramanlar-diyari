@@ -120,6 +120,18 @@
   "en": "The same bench, another morning."
  },
  {
+  "gorsel": "y-agac",
+  "paket": 8,
+  "tr": "Bahçıvan’ın ağacı ve korkulukları.",
+  "en": "The Gardener’s tree and his scarecrows."
+ },
+ {
+  "gorsel": "y-sofra",
+  "paket": 8,
+  "tr": "Tarlaların ortasında kalan şato.",
+  "en": "The castle, surrounded by wheat."
+ },
+ {
   "gorsel": "g15",
   "paket": 8,
   "tr": "Bir gecede avluyu basan buğday.",
@@ -130,6 +142,12 @@
   "paket": 8,
   "tr": "Bütün diyarların ekildiği Bahçe.",
   "en": "The Garden, where every realm is planted."
+ },
+ {
+  "gorsel": "y-mezar",
+  "paket": 7,
+  "tr": "Yıldız Mezarlığı.",
+  "en": "The Star Graveyard."
  },
  {
   "gorsel": "y-ucak",
@@ -150,10 +168,28 @@
   "en": "The courtyard of the team’s own castle."
  },
  {
+  "gorsel": "y-ates",
+  "paket": 6,
+  "tr": "Ölü güneş gözünü açıyor.",
+  "en": "The dead sun opens its eye."
+ },
+ {
+  "gorsel": "y-zincir",
+  "paket": 6,
+  "tr": "Garfield, ölü güneşin dünyasında.",
+  "en": "Garfield, in the world of the dead sun."
+ },
+ {
   "gorsel": "g12",
   "paket": 6,
   "tr": "Kül Diyarı’nda kaleye giden yol.",
   "en": "The road to the castle in the Ash Realm."
+ },
+ {
+  "gorsel": "y-valkor",
+  "paket": 5,
+  "tr": "İmparator Valkor.",
+  "en": "Emperor Valkor."
  },
  {
   "gorsel": "y-ordu",

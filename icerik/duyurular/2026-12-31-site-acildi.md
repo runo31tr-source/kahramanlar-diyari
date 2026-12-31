@@ -1,6 +1,6 @@
 ---
 tarih: 2026-12-31
-sira: 3
+sira: 4
 tr: Resmi sitemiz açıldı
 en: Our official site is open
 ozet-tr: Duyurular, sürüm notları, hikâyeden küçük yazılar, fotoğraflar ve demolar artık tek yerde.
