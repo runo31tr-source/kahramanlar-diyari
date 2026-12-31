@@ -1,0 +1,53 @@
+[
+  {
+    "id": "roberto", "renk": "#3FC8F5", "gorsel": "k-roberto",
+    "tr": {
+      "ad": "Roberto", "rol": "Diyarın lideri",
+      "ozet": "Gözlüğüyle şehrin bütün sistemlerini görür, jet botlarıyla çatıların üstünden uçar. Yanındakiler onunla daha sert vurur.",
+      "yetenek": [["Sol tık", "Plazma Tabancası"], ["Q", "Sistem Erişimi"], ["E", "Savunma Tareti"], ["R", "Yörünge Lazeri"], ["Boşluk, havada", "Uçuş"]],
+      "pasif": "Komutan. Yakınındaki yoldaşlar ve taretler yüzde 20 daha fazla hasar verir.",
+      "hikaye": ["Kahraman Merkezi'ni o kurdu. Çocukken şehrin üstünden geçen bir fırtına gemisini izlerken, bir gün herkesi koruyacak bir ekip kuracağına söz vermişti.", "ATLAS adlı yapay zekâyı kendisi yazdı ve gözlüğüne bağladı. Kameralar, ışıklar, hatta düşman dronları onun elinin altında."]
+    },
+    "en": {
+      "ad": "Roberto", "rol": "Leader of the realm",
+      "ozet": "His glasses see into every system in the city, and his jet boots carry him over the rooftops. Everyone beside him hits harder.",
+      "yetenek": [["Left click", "Plasma Pistol"], ["Q", "System Access"], ["E", "Defense Turret"], ["R", "Orbital Laser"], ["Space, in the air", "Flight"]],
+      "pasif": "Commander. Nearby allies and turrets deal 20 percent more damage.",
+      "hikaye": ["He founded Hero HQ. As a child, watching a storm ship pass over the city, he promised himself he would one day build a team that could protect everyone.", "He wrote the AI called ATLAS himself and linked it to his glasses. Cameras, lights, even enemy drones are within his reach."]
+    }
+  },
+  {
+    "id": "garfield", "renk": "#A884FF", "gorsel": "k-garfield",
+    "tr": {
+      "ad": "Garfield", "rol": "Mistik muhafız",
+      "ozet": "Roberto'nun kuzeni, mor büyünün son ustası. En tehlikeli anda bile şaka yapar. Dostlarından birine dokunulana kadar.",
+      "yetenek": [["Sol tık", "Mistik Küre"], ["Q", "Ruh Kalkanı"], ["E", "Işınlanma"], ["R", "Mistik Fırtına"]],
+      "pasif": "Ruh Bağı. Devirdiği her düşman yakınındaki kahramanlara can verir.",
+      "hikaye": ["Çocukken harabelerde oynarken ilk kapısını açtı ve iki gün boyunca kayboldu. Döndüğünde ruhları duyabiliyordu.", "Büyükannesinden kalan kristal kolye, Öteki Diyar'la bizimki arasındaki ince perdeyi görmesini sağlıyor."]
+    },
+    "en": {
+      "ad": "Garfield", "rol": "Mystic guardian",
+      "ozet": "Roberto's cousin and the last master of the violet magic. He jokes even in the worst moments, until someone touches one of his friends.",
+      "yetenek": [["Left click", "Mystic Orb"], ["Q", "Spirit Shield"], ["E", "Blink"], ["R", "Mystic Storm"]],
+      "pasif": "Spirit Bond. Every enemy he defeats heals nearby heroes.",
+      "hikaye": ["As a child, playing in the ruins, he opened his first gate and vanished for two days. When he came back, he could hear spirits.", "The crystal necklace his grandmother left him lets him see the thin veil between the Other Realm and ours."]
+    }
+  },
+  {
+    "id": "vutan", "renk": "#FF9142", "gorsel": "k-vutan",
+    "tr": {
+      "ad": "Vutan", "rol": "Silah uzmanı",
+      "ozet": "Ekibin en genci. Sırtındaki füzeleri de ikiz blaster'larını da kendi yaptı. Tek kuralı var: geri çekilmek yok.",
+      "yetenek": [["Sol tık", "İkiz Blaster"], ["Q", "Omuz Füzeleri"], ["E", "Jet Sıçrayışı"], ["R", "Füze Yağmuru"]],
+      "pasif": "Mühimmat Ustası. Her sekizinci atışı güdümlü bir mini füze fırlatır.",
+      "hikaye": ["İlk füzesini on iki yaşında hurda parçalardan yaptı ve garajı uçurdu. Roberto onu ertesi gün ekibe çağırdı.", "Kartal-1 adlı uçak da onun. Kaç kez düşerse düşsün, her seferinde yeniden tamir ediyor."]
+    },
+    "en": {
+      "ad": "Vutan", "rol": "Weapons expert",
+      "ozet": "The youngest of the team. She built the missiles on her back and her twin blasters herself, and she has one rule: no falling back.",
+      "yetenek": [["Left click", "Twin Blasters"], ["Q", "Shoulder Missiles"], ["E", "Jet Slam"], ["R", "Missile Rain"]],
+      "pasif": "Ordnance Master. Every eighth shot launches a homing mini missile.",
+      "hikaye": ["She built her first missile from scrap when she was twelve, and blew up the garage. Roberto invited her to the team the next day.", "The Eagle-1 aircraft is hers too. However many times it crashes, she rebuilds it."]
+    }
+  }
+]

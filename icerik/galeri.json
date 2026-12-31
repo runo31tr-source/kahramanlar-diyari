@@ -1,0 +1,212 @@
+[
+ {
+  "gorsel": "g27",
+  "paket": 10,
+  "tr": "Bir yıl sonra yeniden yanan fener.",
+  "en": "The lighthouse, lit again after a year."
+ },
+ {
+  "gorsel": "g28",
+  "paket": 10,
+  "tr": "Dalga iskeleye gelmeden bir saniye önce.",
+  "en": "One second before the wave reaches the pier."
+ },
+ {
+  "gorsel": "g31",
+  "paket": 10,
+  "tr": "Sular altında kalan şehir.",
+  "en": "The city under water."
+ },
+ {
+  "gorsel": "g30",
+  "paket": 10,
+  "tr": "Hurda Devi limana çıkıyor.",
+  "en": "The Scrap Giant comes ashore."
+ },
+ {
+  "gorsel": "g35",
+  "paket": 10,
+  "tr": "Tufan dümende.",
+  "en": "Noah at the wheel."
+ },
+ {
+  "gorsel": "g34",
+  "paket": 10,
+  "tr": "Fırtınanın ortasındaki gemi.",
+  "en": "The ship in the middle of the storm."
+ },
+ {
+  "gorsel": "g33",
+  "paket": 10,
+  "tr": "İki yüz on dört mezar taşı.",
+  "en": "Two hundred and fourteen headstones."
+ },
+ {
+  "gorsel": "g29",
+  "paket": 10,
+  "tr": "Roberto ve Derya, kasabanın üstündeki tepede.",
+  "en": "Roberto and Pearl on the hill above the town."
+ },
+ {
+  "gorsel": "g36",
+  "paket": 10,
+  "tr": "İki kıyıyı birden gören kule.",
+  "en": "The tower that can see both shores."
+ },
+ {
+  "gorsel": "g21",
+  "paket": 9,
+  "tr": "Konak, buğday tarlalarının sonunda.",
+  "en": "The Manor, at the end of the wheat fields."
+ },
+ {
+  "gorsel": "g20",
+  "paket": 9,
+  "tr": "Toprağın Sahibi şehre iniyor.",
+  "en": "The Owner of the Land arrives in the city."
+ },
+ {
+  "gorsel": "g23",
+  "paket": 9,
+  "tr": "Balo salonunda savaş. Müziği bir vals.",
+  "en": "The battle in the ballroom. Its music is a waltz."
+ },
+ {
+  "gorsel": "g18",
+  "paket": 9,
+  "tr": "Kâhya ve Tahsildarlar kirayı toplamaya geldi.",
+  "en": "The Steward and his bailiffs have come to collect the rent."
+ },
+ {
+  "gorsel": "g19",
+  "paket": 9,
+  "tr": "Yerinden sökülen sokaklar havaya kalkıyor.",
+  "en": "Streets come loose and rise into the air."
+ },
+ {
+  "gorsel": "g24",
+  "paket": 9,
+  "tr": "Ev sahibesi dansa davet ediyor.",
+  "en": "The lady of the house invites you to dance."
+ },
+ {
+  "gorsel": "g25",
+  "paket": 9,
+  "tr": "Ekip balo salonunda.",
+  "en": "The team in the ballroom."
+ },
+ {
+  "gorsel": "g22",
+  "paket": 9,
+  "tr": "Konak’ın salonunda son sözler.",
+  "en": "Last words in the halls of the Manor."
+ },
+ {
+  "gorsel": "g17",
+  "paket": 9,
+  "tr": "Garfield her sabah aynı bankta anlatıyor.",
+  "en": "Every morning, Garfield tells the story on the same bench."
+ },
+ {
+  "gorsel": "g26",
+  "paket": 9,
+  "tr": "Aynı bank, başka bir sabah.",
+  "en": "The same bench, another morning."
+ },
+ {
+  "gorsel": "g15",
+  "paket": 8,
+  "tr": "Bir gecede avluyu basan buğday.",
+  "en": "Wheat that took over the courtyard in one night."
+ },
+ {
+  "gorsel": "g16",
+  "paket": 8,
+  "tr": "Bütün diyarların ekildiği Bahçe.",
+  "en": "The Garden, where every realm is planted."
+ },
+ {
+  "gorsel": "g14",
+  "paket": 7,
+  "tr": "Yıldızsız Gece’nin son savaşı.",
+  "en": "The final battle of Starless Night."
+ },
+ {
+  "gorsel": "g13",
+  "paket": 7,
+  "tr": "Ekibin kendi şatosunun avlusu.",
+  "en": "The courtyard of the team’s own castle."
+ },
+ {
+  "gorsel": "g12",
+  "paket": 6,
+  "tr": "Kül Diyarı’nda kaleye giden yol.",
+  "en": "The road to the castle in the Ash Realm."
+ },
+ {
+  "gorsel": "g11",
+  "paket": 5,
+  "tr": "İşgal altındaki meydanda ekip yan yana.",
+  "en": "The team side by side in the occupied plaza."
+ },
+ {
+  "gorsel": "g10",
+  "paket": 4,
+  "tr": "Kral Nyx’in şehri, kara kulenin gölgesinde.",
+  "en": "King Nyx’s city, in the shadow of the black tower."
+ },
+ {
+  "gorsel": "g09",
+  "paket": 3,
+  "tr": "Kuzgun Lord Nyx, Kanarya Kulesi’nin tepesinde.",
+  "en": "Raven Lord Nyx at the top of the Canary Tower."
+ },
+ {
+  "gorsel": "g08",
+  "paket": 3,
+  "tr": "Kanarya Şatosu’nun avlusunda kuşatma.",
+  "en": "The siege in the courtyard of the Canary Castle."
+ },
+ {
+  "gorsel": "g07",
+  "paket": 2,
+  "tr": "Buz Diyarı, eksi kırk derece.",
+  "en": "The Frost Realm, forty below."
+ },
+ {
+  "gorsel": "g06",
+  "paket": 2,
+  "tr": "Öteki Diyar iyileştikten sonra yeşerdi.",
+  "en": "The Other Realm turned green again once it healed."
+ },
+ {
+  "gorsel": "g04",
+  "paket": 1,
+  "tr": "Kıyamet Günü’nde göktaşları ana caddeye yağıyor.",
+  "en": "Meteors rain down on the main avenue in Day of Judgment."
+ },
+ {
+  "gorsel": "g05",
+  "paket": 1,
+  "tr": "Öteki Diyar’ın kıyısında, zümrüt gökyüzünün altında.",
+  "en": "On the shore of the Other Realm, under an emerald sky."
+ },
+ {
+  "gorsel": "g01",
+  "paket": 0,
+  "tr": "Gökyüzünde açılan kapı, şehrin ana caddesinden.",
+  "en": "The gate in the sky, seen from the main avenue."
+ },
+ {
+  "gorsel": "g02",
+  "paket": 0,
+  "tr": "Korsan Adası’nda işgal altındaki köy.",
+  "en": "The occupied village on Pirate Island."
+ },
+ {
+  "gorsel": "g03",
+  "paket": 0,
+  "tr": "Kara Fırtına’nın güvertesi, bulutların üstünde.",
+  "en": "The deck of the Black Storm, above the clouds."
+ }
+]

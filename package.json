@@ -1,0 +1,12 @@
+{
+  "name": "kahramanlar-diyari-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Kahramanlar Diyarı / Land of Heroes resmi sitesi",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs && node sunucu.mjs"
+  },
+  "engines": { "node": "22.x" }
+}

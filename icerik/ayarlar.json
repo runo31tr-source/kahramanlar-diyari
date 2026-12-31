@@ -1,0 +1,18 @@
+{
+  "adres": "https://kahramanlar-diyari.vercel.app",
+  "itch": "https://kahramanlar-diyari-std.itch.io/kahramanlar-dyari-land-of-heores",
+  "itchProfil": "https://kahramanlar-diyari-std.itch.io",
+  "youtube": "https://www.youtube.com/@123rugo",
+  "youtubeFragman": "EtquXjaqPq4",
+  "surum": "7.2",
+  "itchSurum": "7.0",
+  "fragman": {
+    "tr": null,
+    "en": null
+  },
+  "demo": {
+    "windows": { "dosya": "https://github.com/runo31tr-source/kahramanlar-diyari/releases/download/demo-v7.2/KahramanlarDiyari_Demo_Windows.zip", "bayt": 103839086 },
+    "android": { "dosya": "https://github.com/runo31tr-source/kahramanlar-diyari/releases/download/demo-v7.2/KahramanlarDiyari_Demo.apk", "bayt": 111751823 },
+    "linux": { "dosya": "https://github.com/runo31tr-source/kahramanlar-diyari/releases/download/demo-v7.2/KahramanlarDiyari_Demo_Linux.tar.gz", "bayt": 103853104 }
+  }
+}
