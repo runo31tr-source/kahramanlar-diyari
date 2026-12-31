@@ -34,7 +34,9 @@ function tarih(v, d) {
   return d === 'tr' ? `${g} ${AY.tr[a - 1]} ${y}` : `${AY.en[a - 1]} ${g}, ${y}`;
 }
 const slug = (s) => s.toLocaleLowerCase('tr').replace(/ı/g, 'i').replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's').replace(/ö/g, 'o').replace(/ç/g, 'c').replace(/â/g, 'a').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const mb = (b, d) => { const n = b / 1048576; return `${d === 'tr' ? String(Math.round(n)) : Math.round(n)} MB`; };
+const demoAdres = (p) => (/^https?:/.test(A.demo[p]) ? A.demo[p] : varlik(A.demo[p]));
+const demoBoyut = (p) => (/^https?:/.test(A.demo[p]) ? '' : mb(fs.statSync(path.join('statik', A.demo[p])).size));
+const mb = (b) => `${Math.round(b / 1048576)} MB`;
 
 function satir(s, d) { // **kalın**, [yazı](adres)
   return esc(s)
@@ -172,7 +174,7 @@ function fragman(d) {
 }
 const duyuruSatir = (x, d) => `<li><a href="${x.yol[d]}"><time datetime="${x.zaman}">${tarih(x.zaman, d)}</time><h3>${esc(x[d])}</h3><p>${esc(x['ozet-' + d])}</p></a></li>`;
 const platformlar = (d) => ['windows', 'android', 'linux'].map((p) => {
-  const x = A.demo[p]; return `<li><a class="dugme" href="${x.dosya}" download>${M[d].indirDugme(M[d][p])}</a><span>${mb(x.bayt, d)}</span></li>`;
+  return `<li><a class="dugme" href="${demoAdres(p)}" download>${M[d].indirDugme(M[d][p])}</a><span>${demoBoyut(p)}</span></li>`;
 }).join('');
 
 // ---------- sayfalar ----------
@@ -268,7 +270,7 @@ const surumler = (d) => { const m = M[d]; return `${kapak('g31', m.surumlerB, m.
 <section class="sar dar surum-bas"><p class="buyuk">${m.surumDurum(A.surum, A.itchSurum)}</p><p><button class="metin-dugme" type="button" data-hepsi data-ac="${m.tumunuAc}" data-kapa="${m.tumunuKapa}">${m.tumunuAc}</button></p></section>
 <section class="sar dar surumler">${SURUM.map((s, i) => `<details id="v${s.surum.replace('.', '-')}"${i < 2 ? ' open' : ''}><summary><span class="no">${s.surum}</span><span class="su-ad">${esc(s[d])}</span><time datetime="${s.ay}">${tarih(s.ay, d)}</time>${s.surum === A.surum && A.surum !== A.itchSurum ? `<em>${m.hazirlaniyor}</em>` : s.surum === A.itchSurum ? `<em class="var">${m.itchte}</em>` : ''}</summary><div class="notlar">${md(s.govde[d], d)}${s.gorsel ? resim(s.gorsel, { sizes: '(max-width: 820px) 100vw, 800px' }) : ''}</div></details>`).join('')}</section>`; };
 const indir = (d) => { const m = M[d]; return `<div class="gunduz">${kapak('sabah', m.indirSB, m.indirSA, '50% 60%')}
-<section class="sar platform-genis">${['windows', 'android', 'linux'].map((p) => `<article><h2>${m[p]}</h2><p><a class="dugme" href="${A.demo[p].dosya}" download>${m.indirDugme(m[p])}</a> <span class="boyut">${mb(A.demo[p].bayt, d)}</span></p><h3>${m.nasil}</h3><ol>${m.adimlar[p].map((a) => `<li>${a}</li>`).join('')}</ol><h3>${m.sistem}</h3><p>${m.gerek[p]}</p></article>`).join('')}</section>
+<section class="sar platform-genis">${['windows', 'android', 'linux'].map((p) => `<article><h2>${m[p]}</h2><p><a class="dugme" href="${demoAdres(p)}" download>${m.indirDugme(m[p])}</a> <span class="boyut">${demoBoyut(p)}</span></p><h3>${m.nasil}</h3><ol>${m.adimlar[p].map((a) => `<li>${a}</li>`).join('')}</ol><h3>${m.sistem}</h3><p>${m.gerek[p]}</p></article>`).join('')}</section>
 <section class="sar tam-serit"><div><h2>${m.tamSurum}</h2><p>${m.tamSurumAlt}</p></div><a class="dugme koyu" href="${A.itch}" rel="noopener">${m.itchGit}</a></section>
 <section class="sar iki"><h2>${m.kontroller}</h2><div><h3>${m.bilgisayar}</h3><dl class="tuslar">${m.tuslar.map(([k, v]) => `<div><dt><kbd>${k}</kbd></dt><dd>${v}</dd></div>`).join('')}</dl><h3>${m.telefonda}</h3><p>${m.telefon}</p></div></section>
 <section class="sar iki"><h2>${m.sorun}</h2><dl class="sorular">${m.sorular.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></section>

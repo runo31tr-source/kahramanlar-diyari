@@ -169,7 +169,9 @@ code { background: rgb(20 28 74 / .1); padding: .1em .35em; border-radius: 3px; 
 
 /* sabah: indirme */
 .sabah { background: var(--sis); color: var(--murekkep); padding-bottom: var(--bosluk); }
-.sabah-gorsel img { width: 100%; height: clamp(15rem, 40vw, 36rem); object-fit: cover; }
+.sabah-gorsel { position: relative; }
+.sabah-gorsel img { width: 100%; height: clamp(17rem, 46vw, 42rem); object-fit: cover; object-position: 70% 55%; }
+.sabah-gorsel::after { content: ''; position: absolute; inset: 55% 0 0; background: linear-gradient(rgb(220 203 212 / 0), var(--sis)); }
 .sabah .iki { margin-top: clamp(2.5rem, 6vw, 5rem); }
 .sabah .sol { display: grid; gap: 1rem; align-content: start; justify-items: start; }
 .sabah p, .gunduz .kapak ~ * p { color: var(--murekkep2); }
@@ -181,6 +183,7 @@ code { background: rgb(20 28 74 / .1); padding: .1em .35em; border-radius: 3px; 
 .platform li { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.2rem; }
 .platform .dugme { min-width: 17.5rem; text-align: center; }
 .platform span, .boyut { color: var(--murekkep2); }
+.boyut { margin-left: .6rem; }
 .tam { border-top: 1px solid rgb(20 28 74 / .28); margin-top: 2rem; padding-top: 1.5rem; display: grid; gap: .3rem; justify-items: start; }
 
 /* alt */
@@ -278,8 +281,8 @@ code { background: rgb(20 28 74 / .1); padding: .1em .35em; border-radius: 3px; 
 
 /* indirme sayfası: gündüz */
 .gunduz { background: var(--sis); color: var(--murekkep); padding-bottom: clamp(3rem, 6vw, 6rem); }
-.gunduz .kapak::after { background: linear-gradient(rgb(20 28 74 / .1), rgb(20 28 74 / .62)); }
-.gunduz .kapak { color: var(--ay); }
+.gunduz .kapak::after { background: linear-gradient(rgb(220 203 212 / 0) 40%, rgb(220 203 212 / .55) 72%, var(--sis)); }
+.gunduz .kapak-yazi p { color: var(--murekkep); }
 .gunduz > section:not(.kapak) { margin-top: clamp(2.8rem, 6vw, 5.5rem); }
 .platform-genis { display: grid; gap: 2.8rem clamp(2rem, 4vw, 4rem); }
 .platform-genis article { display: grid; gap: .8rem; align-content: start; }

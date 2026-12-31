@@ -3,7 +3,7 @@
 Kahramanlar Diyarı / Land of Heroes oyununun resmi sitesi. Türkçe ve İngilizce.
 
 - Site: https://kahramanlar-diyari.vercel.app
-- Demo dosyaları: [Releases](https://github.com/runo31tr-source/kahramanlar-diyari/releases)
+- Demo dosyaları: `statik/demo/` (sitede https://kahramanlar-diyari.vercel.app/tr/indir)
 - Tam sürüm: https://kahramanlar-diyari-std.itch.io/kahramanlar-dyari-land-of-heores
 
 ## Yeni duyuru eklemek
@@ -40,7 +40,7 @@ English text.
 | Ek paket tanıtımları | `icerik/paketler.json` |
 | Kahramanlar | `icerik/kahramanlar.json` |
 | Fotoğrafların altındaki yazılar | `icerik/galeri.json` |
-| Demo bağlantıları, itch.io ve YouTube adresleri, son sürüm numarası | `icerik/ayarlar.json` |
+| Demo dosyalarının yeri, itch.io ve YouTube adresleri, son sürüm numarası | `icerik/ayarlar.json` |
 | Düğme ve başlık yazıları | `icerik/metin.mjs` |
 
 ## Bilgisayarda denemek

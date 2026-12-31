@@ -11,17 +11,8 @@
     "en": null
   },
   "demo": {
-    "windows": {
-      "dosya": "https://kahramanlar-diyari-std.itch.io/kahramanlar-dyari-land-of-heores",
-      "bayt": 11534336
-    },
-    "android": {
-      "dosya": "https://kahramanlar-diyari-std.itch.io/kahramanlar-dyari-land-of-heores",
-      "bayt": 11534336
-    },
-    "linux": {
-      "dosya": "https://kahramanlar-diyari-std.itch.io/kahramanlar-dyari-land-of-heores",
-      "bayt": 11534336
-    }
+    "windows": "demo/KahramanlarDiyari_Demo_Windows.zip",
+    "android": "demo/KahramanlarDiyari_Demo.apk",
+    "linux": "demo/KahramanlarDiyari_Demo_Linux.tar.gz"
   }
 }
