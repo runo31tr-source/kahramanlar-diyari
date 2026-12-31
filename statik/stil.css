@@ -42,7 +42,7 @@ code { background: rgb(20 28 74 / .1); padding: .1em .35em; border-radius: 3px; 
 .atla { position: absolute; left: 1rem; top: -4rem; z-index: 50; background: var(--lamba); color: var(--murekkep); padding: .6rem 1rem; }
 .atla:focus { top: 1rem; }
 
-.dugme { display: inline-block; background: var(--lamba); color: var(--murekkep); font-weight: 600; text-decoration: none; padding: .82em 1.35em; border: 2px solid var(--lamba); border-radius: 5px; line-height: 1.2; }
+.dugme { display: inline-block; background: var(--lamba); color: var(--murekkep); font: inherit; font-weight: 600; text-decoration: none; padding: .82em 1.35em; border: 2px solid var(--lamba); border-radius: 5px; line-height: 1.2; }
 .dugme:hover { background: #ffe28e; border-color: #ffe28e; }
 .dugme.ikinci { background: rgb(15 24 66 / .45); color: var(--ay); border-color: var(--ay); }
 .dugme.ikinci:hover { background: var(--ay); color: var(--murekkep); }
@@ -101,7 +101,7 @@ code { background: rgb(20 28 74 / .1); padding: .1em .35em; border-radius: 3px; 
 .oynatici { position: relative; background: #060a22; }
 .oynatici video { width: 100%; height: auto; aspect-ratio: 1600 / 670; object-fit: contain; }
 .oynatici.bekler video { cursor: pointer; }
-.oynat-dugme { position: absolute; left: clamp(1rem, 3vw, 2.6rem); bottom: clamp(1rem, 3vw, 2.4rem); }
+.oynat-dugme { cursor: pointer; position: absolute; left: clamp(1rem, 3vw, 2.6rem); bottom: clamp(1rem, 3vw, 2.4rem); }
 .yt { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; position: relative; }
 .yt img { width: 100%; aspect-ratio: 1600 / 670; object-fit: cover; }
 .yt span { position: absolute; left: clamp(1rem, 3vw, 2.6rem); bottom: clamp(1rem, 3vw, 2.4rem); background: var(--lamba); color: var(--murekkep); font: 600 1.125rem/1.2 Barlow, sans-serif; padding: .82em 1.35em; border-radius: 5px; }

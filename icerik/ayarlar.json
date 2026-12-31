@@ -7,8 +7,20 @@
   "surum": "7.2",
   "itchSurum": "7.0",
   "fragman": {
-    "tr": null,
-    "en": null
+    "tr": {
+      "buyuk": "fragman-tr.mp4",
+      "kucuk": "fragman-tr-kucuk.mp4",
+      "kapak": "fragman.jpg",
+      "w": 1600,
+      "h": 670
+    },
+    "en": {
+      "buyuk": "fragman-en.mp4",
+      "kucuk": "fragman-en-kucuk.mp4",
+      "kapak": "fragman.jpg",
+      "w": 1600,
+      "h": 670
+    }
   },
   "demo": {
     "windows": "demo/KahramanlarDiyari_Demo_Windows.zip",
