@@ -3,6 +3,7 @@ tr: Parktaki amca
 en: The man in the park
 paket: 4
 gorsel: h-park
+konum: 50% 30%
 ---
 Şehrin kıyısındaki parkta bir bank var. Boyası dökülmüş, sol ayağı kısa. On beş yıldır orada hep aynı adam oturuyor.
 

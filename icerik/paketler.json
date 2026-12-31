@@ -1,35 +1,211 @@
 [
-  { "no": 0, "renk": "#8C9CC4", "gorsel": "p00", "sure": { "tr": "yaklaşık 1 saat 45 dakika", "en": "about 1 hour 45 minutes" },
-    "tr": { "ad": "Ana oyun", "kisa": "Korsan gemileri şehrin üstüne iniyor.", "bolum": "Dört bölüm: Gökyüzündeki Yabancılar, Korsanlar Diyarı, Korsan Kaptanın Gemisi, Eve Dönüş", "metin": "Bir sabah gökyüzünde bir kapı açılır ve korsan gemileri şehrin üstüne iner. Kaptan Karafırtına, diyarın kalbini çalıp gider. Onu geri almak için önce adasına, sonra bulutların üstündeki gemisine gideceksin." },
-    "en": { "ad": "Main game", "kisa": "Pirate ships come down over the city.", "bolum": "Four chapters: Strangers in the Sky, Pirate Land, The Pirate Captain's Ship, Return Home", "metin": "One morning a gate opens in the sky and pirate ships come down over the city. Captain Blackstorm steals the heart of the realm and leaves. To get it back, you will go to his island first, and then to his ship above the clouds." } },
-  { "no": 1, "renk": "#D4502E", "gorsel": "p01", "sure": { "tr": "yaklaşık 2 saat", "en": "about 2 hours" },
-    "tr": { "ad": "Kıyamet Günü", "kisa": "İki diyar çarpışmak üzere.", "metin": "Gökyüzü yarılır ve arkasında başka bir dünya belirir. Kendini kurtarıcı sanan Kara Kral Obsidyen yüz diyarı yuttu, sırada burası var. Zincirler, zümrüt yeşili bir gökyüzü ve iki dünyayı sonsuza dek birleştirecek bir şafak." },
-    "en": { "ad": "Day of Judgment", "kisa": "Two realms are about to collide.", "metin": "The sky splits open and another world appears behind it. The Obsidian King, who believes he is a savior, has swallowed a hundred realms, and this one is next. Chains, an emerald sky, and a dawn that would merge two worlds forever." } },
-  { "no": 2, "renk": "#9A48D8", "gorsel": "p02", "sure": { "tr": "yaklaşık 50 dakika", "en": "about 50 minutes" },
-    "tr": { "ad": "Diyarlar Savaşı", "kisa": "Üç kahraman artık yetmiyor.", "metin": "Diyar zaferini kutlarken Roberto bir şeyden emin: bir dahaki sefere üç kişi yetmeyecek. Arslan, Poyraz, Yıldız, Bora, Ayla, Alev ve ÇELİK-7 ekibe katılır. Sonra Diyarların Yutucusu Zerak gelir ve savaş, iki ordunun çarpıştığı bir ovaya taşar." },
-    "en": { "ad": "War of Realms", "kisa": "Three heroes are no longer enough.", "metin": "While the realm celebrates, Roberto is sure of one thing: next time, three won't be enough. Leo, Gale, Stella, Storm, Luna, Blaze and STEEL-7 join the team. Then Zerak the Devourer arrives, and the war spills out onto a plain where two armies collide." } },
-  { "no": 3, "renk": "#A5223C", "gorsel": "p03", "sure": { "tr": "yaklaşık 45 dakika", "en": "about 45 minutes" },
-    "tr": { "ad": "Son Şarkı", "kisa": "Bir kuş susarsa her şey biter.", "metin": "Bulutların üstündeki Kanarya Şatosu'nda küçük bir kuş şarkı söyler. O şarkı bütün evrenleri bir arada tutar. Kuzgun Lord Nyx onu susturmaya gelir. Kahramanların en karanlık gecesi." },
-    "en": { "ad": "The Last Song", "kisa": "If one bird falls silent, everything ends.", "metin": "In the Canary Castle above the clouds, a small bird sings. That song holds every universe together. Raven Lord Nyx comes to silence it. This is the heroes' darkest night." } },
-  { "no": 4, "renk": "#B8685E", "gorsel": "p04", "sure": { "tr": "yaklaşık 40 dakika", "en": "about 40 minutes" },
-    "tr": { "ad": "İntikam", "kisa": "Herkes unuttu, biri hariç.", "metin": "Herkes yeniden doğar ve kimse hiçbir şey hatırlamaz. Roberto hariç. On beş yıl boyunca, ona “parktaki amca” diyen bir şehri tek başına korur. Sonra eski dostları büyür ve onlara inanılmaz bir hikâye anlatması gerekir." },
-    "en": { "ad": "Revenge", "kisa": "Everyone forgot, except one.", "metin": "Everyone is born again, and nobody remembers a thing. Except Roberto. For fifteen years he protects, alone, a city that calls him the man in the park. Then his old friends grow up, and he has an unbelievable story to tell them." } },
-  { "no": 5, "renk": "#8E8783", "gorsel": "p05",
-    "tr": { "ad": "Kızıl Göz", "kisa": "Şehir bir gecede işgal ediliyor.", "metin": "Yağmurlu bir gece savaş gemileri şehrin üstüne çöker. İmparator Valkor halkını kurtarmak için bir kuşun şarkısını istiyor. Halkı metro sığınağına indir, işgal altındaki sokaklarda diren. Bu savaşın bir bedeli olacak." },
-    "en": { "ad": "The Crimson Eye", "kisa": "The city falls in a single night.", "metin": "On a night of rain, warships settle over the city. Emperor Valkor wants a bird's song to save his own people. Lead the crowds down to the subway shelter, resist in the occupied streets. This war will have a price." } },
-  { "no": 6, "renk": "#E0632F", "gorsel": "p06",
-    "tr": { "ad": "Sönmüş Güneş", "kisa": "Güneşi sönmüş bir dünyaya iniyorsun.", "metin": "Garfield yarığın öbür tarafında kaldı. Roberto her gece gökyüzünde aynı şeyi görüyor: üç kez yanıp sönen mor bir ışık. Onu bulmak için güneşi sönmüş bir dünyaya iner ve düşman sandığı halkla tanışır." },
-    "en": { "ad": "The Dead Sun", "kisa": "Down into a world whose sun has gone out.", "metin": "Garfield is lost on the other side of the rift. Every night Roberto sees the same thing in the sky: a violet light that flashes three times. To find him, he goes down into a world whose sun has gone out, and meets the people he thought were his enemies." } },
-  { "no": 7, "renk": "#5458D6", "gorsel": "p07",
-    "tr": { "ad": "Yıldızsız Gece", "kisa": "Yıldızlar birer birer sönüyor.", "metin": "Ekip ilk kez yıkmıyor, inşa ediyor: kendi şatoları ve kulede her gece üç kez yanan bir fener. Fenerin ilk yandığı gece yıldızlar cevap vereceğine birer birer söner. Gökten, üstünde ekibin eskimiş üniformasıyla bir yabancı düşer." },
-    "en": { "ad": "Starless Night", "kisa": "The stars go out, one by one.", "metin": "For once the team is building something: a castle of their own, with a lantern in its tower that flashes three times every night. On the first night they light it, the stars go out one by one instead of answering. A stranger falls from the sky, wearing a worn-out version of the team's own uniform." } },
-  { "no": 8, "renk": "#E7A92F", "gorsel": "p08",
-    "tr": { "ad": "Hasat", "kisa": "Bir gecede bütün diyarı buğday kaplıyor.", "metin": "Yeni bir yıldız dört kez yanıp söner. Çocukken bu “kaç” demekti. Sabah olduğunda bütün diyar buğdayla kaplıdır ve sofrada çok yaşlı, çok kibar bir misafir çayını içmektedir." },
-    "en": { "ad": "The Harvest", "kisa": "Overnight, wheat covers the whole realm.", "metin": "A new star flashes four times. When they were children, that meant “run.” By morning the whole realm is covered in wheat, and a very old, very polite guest is having tea at their table." } },
-  { "no": 9, "renk": "#8E1230", "gorsel": "p09", "sure": { "tr": "yaklaşık 30 dakika", "en": "about 30 minutes" },
-    "tr": { "ad": "Toprağın Sahibi", "kisa": "Kapılarda kırmızı mühür: Tahliye.", "metin": "Roberto hiçbir şey hatırlamıyor. Garfield her sabah aynı bankta ona baştan anlatıyor. Sonra kapılarda kırmızı mühürler belirir: “Tahliye.” Toprağın bir sahibi vardır ve bin yıllık kirayı istemektedir." },
-    "en": { "ad": "The Owner of the Land", "kisa": "A red seal on every door: Eviction.", "metin": "Roberto doesn't remember anything. Every morning, on the same bench, Garfield tells him the story from the beginning. Then red seals appear on the doors: “Eviction.” The land has an owner, and she wants a thousand years of rent." } },
-  { "no": 10, "renk": "#2E8AA8", "gorsel": "p10", "yeni": true, "sure": { "tr": "yaklaşık 40 dakika", "en": "about 40 minutes" },
-    "tr": { "ad": "Karşı Kıyı", "kisa": "Deniz çekiliyor. Çekilen deniz geri gelir.", "metin": "Herkes gökyüzünden yeni bir düşman bekliyor. Onun yerine bir çocuk resmi geliyor. Körfezin öbür yakasında, kazanılmış bir savaşın bedelini ödemiş küçük bir kasaba ve her gece uzaktaki bir ışığa cevap veren bir fener bekçisi var. Sonra deniz geri çekiliyor." },
-    "en": { "ad": "The Far Shore", "kisa": "The sea pulls back. And then it returns.", "metin": "Everyone is watching the sky for the next enemy. What comes instead is a child's drawing. Across the bay there is a small town that paid for a war someone else won, and a lighthouse keeper who answers a distant light every night. Then the sea pulls back." } }
+ {
+  "no": 0,
+  "renk": "#8C9CC4",
+  "gorsel": "p00",
+  "sure": {
+   "tr": "yaklaşık 1 saat 45 dakika",
+   "en": "about 1 hour 45 minutes"
+  },
+  "tr": {
+   "ad": "Ana oyun",
+   "kisa": "Korsan gemileri şehrin üstüne iniyor.",
+   "bolum": "Dört bölüm: Gökyüzündeki Yabancılar, Korsanlar Diyarı, Korsan Kaptanın Gemisi, Eve Dönüş",
+   "metin": "Bir sabah gökyüzünde bir kapı açılır ve korsan gemileri şehrin üstüne iner. Kaptan Karafırtına, diyarın kalbini çalıp gider. Onu geri almak için önce adasına, sonra bulutların üstündeki gemisine gideceksin."
+  },
+  "en": {
+   "ad": "Main game",
+   "kisa": "Pirate ships come down over the city.",
+   "bolum": "Four chapters: Strangers in the Sky, Pirate Land, The Pirate Captain's Ship, Return Home",
+   "metin": "One morning a gate opens in the sky and pirate ships come down over the city. Captain Blackstorm steals the heart of the realm and leaves. To get it back, you will go to his island first, and then to his ship above the clouds."
+  },
+  "konum": "46% 50%",
+  "ayni": "y-gemi"
+ },
+ {
+  "no": 1,
+  "renk": "#D4502E",
+  "gorsel": "p01",
+  "sure": {
+   "tr": "yaklaşık 2 saat",
+   "en": "about 2 hours"
+  },
+  "tr": {
+   "ad": "Kıyamet Günü",
+   "kisa": "İki diyar çarpışmak üzere.",
+   "metin": "Gökyüzü yarılır ve arkasında başka bir dünya belirir. Kendini kurtarıcı sanan Kara Kral Obsidyen yüz diyarı yuttu, sırada burası var. Zincirler, zümrüt yeşili bir gökyüzü ve iki dünyayı sonsuza dek birleştirecek bir şafak."
+  },
+  "en": {
+   "ad": "Day of Judgment",
+   "kisa": "Two realms are about to collide.",
+   "metin": "The sky splits open and another world appears behind it. The Obsidian King, who believes he is a savior, has swallowed a hundred realms, and this one is next. Chains, an emerald sky, and a dawn that would merge two worlds forever."
+  },
+  "konum": "50% 50%",
+  "ayni": "y-dev"
+ },
+ {
+  "no": 2,
+  "renk": "#9A48D8",
+  "gorsel": "p02",
+  "sure": {
+   "tr": "yaklaşık 50 dakika",
+   "en": "about 50 minutes"
+  },
+  "tr": {
+   "ad": "Diyarlar Savaşı",
+   "kisa": "Üç kahraman artık yetmiyor.",
+   "metin": "Diyar zaferini kutlarken Roberto bir şeyden emin: bir dahaki sefere üç kişi yetmeyecek. Arslan, Poyraz, Yıldız, Bora, Ayla, Alev ve ÇELİK-7 ekibe katılır. Sonra Diyarların Yutucusu Zerak gelir ve savaş, iki ordunun çarpıştığı bir ovaya taşar."
+  },
+  "en": {
+   "ad": "War of Realms",
+   "kisa": "Three heroes are no longer enough.",
+   "metin": "While the realm celebrates, Roberto is sure of one thing: next time, three won't be enough. Leo, Gale, Stella, Storm, Luna, Blaze and STEEL-7 join the team. Then Zerak the Devourer arrives, and the war spills out onto a plain where two armies collide."
+  },
+  "ayni": "y-kale"
+ },
+ {
+  "no": 3,
+  "renk": "#A5223C",
+  "gorsel": "p03",
+  "sure": {
+   "tr": "yaklaşık 45 dakika",
+   "en": "about 45 minutes"
+  },
+  "tr": {
+   "ad": "Son Şarkı",
+   "kisa": "Bir kuş susarsa her şey biter.",
+   "metin": "Bulutların üstündeki Kanarya Şatosu'nda küçük bir kuş şarkı söyler. O şarkı bütün evrenleri bir arada tutar. Kuzgun Lord Nyx onu susturmaya gelir. Kahramanların en karanlık gecesi."
+  },
+  "en": {
+   "ad": "The Last Song",
+   "kisa": "If one bird falls silent, everything ends.",
+   "metin": "In the Canary Castle above the clouds, a small bird sings. That song holds every universe together. Raven Lord Nyx comes to silence it. This is the heroes' darkest night."
+  },
+  "ayni": "y-tunek"
+ },
+ {
+  "no": 4,
+  "renk": "#B8685E",
+  "gorsel": "p04",
+  "sure": {
+   "tr": "yaklaşık 40 dakika",
+   "en": "about 40 minutes"
+  },
+  "tr": {
+   "ad": "İntikam",
+   "kisa": "Herkes unuttu, biri hariç.",
+   "metin": "Herkes yeniden doğar ve kimse hiçbir şey hatırlamaz. Roberto hariç. On beş yıl boyunca, ona “parktaki amca” diyen bir şehri tek başına korur. Sonra eski dostları büyür ve onlara inanılmaz bir hikâye anlatması gerekir."
+  },
+  "en": {
+   "ad": "Revenge",
+   "kisa": "Everyone forgot, except one.",
+   "metin": "Everyone is born again, and nobody remembers a thing. Except Roberto. For fifteen years he protects, alone, a city that calls him the man in the park. Then his old friends grow up, and he has an unbelievable story to tell them."
+  },
+  "ayni": "y-kule"
+ },
+ {
+  "no": 5,
+  "renk": "#8E8783",
+  "gorsel": "p05",
+  "tr": {
+   "ad": "Kızıl Göz",
+   "kisa": "Şehir bir gecede işgal ediliyor.",
+   "metin": "Yağmurlu bir gece savaş gemileri şehrin üstüne çöker. İmparator Valkor halkını kurtarmak için bir kuşun şarkısını istiyor. Halkı metro sığınağına indir, işgal altındaki sokaklarda diren. Bu savaşın bir bedeli olacak."
+  },
+  "en": {
+   "ad": "The Crimson Eye",
+   "kisa": "The city falls in a single night.",
+   "metin": "On a night of rain, warships settle over the city. Emperor Valkor wants a bird's song to save his own people. Lead the crowds down to the subway shelter, resist in the occupied streets. This war will have a price."
+  },
+  "ayni": "y-valkor"
+ },
+ {
+  "no": 6,
+  "renk": "#E0632F",
+  "gorsel": "p06",
+  "tr": {
+   "ad": "Sönmüş Güneş",
+   "kisa": "Güneşi sönmüş bir dünyaya iniyorsun.",
+   "metin": "Garfield yarığın öbür tarafında kaldı. Roberto her gece gökyüzünde aynı şeyi görüyor: üç kez yanıp sönen mor bir ışık. Onu bulmak için güneşi sönmüş bir dünyaya iner ve düşman sandığı halkla tanışır."
+  },
+  "en": {
+   "ad": "The Dead Sun",
+   "kisa": "Down into a world whose sun has gone out.",
+   "metin": "Garfield is lost on the other side of the rift. Every night Roberto sees the same thing in the sky: a violet light that flashes three times. To find him, he goes down into a world whose sun has gone out, and meets the people he thought were his enemies."
+  },
+  "ayni": "y-ates"
+ },
+ {
+  "no": 7,
+  "renk": "#5458D6",
+  "gorsel": "p07",
+  "tr": {
+   "ad": "Yıldızsız Gece",
+   "kisa": "Yıldızlar birer birer sönüyor.",
+   "metin": "Ekip ilk kez yıkmıyor, inşa ediyor: kendi şatoları ve kulede her gece üç kez yanan bir fener. Fenerin ilk yandığı gece yıldızlar cevap vereceğine birer birer söner. Gökten, üstünde ekibin eskimiş üniformasıyla bir yabancı düşer."
+  },
+  "en": {
+   "ad": "Starless Night",
+   "kisa": "The stars go out, one by one.",
+   "metin": "For once the team is building something: a castle of their own, with a lantern in its tower that flashes three times every night. On the first night they light it, the stars go out one by one instead of answering. A stranger falls from the sky, wearing a worn-out version of the team's own uniform."
+  },
+  "ayni": "g14"
+ },
+ {
+  "no": 8,
+  "renk": "#E7A92F",
+  "gorsel": "p08",
+  "tr": {
+   "ad": "Hasat",
+   "kisa": "Bir gecede bütün diyarı buğday kaplıyor.",
+   "metin": "Yeni bir yıldız dört kez yanıp söner. Çocukken bu “kaç” demekti. Sabah olduğunda bütün diyar buğdayla kaplıdır ve sofrada çok yaşlı, çok kibar bir misafir çayını içmektedir."
+  },
+  "en": {
+   "ad": "The Harvest",
+   "kisa": "Overnight, wheat covers the whole realm.",
+   "metin": "A new star flashes four times. When they were children, that meant “run.” By morning the whole realm is covered in wheat, and a very old, very polite guest is having tea at their table."
+  },
+  "ayni": "y-sofra"
+ },
+ {
+  "no": 9,
+  "renk": "#8E1230",
+  "gorsel": "p09",
+  "sure": {
+   "tr": "yaklaşık 30 dakika",
+   "en": "about 30 minutes"
+  },
+  "tr": {
+   "ad": "Toprağın Sahibi",
+   "kisa": "Kapılarda kırmızı mühür: Tahliye.",
+   "metin": "Roberto hiçbir şey hatırlamıyor. Garfield her sabah aynı bankta ona baştan anlatıyor. Sonra kapılarda kırmızı mühürler belirir: “Tahliye.” Toprağın bir sahibi vardır ve bin yıllık kirayı istemektedir."
+  },
+  "en": {
+   "ad": "The Owner of the Land",
+   "kisa": "A red seal on every door: Eviction.",
+   "metin": "Roberto doesn't remember anything. Every morning, on the same bench, Garfield tells him the story from the beginning. Then red seals appear on the doors: “Eviction.” The land has an owner, and she wants a thousand years of rent."
+  },
+  "ayni": "g20"
+ },
+ {
+  "no": 10,
+  "renk": "#2E8AA8",
+  "gorsel": "p10",
+  "yeni": true,
+  "sure": {
+   "tr": "yaklaşık 40 dakika",
+   "en": "about 40 minutes"
+  },
+  "tr": {
+   "ad": "Karşı Kıyı",
+   "kisa": "Deniz çekiliyor. Çekilen deniz geri gelir.",
+   "metin": "Herkes gökyüzünden yeni bir düşman bekliyor. Onun yerine bir çocuk resmi geliyor. Körfezin öbür yakasında, kazanılmış bir savaşın bedelini ödemiş küçük bir kasaba ve her gece uzaktaki bir ışığa cevap veren bir fener bekçisi var. Sonra deniz geri çekiliyor."
+  },
+  "en": {
+   "ad": "The Far Shore",
+   "kisa": "The sea pulls back. And then it returns.",
+   "metin": "Everyone is watching the sky for the next enemy. What comes instead is a child's drawing. Across the bay there is a small town that paid for a war someone else won, and a lighthouse keeper who answers a distant light every night. Then the sea pulls back."
+  },
+  "ayni": "g27"
+ }
 ]

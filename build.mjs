@@ -222,12 +222,12 @@ ${fragman(d)}
 </section>
 <section class="gokyuzu">
   <div class="sar bas"><h2>${m.gokyuzu}</h2><p>${m.gokyuzuAlt}</p></div>
-  <div class="serit">${PAKET.map((p) => `<a href="${S.paketler}#${slug(p[d].ad)}" style="--renk:${p.renk}">${resim(p.gorsel, { sizes: '(max-width: 820px) 100vw, 420px' })}<span class="ad">${p[d].ad}</span><span class="kisa">${p[d].kisa}</span></a>`).join('')}</div>
+  <div class="serit">${PAKET.map((p) => `<a href="${S.paketler}#${slug(p[d].ad)}" style="--renk:${p.renk}">${resim(p.gorsel, { sizes: '(max-width: 820px) 100vw, 1100px', stil: p.konum ? `object-position:${p.konum}` : '' })}<span class="ad">${p[d].ad}</span><span class="kisa">${p[d].kisa}</span></a>`).join('')}</div>
 </section>
 <section class="anlar">
   <div class="sar">
     <div class="bas"><h2>${m.hikaye}</h2><p>${m.hikayeAlt}</p></div>
-    ${secili.map((h, i) => `<article class="an an-${i + 1}"><a href="${S.hikaye}#${h.id[d]}">${resim(h.gorsel, { sizes: i ? '(max-width: 820px) 100vw, 40vw' : '(max-width: 820px) 100vw, 60vw' })}</a><div><h3><a href="${S.hikaye}#${h.id[d]}">${esc(h[d])}</a></h3>${ilkCumle(h, i ? 1 : 2)}<a class="gec" href="${S.hikaye}#${h.id[d]}">${m.devam}</a></div></article>`).join('')}
+    ${secili.map((h, i) => `<article class="an an-${i + 1}"><a href="${S.hikaye}#${h.id[d]}">${resim(h.gorsel, { sizes: i ? '(max-width: 820px) 100vw, 40vw' : '(max-width: 820px) 100vw, 60vw', stil: h.konum ? `object-position:${h.konum}` : '' })}</a><div><h3><a href="${S.hikaye}#${h.id[d]}">${esc(h[d])}</a></h3>${ilkCumle(h, i ? 1 : 2)}<a class="gec" href="${S.hikaye}#${h.id[d]}">${m.devam}</a></div></article>`).join('')}
     <p class="tumu"><a class="gec" href="${S.hikaye}">${m.tumHikaye}</a></p>
   </div>
 </section>
@@ -246,14 +246,14 @@ const duyuru = (x, d) => `<article class="yazi">
   <div class="sar dar"><p class="ust-bilgi"><time datetime="${x.zaman}">${tarih(x.zaman, d)}</time></p><h1>${esc(x[d])}</h1>${md(x.govde[d], d)}
   <p class="tumu">${x.surum ? `<a class="gec" href="${SAYFA[d].surumler}#v${x.surum.replace('.', '-')}">${M[d].ilgiliSurum(x.surum)}</a>` : ''}<a class="gec" href="${SAYFA[d].duyurular}">${M[d].duyuruGeri}</a></p></div>
 </article>`;
-const hikaye = (d) => `${kapak('g36', M[d].hikayeB, M[d].hikayeA, '50% 60%')}
+const hikaye = (d) => `${kapak('hero', M[d].hikayeB, M[d].hikayeA, '72% 38%')}
 <section class="kod"><div class="sar iki"><h2>${M[d].hikayeKod}</h2><dl>${M[d].kod.map(([k, v], i) => `<div><dt>${k}</dt><dd>${v}</dd><i style="--n:${i + 1}" aria-hidden="true">${'<b></b>'.repeat(i + 1)}</i></div>`).join('')}</dl></div></section>
 <div class="oyku-liste">${HIKAYE.map((h, i) => `<article class="oyku${i % 2 ? ' ters' : ''}" id="${h.id[d]}">
-  <div class="oyku-gorsel">${resim(h.gorsel, { sizes: '(max-width: 900px) 100vw, 56vw' })}</div>
+  <div class="oyku-gorsel">${resim(h.gorsel, { sizes: '(max-width: 900px) 100vw, 56vw', stil: h.konum ? `object-position:${h.konum}` : '' })}</div>
   <div class="oyku-yazi"><h2>${esc(h[d])}</h2>${md(h.govde[d], d)}<p class="nereden"><a href="${SAYFA[d].paketler}#${slug(PAKET[h.paket][d].ad)}">${M[d].hikayePaket(PAKET[h.paket][d].ad)}</a></p></div>
 </article>`).join('')}</div>`;
 const paketler = (d) => { const m = M[d]; return `${kapak('g21', m.paketlerB, m.paketlerA, '50% 70%')}
-<div class="paket-liste">${PAKET.map((p) => { const x = p[d], s = SURUM.find((v) => v.paket === String(p.no)), h = HIKAYE.find((y) => y.paket === p.no && p.no); const im = GALERI.filter((g) => g.paket === p.no && !g.arayuz).map((g) => g.gorsel).filter((g) => g !== p.genis).slice(0, 2); return `<section class="paket" id="${slug(x.ad)}" style="--renk:${p.renk}">
+<div class="paket-liste">${PAKET.map((p) => { const x = p[d], s = SURUM.find((v) => v.paket === String(p.no)), h = HIKAYE.find((y) => y.paket === p.no && p.no); const im = GALERI.filter((g) => g.paket === p.no && !g.arayuz).map((g) => g.gorsel).filter((g) => g !== p.genis && g !== p.ayni).slice(0, 2); return `<section class="paket" id="${slug(x.ad)}" style="--renk:${p.renk}">
   <div class="paket-gorsel">${resim(p.genis ?? p.gorsel, { sizes: '100vw' })}</div>
   <div class="sar iki">
     <div class="sol"><h2>${x.ad}${p.yeni ? ` <em>${m.yeni}</em>` : ''}</h2><dl>${x.bolum ? `<div><dt>${m.bolumler}</dt><dd>${x.bolum.replace(/^[^:]+: /, '')}</dd></div>` : ''}${p.sure ? `<div><dt>${m.sure}</dt><dd>${p.sure[d]}</dd></div>` : ''}</dl></div>

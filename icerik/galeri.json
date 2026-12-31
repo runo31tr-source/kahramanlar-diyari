@@ -1,5 +1,11 @@
 [
  {
+  "gorsel": "y-derya",
+  "paket": 10,
+  "tr": "Derya fenerin tepesinden şehre bakıyor.",
+  "en": "Pearl looks toward the city from the top of the lighthouse."
+ },
+ {
   "gorsel": "g27",
   "paket": 10,
   "tr": "Bir yıl sonra yeniden yanan fener.",
@@ -126,6 +132,12 @@
   "en": "The Garden, where every realm is planted."
  },
  {
+  "gorsel": "y-ucak",
+  "paket": 7,
+  "tr": "Vutan ve ÇELİK-7, Kartal-1’in başında.",
+  "en": "Vutan and STEEL-7 with the Eagle-1."
+ },
+ {
   "gorsel": "g14",
   "paket": 7,
   "tr": "Yıldızsız Gece’nin son savaşı.",
@@ -144,16 +156,40 @@
   "en": "The road to the castle in the Ash Realm."
  },
  {
+  "gorsel": "y-ordu",
+  "paket": 5,
+  "tr": "Kül Lejyonu sefere hazırlanıyor.",
+  "en": "The Ash Legion prepares for war."
+ },
+ {
   "gorsel": "g11",
   "paket": 5,
   "tr": "İşgal altındaki meydanda ekip yan yana.",
   "en": "The team side by side in the occupied plaza."
  },
  {
+  "gorsel": "y-park",
+  "paket": 4,
+  "tr": "On beş yıl sonra Roberto, parkta.",
+  "en": "Roberto in the park, fifteen years later."
+ },
+ {
+  "gorsel": "y-kule",
+  "paket": 4,
+  "tr": "Kalp Kulesi’nin yerinde yükselen kara kule.",
+  "en": "The black tower, where the Heart Tower used to stand."
+ },
+ {
   "gorsel": "g10",
   "paket": 4,
   "tr": "Kral Nyx’in şehri, kara kulenin gölgesinde.",
   "en": "King Nyx’s city, in the shadow of the black tower."
+ },
+ {
+  "gorsel": "y-tunek",
+  "paket": 3,
+  "tr": "Limon, altın tüneğinde.",
+  "en": "Limon on his golden perch."
  },
  {
   "gorsel": "g09",
@@ -168,16 +204,42 @@
   "en": "The siege in the courtyard of the Canary Castle."
  },
  {
+  "gorsel": "u-sato",
+  "paket": 3,
+  "tr": "Pazar yerinde kuşatma.",
+  "en": "Under siege in the market.",
+  "arayuz": true
+ },
+ {
+  "gorsel": "y-uclu",
+  "paket": 2,
+  "tr": "Vutan, Roberto ve Garfield meydanda.",
+  "en": "Vutan, Roberto and Garfield in the plaza."
+ },
+ {
+  "gorsel": "y-kale",
+  "paket": 2,
+  "tr": "Zerak’ın kalesi şehrin üstünde.",
+  "en": "Zerak’s castle above the city."
+ },
+ {
   "gorsel": "g07",
   "paket": 2,
   "tr": "Buz Diyarı, eksi kırk derece.",
   "en": "The Frost Realm, forty below."
  },
  {
-  "gorsel": "g06",
+  "gorsel": "u-buz",
   "paket": 2,
-  "tr": "Öteki Diyar iyileştikten sonra yeşerdi.",
-  "en": "The Other Realm turned green again once it healed."
+  "tr": "Buz Diyarı’nda pusu.",
+  "en": "An ambush in the Frost Realm.",
+  "arayuz": true
+ },
+ {
+  "gorsel": "y-dev",
+  "paket": 1,
+  "tr": "Kara Kral Obsidyen, Kalp Kulesi’nin arkasında.",
+  "en": "The Obsidian King behind the Heart Tower."
  },
  {
   "gorsel": "g04",
@@ -192,10 +254,16 @@
   "en": "On the shore of the Other Realm, under an emerald sky."
  },
  {
-  "gorsel": "g01",
+  "gorsel": "y-gemi",
   "paket": 0,
-  "tr": "Gökyüzünde açılan kapı, şehrin ana caddesinden.",
-  "en": "The gate in the sky, seen from the main avenue."
+  "tr": "Kaptan Karafırtına’nın amiral gemisi.",
+  "en": "Captain Blackstorm’s flagship."
+ },
+ {
+  "gorsel": "y-portal",
+  "paket": 0,
+  "tr": "Gökyüzündeki kapıdan çıkan korsanlar.",
+  "en": "Pirates coming through the gate in the sky."
  },
  {
   "gorsel": "g02",
@@ -208,5 +276,19 @@
   "paket": 0,
   "tr": "Kara Fırtına’nın güvertesi, bulutların üstünde.",
   "en": "The deck of the Black Storm, above the clouds."
+ },
+ {
+  "gorsel": "u-sehir",
+  "paket": 0,
+  "tr": "Şehir meydanı için savaş.",
+  "en": "The fight for the plaza.",
+  "arayuz": true
+ },
+ {
+  "gorsel": "u-gemi",
+  "paket": 0,
+  "tr": "Kara Fırtına’nın güvertesinde.",
+  "en": "On the deck of the Black Storm.",
+  "arayuz": true
  }
 ]

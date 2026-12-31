@@ -3,6 +3,7 @@ tr: Karşıdaki ışık
 en: The light across the water
 paket: 10
 gorsel: h-derya
+konum: 100% 50%
 ---
 Fener bekçiliğinin ilk haftasında Derya karşı kıyıda küçük bir ışık gördü. Şehrin kenarındaki parkta, üç kez yanıp söndü.
 
