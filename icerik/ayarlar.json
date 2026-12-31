@@ -11,8 +11,17 @@
     "en": null
   },
   "demo": {
-    "windows": { "dosya": "https://github.com/runo31tr-source/kahramanlar-diyari/releases/download/demo-v7.2/KahramanlarDiyari_Demo_Windows.zip", "bayt": 103839086 },
-    "android": { "dosya": "https://github.com/runo31tr-source/kahramanlar-diyari/releases/download/demo-v7.2/KahramanlarDiyari_Demo.apk", "bayt": 111751823 },
-    "linux": { "dosya": "https://github.com/runo31tr-source/kahramanlar-diyari/releases/download/demo-v7.2/KahramanlarDiyari_Demo_Linux.tar.gz", "bayt": 103853104 }
+    "windows": {
+      "dosya": "https://kahramanlar-diyari-std.itch.io/kahramanlar-dyari-land-of-heores",
+      "bayt": 11534336
+    },
+    "android": {
+      "dosya": "https://kahramanlar-diyari-std.itch.io/kahramanlar-dyari-land-of-heores",
+      "bayt": 11534336
+    },
+    "linux": {
+      "dosya": "https://kahramanlar-diyari-std.itch.io/kahramanlar-dyari-land-of-heores",
+      "bayt": 11534336
+    }
   }
 }
