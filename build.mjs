@@ -126,7 +126,7 @@ const LOGO = Object.fromEntries(DILLER.map((d) => [d, oku(`statik/gorsel/logo-${
 function sayfa({ d, bolum = 'kd', anahtar, yol, otekiYol, baslik, aciklama, govde, sinif = '', og, jsonld }) {
   const m = M[d], S = SAYFA[d], st = ST[d], SS = STUDYO_SAYFA[d], studyo = bolum === 'studyo';
   const tam = anahtar === 'ana' ? baslik : `${baslik} | ${studyo ? st.ad : m.oyun}`;
-  const ogg = A.adres + `/gorsel/${og ?? 'og-' + d}.jpg`;
+  const ogg = A.adres + varlik(`gorsel/${og ?? 'og-' + d}.jpg`);
   const link = (k, ek = '') => `<a href="${S[k]}"${k === anahtar ? ' aria-current="page"' : ''}${ek}>${m.menu[k]}</a>`;
   const dilLink = (x) => x === d ? `<span aria-current="true" lang="${x}">${x.toUpperCase()}</span>` : `<a href="${otekiYol}" lang="${x}" hreflang="${x}" data-dil="${x}" title="${x === 'tr' ? 'Türkçe' : 'English'}">${x.toUpperCase()}</a>`;
   const dil = `<span class="dil" role="group" aria-label="${m.dil}">${dilLink('tr')}${dilLink('en')}</span>`;
@@ -411,7 +411,7 @@ const stDuyurular = (d) => `<section class="st-haberler sayfa">
 const ibreler = (sinif, ek = '') => `<svg class="ibreler ${sinif}" viewBox="-1 -1 2 2" aria-hidden="true">${ek}<path class="ak" d="${IBRE.akrep}"/><path class="yel" fill-rule="evenodd" d="${IBRE.yelkovan}"/><circle class="gobek" r=".05"/></svg>`;
 const ykAd = (d) => `<span class="gizli">${YK[d].ad}</span><span class="yk-ad" aria-hidden="true">YELK<svg viewBox="-1 -1 2 2"><circle r=".865" fill="none" stroke="currentColor" stroke-width=".27"/><path class="yel" d="M0 .12V-.6" stroke="currentColor" stroke-width=".13"/><path class="ak" d="M0 .12V-.42" stroke="currentColor" stroke-width=".19"/></svg>VAN</span>`;
 const ykYayinda = (d) => `<div class="yk-yayinda" data-yayin="yelkovan"><p>${YK[d].yayinda}</p><a class="dugme" href="${Y.link}" rel="noopener">${YK[d].indir}</a></div>`;
-// açılış: canlı ibreli saat kulesi. Saat 11.48'de durur; çıkışa 12 dakika kala yürümeye başlar (site.js)
+// açılış: canlı ibreli saat kulesi. Saat 11.48'de durur; çıkışa 12 dakika kala yürümeye başlar, çıkışta iki ibre on ikide buluşur (site.js)
 function ykAcilis(d, anaSayfa, alt = '') {
   const t = YK[d], h = anaSayfa ? 'h2' : 'h1';
   return `<section class="yk yk-acilis${alt ? ' seritli' : ''}" data-kule="${Y.cikis}">

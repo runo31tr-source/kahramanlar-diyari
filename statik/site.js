@@ -143,13 +143,18 @@
     });
   }
 
-  // Yelkovan'ın saati: on ikiye on iki kalada durur. Çıkışa 12 dakika kala yürümeye başlar, sonra hep Türkiye saatini gösterir.
+  // Yelkovan'ın saati: on ikiye on iki kalada durur. Çıkışa 12 dakika kala yürümeye başlar, çıkış anında iki ibre on ikide buluşur. Birkaç saniye sonra hızla dönüp Türkiye saatini yakalar ve hep onu gösterir.
   const kule = $('[data-kule]');
   if (kule) {
     const h = Date.parse(kule.dataset.kule), DUR = 4248, el = kule, soz = $('.st-cevap', kule), b = $('[data-it]', kule); let itiliyor = false; // 4248 derece: 11 tur + 48 dakika
-    const yuruyor = () => Date.now() >= h - 72e4;
+    const yuruyor = () => Date.now() >= h - 72e4, fark = (h / 1000 + 10800) % 86400 - 43200; // fark: çıkış saatiyle on iki arasındaki saniye
     const koy = (yel, ak) => { el.style.setProperty('--yel', yel + 'deg'); el.style.setProperty('--ak', ak + 'deg'); };
-    const vur = () => { if (yuruyor()) { const s = (Date.now() / 1000 + 10800) % 86400; kule.classList.add('yuruyor'); if (!itiliyor) koy(s / 10, s / 120); } setTimeout(vur, yuruyor() ? 1000 - Date.now() % 1000 + 8 : Math.min(3e4, h - 72e4 - Date.now() + 8)); };
+    const vur = () => {
+      if (!yuruyor()) { setTimeout(vur, Math.min(3e4, h - 72e4 - Date.now() + 8)); return; }
+      const g = (Date.now() - h - 3000) / 8000, p = Math.min(1, Math.max(0, sakin && g > 0 ? 1 : g)), s = (Date.now() / 1000 + 10800) % 86400 - fark * (1 - p * p * (3 - 2 * p));
+      kule.classList.add('yuruyor'); if (!itiliyor) koy(s / 10, s / 120);
+      if (p > 0 && p < 1) requestAnimationFrame(vur); else setTimeout(vur, 1000 - Date.now() % 1000 + 8);
+    };
     vur();
     const tak = (c, t, f, g, u) => { const n = c.createBuffer(1, c.sampleRate * u, c.sampleRate), v = n.getChannelData(0); for (let i = 0; i < v.length; i++) v[i] = (Math.random() * 2 - 1) * Math.exp(-i / (c.sampleRate * u * .16)); const k = c.createBufferSource(), q = c.createBiquadFilter(), a = c.createGain(); k.buffer = n; q.type = 'bandpass'; q.frequency.value = f; q.Q.value = 5; a.gain.value = g; k.connect(q).connect(a).connect(c.destination); k.start(t); };
     b.addEventListener('click', async () => {
