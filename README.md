@@ -1,9 +1,10 @@
-# Kahramanlar Diyarı
+# Kahramanlar Diyarı Studios
 
-Kahramanlar Diyarı / Land of Heroes oyununun resmi sitesi. Türkçe ve İngilizce.
+Kahramanlar Diyarı Studios'un resmi sitesi. Türkçe ve İngilizce.
 
-- Site: https://kahramanlar-diyari.vercel.app
-- Demo dosyaları: `statik/demo/` (sitede https://kahramanlar-diyari.vercel.app/tr/indir)
+- Stüdyo: https://kahramanlar-diyari.vercel.app
+- Kahramanlar Diyarı: https://kahramanlar-diyari.vercel.app/tr/kahramanlar-diyari
+- Demo dosyaları: `statik/demo/` (sitede https://kahramanlar-diyari.vercel.app/tr/kahramanlar-diyari/indir)
 - Tam sürüm: https://kahramanlar-diyari-std.itch.io/kahramanlar-dyari-land-of-heores
 
 ## Yeni duyuru eklemek
@@ -14,6 +15,7 @@ Kahramanlar Diyarı / Land of Heroes oyununun resmi sitesi. Türkçe ve İngiliz
 ```
 ---
 tarih: 2027-01-15
+oyun: kahramanlar-diyari
 tr: Türkçe başlık
 en: English title
 ozet-tr: Listede görünen tek cümle.
@@ -31,6 +33,8 @@ English text.
 
 `gorsel` için kullanılabilecek adlar `icerik/gorseller.json` dosyasında yazıyor.
 
+`oyun` duyurunun kime ait olduğunu söyler: `kahramanlar-diyari`, `dreamstage` ya da `studyo`. Stüdyonun duyurular sayfası hepsini gösterir, Kahramanlar Diyarı'nın sayfası yalnızca kendi duyurularını gösterir. Satırı yazmazsan duyuru Kahramanlar Diyarı'nın sayılır. Yeni bir oyun eklemek için `icerik/metin.mjs` içindeki `OYUN` listesine bir satır ekle.
+
 ## Neyi nereden değiştiririm?
 
 | Ne | Nerede |
@@ -41,7 +45,7 @@ English text.
 | Kahramanlar | `icerik/kahramanlar.json` |
 | Fotoğrafların altındaki yazılar | `icerik/galeri.json` |
 | Demo dosyalarının yeri, itch.io ve YouTube adresleri, son sürüm numarası | `icerik/ayarlar.json` |
-| Düğme ve başlık yazıları | `icerik/metin.mjs` |
+| Düğme ve başlık yazıları (stüdyo sayfaları: `ST`, oyun sayfaları: `M`) | `icerik/metin.mjs` |
 
 ## Bilgisayarda denemek
 
@@ -58,4 +62,4 @@ Yazı tipleri: Anton ve Barlow (SIL Open Font License 1.1).
 
 ## Geri sayım
 
-`icerik/ayarlar.json` içindeki `sayac` bölümü ana sayfadaki geri sayımı açar: `hedef` bitiş anı, `baslangic` başlangıç anı (sonundaki `+03:00` Türkiye saati), `tr` ve `en` başlık yazısı. Sayfadaki küçük ışık bu iki an arasında şehirden fenere doğru ilerler. Süre dolunca yazı kendiliğinden `bitti-tr` ve `bitti-en` yazısına döner. Tam sürüm itch.io'ya yüklenince `itchSurum` değerini yeni sürüm yap, geri sayım siteden kalkar.
+`icerik/ayarlar.json` içindeki `sayac` bölümü Kahramanlar Diyarı'nın ana sayfasındaki geri sayımı açar (stüdyo sayfasında da kalan süre yazar): `hedef` bitiş anı, `baslangic` başlangıç anı (sonundaki `+03:00` Türkiye saati), `tr` ve `en` başlık yazısı. Sayfadaki küçük ışık bu iki an arasında şehirden fenere doğru ilerler. Süre dolunca yazı kendiliğinden `bitti-tr` ve `bitti-en` yazısına döner. Tam sürüm itch.io'ya yüklenince `itchSurum` değerini yeni sürüm yap, geri sayım siteden kalkar.

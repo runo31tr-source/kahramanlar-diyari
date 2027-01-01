@@ -7,18 +7,63 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/", "has": [{ "type": "cookie", "key": "dil", "value": "tr" }], "destination": "/tr", "permanent": false },
-    { "source": "/", "has": [{ "type": "cookie", "key": "dil", "value": "en" }], "destination": "/en", "permanent": false },
-    { "source": "/", "has": [{ "type": "header", "key": "accept-language", "value": "tr.*" }], "destination": "/tr", "permanent": false },
-    { "source": "/", "destination": "/en", "permanent": false }
+    {"source": "/", "has": [{"type": "cookie", "key": "dil", "value": "tr"}], "destination": "/tr", "permanent": false},
+    {"source": "/", "has": [{"type": "cookie", "key": "dil", "value": "en"}], "destination": "/en", "permanent": false},
+    {"source": "/", "has": [{"type": "header", "key": "accept-language", "value": "tr.*"}], "destination": "/tr", "permanent": false},
+    {"source": "/", "destination": "/en", "permanent": false},
+    {"source": "/tr/hikaye", "destination": "/tr/kahramanlar-diyari/hikaye", "permanent": true},
+    {"source": "/tr/ek-paketler", "destination": "/tr/kahramanlar-diyari/ek-paketler", "permanent": true},
+    {"source": "/tr/fotograflar", "destination": "/tr/kahramanlar-diyari/fotograflar", "permanent": true},
+    {"source": "/tr/surumler", "destination": "/tr/kahramanlar-diyari/surumler", "permanent": true},
+    {"source": "/tr/indir", "destination": "/tr/kahramanlar-diyari/indir", "permanent": true},
+    {"source": "/en/story", "destination": "/en/land-of-heroes/story", "permanent": true},
+    {"source": "/en/expansions", "destination": "/en/land-of-heroes/expansions", "permanent": true},
+    {"source": "/en/screenshots", "destination": "/en/land-of-heroes/screenshots", "permanent": true},
+    {"source": "/en/versions", "destination": "/en/land-of-heroes/versions", "permanent": true},
+    {"source": "/en/download", "destination": "/en/land-of-heroes/download", "permanent": true},
+    {"source": "/tr/duyurular/butun-oyun-bastan-isiklandirildi", "destination": "/tr/kahramanlar-diyari/duyurular/butun-oyun-bastan-isiklandirildi", "permanent": true},
+    {"source": "/tr/duyurular/kahramanlar-artik-konusuyor", "destination": "/tr/kahramanlar-diyari/duyurular/kahramanlar-artik-konusuyor", "permanent": true},
+    {"source": "/tr/duyurular/kis-indiriminde-tam-surum-ucretsiz", "destination": "/tr/kahramanlar-diyari/duyurular/kis-indiriminde-tam-surum-ucretsiz", "permanent": true},
+    {"source": "/tr/duyurular/onuncu-ek-paket-bitti-karsi-kiyi", "destination": "/tr/kahramanlar-diyari/duyurular/onuncu-ek-paket-bitti-karsi-kiyi", "permanent": true},
+    {"source": "/tr/duyurular/resmi-sitemiz-acildi", "destination": "/tr/kahramanlar-diyari/duyurular/resmi-sitemiz-acildi", "permanent": true},
+    {"source": "/tr/duyurular/yeni-fragman-turkce-ve-ingilizce", "destination": "/tr/kahramanlar-diyari/duyurular/yeni-fragman-turkce-ve-ingilizce", "permanent": true},
+    {"source": "/en/news/a-new-trailer-in-english-and-turkish", "destination": "/en/land-of-heroes/news/a-new-trailer-in-english-and-turkish", "permanent": true},
+    {"source": "/en/news/our-official-site-is-open", "destination": "/en/land-of-heroes/news/our-official-site-is-open", "permanent": true},
+    {"source": "/en/news/the-full-game-is-free-during-the-winter-sale", "destination": "/en/land-of-heroes/news/the-full-game-is-free-during-the-winter-sale", "permanent": true},
+    {"source": "/en/news/the-heroes-can-talk-now", "destination": "/en/land-of-heroes/news/the-heroes-can-talk-now", "permanent": true},
+    {"source": "/en/news/the-tenth-expansion-is-finished-the-far-shore", "destination": "/en/land-of-heroes/news/the-tenth-expansion-is-finished-the-far-shore", "permanent": true},
+    {"source": "/en/news/the-whole-game-has-been-relit", "destination": "/en/land-of-heroes/news/the-whole-game-has-been-relit", "permanent": true}
   ],
   "headers": [
-    { "source": "/(gorsel|yazi|video|ses|demo)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
-    { "source": "/(.*)", "headers": [
-      { "key": "X-Content-Type-Options", "value": "nosniff" },
-      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-      { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
-      { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
-    ] }
+    {
+      "source": "/(gorsel|yazi|video|ses|demo)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    }
   ]
 }

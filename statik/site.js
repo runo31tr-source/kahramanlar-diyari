@@ -1,4 +1,4 @@
-/* Kahramanlar Diyarı sitesi */
+/* Kahramanlar Diyarı Studios sitesi */
 (() => {
   const $ = (s, k = document) => k.querySelector(s), $$ = (s, k = document) => [...k.querySelectorAll(s)];
   const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -94,6 +94,32 @@
       };
       vur();
     }
+  }
+
+  // stüdyo açılışı: yerine geçince ışık titrer, perdeye bir gölge daha düşer
+  const pe = $('[data-perde]');
+  if (pe) {
+    const b = $('[data-otur]', pe), soz = $('.st-cevap', pe);
+    const klak = () => { // leyleğin gagası: iki kuru tahta vuruşu, ardından alçak bir uğultu
+      try {
+        const c = new AudioContext(), t = c.currentTime + 0.05;
+        for (const a of [0, 0.17]) {
+          const n = c.createBuffer(1, c.sampleRate * 0.09, c.sampleRate), v = n.getChannelData(0);
+          for (let i = 0; i < v.length; i++) v[i] = (Math.random() * 2 - 1) * Math.exp(-i / (c.sampleRate * 0.011));
+          const k = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); k.buffer = n; f.type = 'bandpass'; f.frequency.value = a ? 1050 : 1350; f.Q.value = 2.6; g.gain.value = 0.9; k.connect(f).connect(g).connect(c.destination); k.start(t + a);
+        }
+        const g = c.createGain(); g.gain.setValueAtTime(0, t + 0.5); g.gain.linearRampToValueAtTime(0.09, t + 1.6); g.gain.exponentialRampToValueAtTime(0.0005, t + 6.5); g.connect(c.destination);
+        for (const q of [55, 58.3, 82.4]) { const o = c.createOscillator(); o.type = 'triangle'; o.frequency.value = q; o.connect(g); o.start(t + 0.5); o.stop(t + 6.6); }
+        setTimeout(() => c.close(), 7500);
+      } catch { /* ses açılamazsa sessiz kalsın */ }
+    };
+    b.addEventListener('click', async () => {
+      if (b.disabled) return; b.disabled = true; klak();
+      if (!sakin) { pe.classList.add('sonuk'); await bekle(170); pe.classList.remove('sonuk'); await bekle(90); pe.classList.add('sonuk'); await bekle(420); }
+      pe.classList.add('oturdu'); await bekle(sakin ? 0 : 260); pe.classList.remove('sonuk'); await bekle(500);
+      soz.textContent = soz.dataset.soz; soz.classList.add('goster');
+      await bekle(8500); soz.classList.remove('goster'); pe.classList.remove('oturdu'); await bekle(700); soz.textContent = ''; b.disabled = false;
+    });
   }
 
   // fragman

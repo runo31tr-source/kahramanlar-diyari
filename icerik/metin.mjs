@@ -1,7 +1,46 @@
 // Sitedeki sabit yazılar. Sol taraf aynı kalmalı, sağdaki yazıları değiştirebilirsin.
+// SAYFA: Kahramanlar Diyarı'nın sayfaları. STUDYO_SAYFA: stüdyonun kendi sayfaları.
 export const SAYFA = {
-  tr: { ana: '/tr', duyurular: '/tr/duyurular', hikaye: '/tr/hikaye', paketler: '/tr/ek-paketler', galeri: '/tr/fotograflar', surumler: '/tr/surumler', indir: '/tr/indir' },
-  en: { ana: '/en', duyurular: '/en/news', hikaye: '/en/story', paketler: '/en/expansions', galeri: '/en/screenshots', surumler: '/en/versions', indir: '/en/download' },
+  tr: { ana: '/tr/kahramanlar-diyari', duyurular: '/tr/kahramanlar-diyari/duyurular', hikaye: '/tr/kahramanlar-diyari/hikaye', paketler: '/tr/kahramanlar-diyari/ek-paketler', galeri: '/tr/kahramanlar-diyari/fotograflar', surumler: '/tr/kahramanlar-diyari/surumler', indir: '/tr/kahramanlar-diyari/indir' },
+  en: { ana: '/en/land-of-heroes', duyurular: '/en/land-of-heroes/news', hikaye: '/en/land-of-heroes/story', paketler: '/en/land-of-heroes/expansions', galeri: '/en/land-of-heroes/screenshots', surumler: '/en/land-of-heroes/versions', indir: '/en/land-of-heroes/download' },
+};
+export const STUDYO_SAYFA = {
+  tr: { ana: '/tr', oyunlar: '/tr#oyunlar', duyurular: '/tr/duyurular' },
+  en: { ana: '/en', oyunlar: '/en#games', duyurular: '/en/news' },
+};
+// Duyurulardaki "oyun:" satırına bu adlardan biri yazılır. "sayfasi" olan oyunun duyuruları kendi sayfasında açılır.
+export const OYUN = {
+  'kahramanlar-diyari': { tr: 'Kahramanlar Diyarı', en: 'Land of Heroes', renk: '#ffd25a', sayfasi: true },
+  dreamstage: { tr: 'Dreamstage', en: 'Dreamstage', renk: '#ff8f66' },
+  studyo: { tr: 'Stüdyodan', en: 'From the studio', renk: '#bdb8dc' },
+};
+
+// Stüdyo sayfalarındaki yazılar
+export const ST = {
+  tr: {
+    ad: 'Kahramanlar Diyarı Studios', menu: { oyunlar: 'Oyunlar', duyurular: 'Duyurular' },
+    baslikAna: 'Kahramanlar Diyarı Studios: resmi site',
+    aciklamaAna: 'Kahramanlar Diyarı oyununun stüdyosu. Oyunlarımız, duyurular ve yeni korku oyunumuz Dreamstage.',
+    yeni: ['Yeni oyunumuz:', 'Dreamstage'], yeniAlt: 'Bina sabah yıkılacak. Bu gece son bir gösteri var ve altıncı koltuk hâlâ boş.',
+    yeniOku: 'Duyuruyu oku', otur: 'Yerine geç', oturdu: 'Gösteri sensiz bitmez.',
+    oyunlar: 'Oyunlar', kdAlt: 'Üç kahraman, bir ana oyun, on ek paket. Hepsi tek bir uzun hikâye. Windows, Android ve Linux’ta oynanıyor.',
+    kdGit: 'Kahramanlar Diyarı’nın sitesi', kdDemo: 'Ücretsiz demoyu indir',
+    sonDuyuru: 'Duyurular', tumDuyuru: 'Bütün duyurular', duyurularA: 'Bütün oyunlarımızdan haberler tek yerde.',
+    duyuruGeri: 'Bütün duyurular', stDuyuru: 'Stüdyonun bütün duyuruları', gorselNot: 'Bu resim duyuru için çizildi, oyunun içinden değil.',
+    altYazi: 'Kahramanlar Diyarı görüntüleri oyunun içinden, Dreamstage resmi duyuru için çizildi.', itch: 'itch.io sayfamız', anaSayfa: 'Ana sayfa',
+  },
+  en: {
+    ad: 'Land of Heroes Studios', menu: { oyunlar: 'Games', duyurular: 'News' },
+    baslikAna: 'Land of Heroes Studios: official site',
+    aciklamaAna: 'The studio behind Land of Heroes. Our games, the latest news, and our new horror game, Dreamstage.',
+    yeni: ['Our new game:', 'Dreamstage'], yeniAlt: 'The building comes down in the morning. Tonight there is one last show, and seat six is still empty.',
+    yeniOku: 'Read the announcement', otur: 'Take your seat', oturdu: 'The show can’t end without you.',
+    oyunlar: 'Games', kdAlt: 'Three heroes, one main game, ten expansions, and a single long story. Out on Windows, Android and Linux.',
+    kdGit: 'Go to the Land of Heroes site', kdDemo: 'Get the free demo',
+    sonDuyuru: 'News', tumDuyuru: 'All news', duyurularA: 'The latest from all of our games, in one place.',
+    duyuruGeri: 'All news', stDuyuru: 'All news from the studio', gorselNot: 'This picture was drawn for the announcement. It isn’t from the game.',
+    altYazi: 'The Land of Heroes pictures were captured in the game. The Dreamstage picture was drawn for the announcement.', itch: 'Our itch.io page', anaSayfa: 'Home',
+  },
 };
 
 export const M = {
@@ -22,7 +61,7 @@ export const M = {
     hikaye: 'Oyunda görünmeyen anlar', hikayeAlt: 'Kısa kısa yazılar. Hiçbiri oyunun sonunu söylemez.', devam: 'Devamını oku', tumHikaye: 'Bütün yazılar',
     indirB: 'Önce ücretsiz dene', indirAlt: 'Demoda ana oyunun ilk iki bölümü var. Kurulum yok: indir, aç, oyna.', indirSayfa: 'Kurulum adımları ve kontroller', tamSurum: 'Tam sürüm itch.io’da', tamSurumAlt: 'Dört bölüm ve ek paketler tek dosyada.', tamSurumSimdi: (i, z) => `Şu an v${i} ve ilk sekiz ek paket var. Son ikisi ${z ? `${z} geliyor` : 'yakında eklenecek'}.`, itchGit: 'itch.io sayfasına git',
     windows: 'Windows', android: 'Android', linux: 'Linux', indirDugme: (p) => `${p} demosunu indir`,
-    duyurularB: 'Duyurular', duyurularA: 'Kahramanlar Diyarı’ndan son haberler.', duyuruGeri: 'Bütün duyurular', ilgiliSurum: (s) => `v${s} sürüm notları`,
+    duyurularB: 'Duyurular', duyurularA: 'Kahramanlar Diyarı’ndan son haberler.', duyuruGeri: 'Kahramanlar Diyarı duyuruları', ilgiliSurum: (s) => `v${s} sürüm notları`,
     hikayeB: 'Hikâye', hikayeA: 'Oyunda görünmeyen küçük anlar. Kısa kısa yazılar, hiçbiri oyunun sonunu söylemez.', hikayePaket: (a) => `${a} ile ilgili`, hikayeKod: 'Fenerin dili', kod: [['Bir kez', 'Hiçbir şey. Elin çarpmıştır.'], ['İki kez', 'Gel.'], ['Üç kez', 'Buradayım.'], ['Dört kez', 'Kaç.'], ['Beş kez', 'Ona daha karar vermediler.']],
     paketlerB: 'Ek paketler', paketlerA: 'Ana oyunun üstüne on ek paket. Hepsi tek bir hikâye olarak, sırayla oynanıyor.', sure: 'Süre', bolumler: 'Bölümler', surumde: (s) => `v${s} ile geldi`, notlar: 'Sürüm notları', oykusu: 'Kısa yazıyı oku', yeni: 'Yeni',
     galeriB: 'Fotoğraflar', galeriA: 'Hepsi oyunun içinden. Büyütmek için bir tanesine dokun.', hepsi: 'Hepsi', arayuz: 'Oynanış', onceki: 'Önceki', sonraki: 'Sonraki', kapat: 'Kapat', buyut: 'Büyüt',
@@ -59,7 +98,7 @@ export const M = {
     hikaye: 'Moments the game never shows', hikayeAlt: 'Short pieces. None of them give away the ending.', devam: 'Read on', tumHikaye: 'All the pieces',
     indirB: 'Try it for free first', indirAlt: 'The demo has the first two chapters of the main game. No installation: download, open, play.', indirSayfa: 'Setup steps and controls', tamSurum: 'The full game is on itch.io', tamSurumAlt: 'Four chapters and the expansions in one file.', tamSurumSimdi: (i, z) => `Right now it has v${i} with the first eight expansions. The last two are coming ${z ?? 'soon'}.`, itchGit: 'Go to the itch.io page',
     windows: 'Windows', android: 'Android', linux: 'Linux', indirDugme: (p) => `Download the ${p} demo`,
-    duyurularB: 'News', duyurularA: 'The latest from the Land of Heroes.', duyuruGeri: 'All news', ilgiliSurum: (s) => `v${s} version notes`,
+    duyurularB: 'News', duyurularA: 'The latest from the Land of Heroes.', duyuruGeri: 'Land of Heroes news', ilgiliSurum: (s) => `v${s} version notes`,
     hikayeB: 'Story', hikayeA: 'Small moments the game never shows. Short pieces, and none of them give away the ending.', hikayePaket: (a) => (a === 'Main game' ? 'From the main game' : `From ${a}`), hikayeKod: 'What the lantern says', kod: [['One flash', 'Nothing. Your hand slipped.'], ['Two', 'Come.'], ['Three', 'I’m here.'], ['Four', 'Run.'], ['Five', 'They haven’t decided yet.']],
     paketlerB: 'Expansions', paketlerA: 'Ten expansions on top of the main game, played in order as one continuous story.', sure: 'Length', bolumler: 'Chapters', surumde: (s) => `Added in v${s}`, notlar: 'Version notes', oykusu: 'Read the short piece', yeni: 'New',
     galeriB: 'Screenshots', galeriA: 'All captured in the game. Tap one to see it larger.', hepsi: 'All', arayuz: 'Gameplay', onceki: 'Previous', sonraki: 'Next', kapat: 'Close', buyut: 'Enlarge',
