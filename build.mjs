@@ -111,6 +111,8 @@ function resim(ad, o = {}) {
 }
 
 // ---------- ortak parçalar ----------
+// sosyal medya: adresler ayarlar.json'da
+const sosyal = (itch) => [['Instagram', A.instagram], ['X', A.x], ['YouTube', A.youtube], ['itch.io', itch]].map(([ad, h]) => `<a href="${h}" rel="me noopener">${ad}</a>`);
 const LOGO = Object.fromEntries(DILLER.map((d) => [d, oku(`statik/gorsel/logo-${d}.svg`).match(/viewBox="[-\d.]+ [-\d.]+ ([\d.]+) ([\d.]+)"/).slice(1).map((x) => Math.round(Number(x)))])); // tam logonun ölçüleri
 function sayfa({ d, bolum = 'kd', anahtar, yol, otekiYol, baslik, aciklama, govde, sinif = '', og, jsonld }) {
   const m = M[d], S = SAYFA[d], st = ST[d], SS = STUDYO_SAYFA[d], studyo = bolum === 'studyo';
@@ -137,16 +139,16 @@ function sayfa({ d, bolum = 'kd', anahtar, yol, otekiYol, baslik, aciklama, govd
   const otekiDil = `<a href="${otekiYol}" hreflang="${oteki(d)}" lang="${oteki(d)}" data-dil="${oteki(d)}">${d === 'tr' ? 'English' : 'Türkçe'}</a>`;
   const alt = studyo ? `<footer class="alt">
   <div class="alt-ic">
-    <p class="alt-logo"><img src="${varlik(`gorsel/logo-${d}.svg`)}" width="${LOGO[d][0]}" height="${LOGO[d][1]}" alt="${st.ad}" loading="lazy"></p>
+    <p class="alt-logo"><img src="${varlik(`gorsel/logo-${d}.svg`)}" width="${LOGO[d][0]}" height="${LOGO[d][1]}" alt="${st.ad}"></p>
     <nav aria-label="${m.sayfalar}"><a href="${SS.ana}">${st.anaSayfa}</a><a href="${S.ana}">${m.oyun}</a>${stLink('duyurular')}</nav>
-    <nav aria-label="${m.takip}"><a href="${A.itchProfil}" rel="noopener">itch.io</a><a href="${A.youtube}" rel="noopener">YouTube</a>${otekiDil}</nav>
+    <nav aria-label="${m.takip}">${sosyal(A.itchProfil).join('')}${otekiDil}</nav>
     <p class="alt-not">© 2026–2027 ${st.ad}. ${st.altYazi}</p>
   </div>
 </footer>` : `<footer class="alt">
   <div class="alt-ic">
     <p class="alt-ad">${m.oyun}</p>
     <nav aria-label="${m.sayfalar}">${['duyurular', 'hikaye', 'paketler', 'galeri', 'surumler', 'indir'].map((k) => link(k)).join('')}</nav>
-    <nav aria-label="${m.takip}"><a href="${SS.ana}">${st.ad}</a><a href="${A.itch}" rel="noopener">itch.io</a><a href="${A.youtube}" rel="noopener">YouTube</a>${otekiDil}</nav>
+    <nav aria-label="${m.takip}"><a href="${SS.ana}">${st.ad}</a>${sosyal(A.itch).join('')}${otekiDil}</nav>
     <p class="alt-not">${m.uyari}</p>
     <p class="alt-not">© 2026–2027 ${st.ad}. ${m.altYazi}</p>
   </div>
@@ -367,6 +369,9 @@ function stAna(d) {
     <ul class="duyuru-liste resimli">${DUYURU.slice(0, 5).map((x) => stDuyuruSatir(x, d)).join('')}</ul>
     <p class="tumu"><a class="gec" href="${STUDYO_SAYFA[d].duyurular}">${t.tumDuyuru}</a></p>
   </div>
+</section>
+<section class="st-takip">
+  <div class="sar"><h2>${t.takip}</h2><ul>${sosyal(A.itchProfil).map((x) => `<li>${x}</li>`).join('')}</ul></div>
 </section>`;
 }
 const stDuyurular = (d) => `<section class="st-haberler sayfa">
@@ -395,7 +400,7 @@ for (const d of DILLER) {
   const m = M[d], S = SAYFA[d], O = SAYFA[oteki(d)];
   const oyunLd = { '@context': 'https://schema.org', '@type': 'VideoGame', name: m.oyun, alternateName: M[oteki(d)].oyun, url: A.adres + S.ana, image: `${A.adres}/gorsel/og-${d}.jpg`, description: m.aciklamaAna, inLanguage: ['tr', 'en'], genre: ['Action', 'Adventure'], gamePlatform: ['Windows', 'Android', 'Linux'], softwareVersion: A.surum, author: { '@type': 'Organization', name: m.studyo, url: A.adres + STUDYO_SAYFA[d].ana }, sameAs: [A.itch, A.youtube] };
   const st = ST[d], SS = STUDYO_SAYFA[d], SO = STUDYO_SAYFA[oteki(d)];
-  const studyoLd = { '@context': 'https://schema.org', '@type': 'Organization', name: st.ad, alternateName: ST[oteki(d)].ad, url: A.adres + SS.ana, logo: `${A.adres}/gorsel/logo-512.png`, description: st.aciklamaAna, sameAs: [A.itchProfil, A.youtube] };
+  const studyoLd = { '@context': 'https://schema.org', '@type': 'Organization', name: st.ad, alternateName: ST[oteki(d)].ad, url: A.adres + SS.ana, logo: `${A.adres}/gorsel/logo-512.png`, description: st.aciklamaAna, sameAs: [A.itchProfil, A.youtube, A.x, A.instagram] };
   yaz(SS.ana, sayfa({ d, bolum: 'studyo', anahtar: 'ana', yol: SS.ana, otekiYol: SO.ana, baslik: st.baslikAna, aciklama: st.aciklamaAna, govde: stAna(d), sinif: 'st-ana', og: `og-studyo-${d}`, jsonld: studyoLd }));
   yaz(SS.duyurular, sayfa({ d, bolum: 'studyo', anahtar: 'duyurular', yol: SS.duyurular, otekiYol: SO.duyurular, baslik: st.sonDuyuru, aciklama: st.duyurularA, govde: stDuyurular(d), og: `og-studyo-${d}` }));
   yaz(S.ana, sayfa({ d, anahtar: 'ana', yol: S.ana, otekiYol: O.ana, baslik: m.baslikAna, aciklama: m.aciklamaAna, govde: ana(d), sinif: 'anasayfa', jsonld: oyunLd }));

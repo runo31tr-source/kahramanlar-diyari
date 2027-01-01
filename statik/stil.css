@@ -305,6 +305,14 @@ html:not(.js) .gs-saat, .gs.bitti .gs-saat, .gs.bitti .gs-yazi > span, .gs.bitti
 .alt-bosluk { margin-bottom: var(--bosluk); }
 .duyuru-liste.genis:has(+ .alt-bosluk) { margin-bottom: 0; }
 
+/* stüdyo: sosyal medya */
+.st-takip { background: var(--su); padding-block: clamp(2.6rem, 5vw, 4.4rem); }
+.st-takip .sar { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1.2rem 3rem; }
+.st-takip h2 { font-size: clamp(1.7rem, 2.9vw, 2.6rem); }
+.st-takip ul { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem clamp(1.6rem, 3.6vw, 3.6rem); }
+.st-takip a { font-size: clamp(1.3rem, 1.8vw, 1.6rem); font-weight: 600; text-decoration-color: var(--lamba); text-decoration-thickness: 2px; text-underline-offset: .35em; }
+.st-takip a:hover { color: var(--lamba); }
+
 /* alt */
 .alt { background: var(--gece); padding: clamp(3rem, 6vw, 5rem) var(--kenar); }
 .alt-ic { max-width: 91rem; margin-inline: auto; display: grid; gap: 1.3rem; }

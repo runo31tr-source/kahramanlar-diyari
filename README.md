@@ -44,7 +44,7 @@ English text.
 | Ek paket tanıtımları | `icerik/paketler.json` |
 | Kahramanlar | `icerik/kahramanlar.json` |
 | Fotoğrafların altındaki yazılar | `icerik/galeri.json` |
-| Demo dosyalarının yeri, itch.io ve YouTube adresleri, son sürüm numarası | `icerik/ayarlar.json` |
+| Demo dosyalarının yeri, itch.io, YouTube, X ve Instagram adresleri, son sürüm numarası | `icerik/ayarlar.json` |
 | Düğme ve başlık yazıları (stüdyo sayfaları: `ST`, oyun sayfaları: `M`) | `icerik/metin.mjs` |
 
 ## Bilgisayarda denemek
