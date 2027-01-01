@@ -246,7 +246,8 @@ html:not(.js) .sayac-saat, .bitti > .sayac-ad, .bitti > .sayac-saat, .bitti > .s
 .st-yazi { padding: 7rem var(--kenar) clamp(2.4rem, 5vw, 4.4rem); max-width: 46rem; display: grid; gap: 1.1rem; }
 .st-yazi h2 { display: grid; gap: .12em; line-height: 1.1; }
 .st-yazi h2 span:first-child { font-size: clamp(1.7rem, 2.9vw, 2.9rem); }
-.st-yazi h2 span:last-child { font-size: clamp(3.9rem, 7.4vw, 8.4rem); color: var(--lamba); margin-left: -.02em; }
+.st-yazi h2 span:nth-child(3) { font-size: clamp(1.5rem, 2.5vw, 2.5rem); margin-top: .2em; }
+.st-yazi h2 span:nth-child(2) { font-size: clamp(3.9rem, 7.4vw, 8.4rem); color: var(--lamba); margin-left: -.02em; }
 .st-yazi p { font-size: clamp(1.15rem, 1.5vw, 1.4rem); line-height: 1.45; max-width: 31rem; }
 .st-yazi .dugme { cursor: pointer; }
 .st-yazi .ikinci { background: rgb(8 4 15 / .5); }
@@ -278,6 +279,13 @@ html:not(.js) .gs-saat, .gs.bitti .gs-saat, .gs.bitti .gs-yazi > span, .gs.bitti
 .gs.bitti { align-content: center; }
 .gs-bitti:not([hidden]) { grid-column: 1 / -1; font-size: clamp(1.15rem, 1.5vw, 1.4rem); font-weight: 500; }
 .yazi .gs { padding: 1.3rem 1.5rem; margin-bottom: .6rem; }
+
+/* yeni oyunun fragmanı: 16:9, ekrana sığacak kadar */
+.oynatici.genis { background: #000; }
+.oynatici.genis video { aspect-ratio: 16 / 9; }
+.yeni-fragman .sar, .yazi-video .sar { max-width: min(100rem, calc((100svh - 9rem) * 16 / 9 + 2 * var(--kenar))); }
+.yeni-fragman { padding-block: clamp(2.6rem, 5vw, 4.6rem) 0; }
+.gs .dugme { justify-self: end; }
 
 /* stüdyo: oyunlar */
 .st-oyunlar { padding-block: clamp(3.4rem, 7vw, 6.5rem); }
@@ -511,7 +519,7 @@ html:not(.js) .gs-saat, .gs.bitti .gs-saat, .gs.bitti .gs-yazi > span, .gs.bitti
   .st-acilis { min-height: max(34rem, 100svh); }
   .st-acilis:has(.st-sayaclar) { --serit: 8.2rem; }
   .st-yazi { padding-top: 5.2rem; padding-bottom: 1.2rem; gap: .8rem; }
-  .st-yazi h2 span:last-child { font-size: clamp(3.9rem, 6.6vw, 8.4rem); }
+  .st-yazi h2 span:nth-child(2) { font-size: clamp(3.9rem, 6.6vw, 8.4rem); }
 }
 @media (max-aspect-ratio: 4/5) {
   .st-acilis { --ust: 0rem; min-height: 0; grid-template: auto / minmax(0, 1fr); } /* sıra: resim, geri sayımlar, yazı */
@@ -523,6 +531,7 @@ html:not(.js) .gs-saat, .gs.bitti .gs-saat, .gs.bitti .gs-yazi > span, .gs.bitti
   .st-yazi { order: 2; padding-top: 1.9rem; max-width: none; background: linear-gradient(#08040f, var(--gece)); }
   .gs { grid-template-columns: 1fr; align-content: start; gap: .55rem; padding-block: 1rem 1.1rem; }
   .gs-saat { order: -1; }
+  .gs .dugme { justify-self: start; }
 }
 @media (max-width: 640px) {
   .st-ust { padding-block: .8rem .6rem; }
@@ -537,7 +546,7 @@ html:not(.js) .gs-saat, .gs.bitti .gs-saat, .gs.bitti .gs-yazi > span, .gs.bitti
   .st-ust .st-marka { flex: 1 1 100%; }
   .st-ust nav { margin-right: auto; }
   .st-yazi .dugmeler .dugme { flex: 1 1 auto; text-align: center; }
-  .st-yazi h2 span:last-child { font-size: min(3.9rem, 18vw); }
+  .st-yazi h2 span:nth-child(2) { font-size: min(3.9rem, 18vw); }
   .st-oyun .dugme { width: 100%; text-align: center; }
 }
 @media (prefers-reduced-motion: reduce) {

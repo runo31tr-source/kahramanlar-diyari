@@ -24,6 +24,9 @@
   const yerelAn = (h, senin) => { const dil = document.documentElement.lang, t = new Date(h), y = dil === 'tr' ? 'tr-TR' : 'en-US', g = new Intl.DateTimeFormat(y, { weekday: 'long', day: 'numeric', month: 'long' }).format(t), s = new Intl.DateTimeFormat(y, { hour: 'numeric', minute: '2-digit' }).format(t); return (dil === 'tr' ? `${g}, saat ${s.replace(':', '.')}` : `${g}, ${s}`) + (t.getTimezoneOffset() === -180 ? '' : ` (${senin})`); };
   const rakamYaz = (kutu, n, birim, ilk = 0) => n.slice(ilk).forEach((x, i) => { const r = i ? String(x).padStart(2, '0') : String(x), b = $('b', kutu[i]); if (b.textContent !== r) b.innerHTML = [...r].map((c) => `<i>${c}</i>`).join(''); const e = birim[i + ilk][x === 1 ? 0 : 1], k = $('small', kutu[i]); if (k.textContent !== e) k.textContent = e; });
 
+  // süre dolunca: fragman siteye konur konmaz sayfa kendini yeniler
+  const yayinBekle = async () => { for (let i = 0; i < 200; i++) { await bekle(i ? 9000 : 3000); if (document.hidden) continue; try { const t = await (await fetch(location.pathname, { cache: 'no-store' })).text(); if (t.includes('data-fragman-yayinda')) { location.reload(); return; } } catch { /* bağlantı yoksa bir sonrakinde dene */ } } };
+
   // stüdyo geri sayımları: yeni oyunun fragmanı ve yeni ek paket
   const perde = $('[data-perde]');
   const titre = async (ms) => { if (sakin || document.hidden || !perde || perde.classList.contains('oturdu') || perde.classList.contains('sonuk')) return; perde.classList.add('titrek'); await bekle(ms); perde.classList.remove('titrek'); };
@@ -32,7 +35,7 @@
     $('[data-an]', k).textContent = k.dataset.ne.replace('%', yerelAn(h, k.dataset.senin));
     let dk = -1;
     const vur = () => {
-      if (Date.now() >= h) { k.classList.add('bitti'); $('.gs-bitti', k).hidden = false; if (fr && dk >= 0) titre(1300); return; }
+      if (Date.now() >= h) { k.classList.add('bitti'); $('.gs-bitti', k).hidden = false; if (fr) { if (dk >= 0) titre(1300); yayinBekle(); } return; }
       const n = bol(h); rakamYaz(kutu, n, birim, ilk);
       if (n[2] !== dk) { $('[data-oku]', k).textContent = k.dataset.kaldi.replace('%', soz(n, birim)); if (fr && dk >= 0) titre(150); dk = n[2]; } // her dakika başı perdenin arkasındaki lamba bir kez titrer
       k.classList.add('hazir'); setTimeout(vur, ((h - Date.now()) % 1000) + 12);
@@ -148,6 +151,7 @@
       const b = Object.assign(document.createElement('button'), { type: 'button', className: 'dugme oynat-dugme', textContent: k.dataset.oynat });
       const oyna = () => { if (!k.classList.contains('bekler')) return; k.classList.remove('bekler'); b.remove(); v.controls = true; v.play(); };
       b.addEventListener('click', oyna); v.addEventListener('click', oyna); k.append(b);
+      if (k.classList.contains('genis')) $$('[data-izle]').forEach((a) => a.addEventListener('click', () => { k.scrollIntoView({ block: 'center' }); oyna(); if (v.paused) v.play(); }));
     }
     if (yt) yt.addEventListener('click', () => { const f = document.createElement('iframe'); f.src = `https://www.youtube-nocookie.com/embed/${yt.dataset.yt}?autoplay=1&rel=0`; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = yt.getAttribute('aria-label'); yt.replaceWith(f); f.focus(); });
   }

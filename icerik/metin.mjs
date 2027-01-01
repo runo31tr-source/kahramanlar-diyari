@@ -28,7 +28,7 @@ export const ST = {
     paketSayac: 'Yeni ek pakete kalan süre', fragmanYer: (z) => `${z}, bu sayfada`, paketYer: (z) => `${z}, itch.io`, paketBitti: 'Yeni ek paket yayına giriyor.', sayaclar: 'Geri sayımlar',
     takip: 'Bizi takip et', sonDuyuru: 'Duyurular', tumDuyuru: 'Bütün duyurular', duyurularA: 'Bütün oyunlarımızdan haberler tek yerde.',
     duyuruGeri: 'Bütün duyurular', stDuyuru: 'Stüdyonun bütün duyuruları', gorselNot: 'Bu resim duyuru için çizildi, oyunun içinden değil.',
-    altYazi: 'Kahramanlar Diyarı görüntüleri oyunun içinden, Dreamstage resmi duyuru için çizildi.', itch: 'itch.io sayfamız', anaSayfa: 'Ana sayfa',
+    altYazi: 'Kahramanlar Diyarı görüntüleri oyunun içinden, Dreamstage resmi duyuru için çizildi.', altYaziFragman: 'Ana sayfadaki perde resmi bir çizim, diğer bütün görüntüler oyunların içinden.', yayinda: 'Hikâye fragmanı yayında', izle: 'Fragmanı izle', anaSayfa: 'Ana sayfa',
   },
   en: {
     ad: 'Land of Heroes Studios', menu: { oyunlar: 'Games', duyurular: 'News' },
@@ -41,7 +41,7 @@ export const ST = {
     paketSayac: 'Time left until the new expansion', fragmanYer: (z) => `${z}, on this page`, paketYer: (z) => `${z}, on itch.io`, paketBitti: 'The new expansion is going live.', sayaclar: 'Countdowns',
     takip: 'Follow us', sonDuyuru: 'News', tumDuyuru: 'All news', duyurularA: 'The latest from all of our games, in one place.',
     duyuruGeri: 'All news', stDuyuru: 'All news from the studio', gorselNot: 'This picture was drawn for the announcement. It isn’t from the game.',
-    altYazi: 'The Land of Heroes pictures were captured in the game. The Dreamstage picture was drawn for the announcement.', itch: 'Our itch.io page', anaSayfa: 'Home',
+    altYazi: 'The Land of Heroes pictures were captured in the game. The Dreamstage picture was drawn for the announcement.', altYaziFragman: 'The curtain on the home page is an illustration. Every other picture was captured in the games.', yayinda: 'The story trailer is out', izle: 'Watch the trailer', anaSayfa: 'Home',
   },
 };
 
