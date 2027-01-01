@@ -5,8 +5,8 @@ export const SAYFA = {
   en: { ana: '/en/land-of-heroes', duyurular: '/en/land-of-heroes/news', hikaye: '/en/land-of-heroes/story', paketler: '/en/land-of-heroes/expansions', galeri: '/en/land-of-heroes/screenshots', surumler: '/en/land-of-heroes/versions', indir: '/en/land-of-heroes/download' },
 };
 export const STUDYO_SAYFA = {
-  tr: { ana: '/tr', oyunlar: '/tr#oyunlar', duyurular: '/tr/duyurular' },
-  en: { ana: '/en', oyunlar: '/en#games', duyurular: '/en/news' },
+  tr: { ana: '/tr', oyunlar: '/tr#oyunlar', duyurular: '/tr/duyurular', hakkimizda: '/tr#hakkimizda' },
+  en: { ana: '/en', oyunlar: '/en#games', duyurular: '/en/news', hakkimizda: '/en#about' },
 };
 // Duyurulardaki "oyun:" satırına bu adlardan biri yazılır. "sayfasi" olan oyunun duyuruları kendi sayfasında açılır.
 export const OYUN = {
@@ -19,7 +19,8 @@ export const OYUN = {
 // Stüdyo sayfalarındaki yazılar
 export const ST = {
   tr: {
-    ad: 'Kahramanlar Diyarı Studios', menu: { oyunlar: 'Oyunlar', duyurular: 'Duyurular' },
+    ad: 'Kahramanlar Diyarı Studios', menu: { oyunlar: 'Oyunlar', duyurular: 'Duyurular', hakkimizda: 'Hakkımızda' },
+    biz: 'Dört kişilik bir ekibiz. Hepimiz lise öğrencisiyiz.', bizAlt: (k, y, s) => `Her şey, birimizin küçükken kuzenleriyle oynadığı bir oyunla başladı. Kahramanlar Diyarı Studios’u o oyundan esinlenerek kurduk. Bugün ${k}, ${y} ve ${s} üzerinde çalışıyoruz.`, bizResim: 'Üç çocuk sokakta kahramancılık oynuyor. Duvara düşen gölgeleri pelerinli, büyülü ve füzeli kahramanlara dönüşmüş.',
     baslikAna: 'Kahramanlar Diyarı Studios: resmi site',
     aciklamaAna: 'Kahramanlar Diyarı oyununun stüdyosu. Oyunlarımız, duyurular ve yeni oyunlarımız Yelkovan ile Dreamstage.',
     yeni: ['Korku oyunumuz:', 'Dreamstage'], yeniAlt: 'Bina sabah yıkılacak. Bu gece son bir gösteri var ve altıncı koltuk hâlâ boş.',
@@ -29,10 +30,11 @@ export const ST = {
     paketSayac: 'Yeni ek pakete kalan süre', fragmanYer: (z) => `${z}, bu sayfada`, paketYer: (z) => `${z}, itch.io`, paketBitti: 'Yeni ek paket yayına giriyor.', sayaclar: 'Geri sayımlar',
     takip: 'Bizi takip et', sonDuyuru: 'Duyurular', tumDuyuru: 'Bütün duyurular', duyurularA: 'Bütün oyunlarımızdan haberler tek yerde.',
     duyuruGeri: 'Bütün duyurular', stDuyuru: 'Stüdyonun bütün duyuruları', gorselNot: 'Bu resim duyuru için çizildi, oyunun içinden değil.',
-    altYazi: 'Kahramanlar Diyarı görüntüleri oyunun içinden, Dreamstage resmi duyuru için çizildi.', altYaziFragman: 'Saat kulesi ve perde resimleri çizim, diğer bütün görüntüler oyunların içinden.', dsKart: 'Yıkılacak bir kukla tiyatrosunda son gösteri. Korku oyunu, yapım aşamasında.', yayinda: 'Hikâye fragmanı yayında', izle: 'Fragmanı izle', anaSayfa: 'Ana sayfa',
+    altYazi: 'Kahramanlar Diyarı görüntüleri oyunun içinden, Dreamstage resmi duyuru için çizildi.', altYaziFragman: 'Saat kulesi, perde ve çocukların resmi çizim. Diğer bütün görüntüler oyunların içinden.', dsKart: 'Yıkılacak bir kukla tiyatrosunda son gösteri. Korku oyunu, yapım aşamasında.', yayinda: 'Hikâye fragmanı yayında', izle: 'Fragmanı izle', anaSayfa: 'Ana sayfa',
   },
   en: {
-    ad: 'Land of Heroes Studios', menu: { oyunlar: 'Games', duyurular: 'News' },
+    ad: 'Land of Heroes Studios', menu: { oyunlar: 'Games', duyurular: 'News', hakkimizda: 'About us' },
+    biz: 'We’re a team of four, and all of us are in high school.', bizAlt: (k, y, s) => `It all started with a game that one of us used to play with their cousins as a little kid. That game inspired us to start Land of Heroes Studios. Today we’re working on ${k}, ${y} and ${s}.`, bizResim: 'Three kids playing superheroes in the street. On the wall, their shadows have turned into heroes with a cape, magic and rockets.',
     baslikAna: 'Land of Heroes Studios: official site',
     aciklamaAna: 'The studio behind Land of Heroes. Our games, the latest news, and our new games, Yelkovan and Dreamstage.',
     yeni: ['Our horror game:', 'Dreamstage'], yeniAlt: 'The building comes down in the morning. Tonight there is one last show, and seat six is still empty.',
@@ -42,7 +44,7 @@ export const ST = {
     paketSayac: 'Time left until the new expansion', fragmanYer: (z) => `${z}, on this page`, paketYer: (z) => `${z}, on itch.io`, paketBitti: 'The new expansion is going live.', sayaclar: 'Countdowns',
     takip: 'Follow us', sonDuyuru: 'News', tumDuyuru: 'All news', duyurularA: 'The latest from all of our games, in one place.',
     duyuruGeri: 'All news', stDuyuru: 'All news from the studio', gorselNot: 'This picture was drawn for the announcement. It isn’t from the game.',
-    altYazi: 'The Land of Heroes pictures were captured in the game. The Dreamstage picture was drawn for the announcement.', altYaziFragman: 'The clock tower and the curtain are illustrations. Every other picture was captured in the games.', dsKart: 'One last show in a puppet theater that is about to be torn down. A horror game, still in development.', yayinda: 'The story trailer is out', izle: 'Watch the trailer', anaSayfa: 'Home',
+    altYazi: 'The Land of Heroes pictures were captured in the game. The Dreamstage picture was drawn for the announcement.', altYaziFragman: 'The clock tower, the curtain and the kids are illustrations. Every other picture was captured in the games.', dsKart: 'One last show in a puppet theater that is about to be torn down. A horror game, still in development.', yayinda: 'The story trailer is out', izle: 'Watch the trailer', anaSayfa: 'Home',
   },
 };
 

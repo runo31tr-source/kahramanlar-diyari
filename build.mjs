@@ -130,7 +130,7 @@ function sayfa({ d, bolum = 'kd', anahtar, yol, otekiYol, baslik, aciklama, govd
   const stLink = (k) => `<a href="${SS[k]}"${k === anahtar ? ' aria-current="page"' : ''}>${st.menu[k]}</a>`;
   const ust = studyo ? `<header class="st-ust">
   <a class="st-marka" href="${SS.ana}"${anahtar === 'ana' ? ' aria-current="page"' : ''}>${logo}<span class="st-isim"><b>${m.oyun}</b> <small lang="en">Studios</small></span></a>
-  <nav aria-label="${m.gezinti}">${stLink('oyunlar')}${stLink('duyurular')}</nav>
+  <nav aria-label="${m.gezinti}">${stLink('oyunlar')}${stLink('duyurular')}${stLink('hakkimizda')}</nav>
   ${dil}
 </header>` : `<div class="st-serit"><a class="st-marka" href="${SS.ana}">${logo}<span>${st.ad}</span></a>${dil}</div>
 <header class="ust">
@@ -145,7 +145,7 @@ function sayfa({ d, bolum = 'kd', anahtar, yol, otekiYol, baslik, aciklama, govd
   const alt = studyo ? `<footer class="alt">
   <div class="alt-ic">
     <p class="alt-logo"><img src="${varlik(`gorsel/logo-${d}.svg`)}" width="${LOGO[d][0]}" height="${LOGO[d][1]}" alt="${st.ad}"></p>
-    <nav aria-label="${m.sayfalar}"><a href="${SS.ana}">${st.anaSayfa}</a><a href="${S.ana}">${m.oyun}</a><a href="${YKYOL[d]}"${anahtar === 'yelkovan' ? ' aria-current="page"' : ''}>${YK[d].ad}</a>${stLink('duyurular')}</nav>
+    <nav aria-label="${m.sayfalar}"><a href="${SS.ana}">${st.anaSayfa}</a><a href="${S.ana}">${m.oyun}</a><a href="${YKYOL[d]}"${anahtar === 'yelkovan' ? ' aria-current="page"' : ''}>${YK[d].ad}</a>${stLink('duyurular')}${stLink('hakkimizda')}</nav>
     <nav aria-label="${m.takip}">${sosyal(A.itchProfil).join('')}${otekiDil}</nav>
     <p class="alt-not">© 2026–2027 ${st.ad}. ${YENI ? st.altYaziFragman : st.altYazi}</p>
   </div>
@@ -383,6 +383,14 @@ ${YENILER.map((f, i) => yeniFragman(d, f, i)).join('\n')}
     <ul class="duyuru-liste resimli">${DUYURU.slice(0, 5).map((x) => stDuyuruSatir(x, d)).join('')}</ul>
     <p class="tumu"><a class="gec" href="${STUDYO_SAYFA[d].duyurular}">${t.tumDuyuru}</a></p>
   </div>
+</section>
+<section class="st-biz" id="${d === 'tr' ? 'hakkimizda' : 'about'}">
+  <div class="biz-yazi">
+    <h2>${t.menu.hakkimizda}</h2>
+    <p class="biz-bas">${t.biz}</p>
+    <p>${t.bizAlt(`<a href="${S.ana}">${m.oyun}</a>`, `<a href="${YKYOL[d]}">${YK[d].ad}</a>`, `<a href="${yeni.yol[d]}">${OYUN.dreamstage[d]}</a>`)}</p>
+  </div>
+  <picture><source media="(max-width: 820px)" srcset="${[720, 1310].map((e) => `${varlik(`gorsel/biz-dik-${e}.webp`)} ${e}w`).join(', ')}" sizes="100vw" width="1310" height="1000"><img src="${varlik('gorsel/biz-serit-1800.webp')}" srcset="${[1200, 1800, 2400].map((e) => `${varlik(`gorsel/biz-serit-${e}.webp`)} ${e}w`).join(', ')}" sizes="100vw" width="2400" height="1000" alt="${esc(t.bizResim)}" loading="lazy" decoding="async"></picture>
 </section>
 <section class="st-takip">
   <div class="sar"><h2>${t.takip}</h2><ul>${sosyal(A.itchProfil).map((x) => `<li>${x}</li>`).join('')}</ul></div>

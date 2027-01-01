@@ -544,8 +544,9 @@ html:not(.js) .gs-saat, .gs.bitti .gs-saat, .gs.bitti .gs-yazi > span, .gs.bitti
   .gs-saat small::after { content: attr(data-k); font-size: .95rem; }
   .gs-yazi b { font-size: 1.1rem; }
   .gs-yazi, .gs-yazi small { font-size: .98rem; }
-  .st-ust .st-marka { flex: 1 1 100%; }
-  .st-ust nav { margin-right: auto; }
+  .st-ust .st-marka { flex: 1 1 auto; } /* telefonda: logo ile dil üstte, menü altta */
+  .st-ust .dil { order: 1; }
+  .st-ust nav { order: 2; flex: 1 1 100%; }
   .st-yazi .dugmeler .dugme { flex: 1 1 auto; text-align: center; }
   .st-yazi h2 span:nth-child(2) { font-size: min(3.9rem, 18vw); }
   .st-oyun .dugme { width: 100%; text-align: center; }
@@ -700,3 +701,24 @@ html:not(.js) [data-it] { display: none; }
 .yk-yazi:has(.gs-yk.bitti, .yk-yayinda) .dugmeler a.dugme { background: rgb(4 19 26 / .55); color: var(--ay); border-color: var(--ay); }
 .yk-yazi:has(.gs-yk.bitti, .yk-yayinda) .dugmeler a.dugme:hover { background: var(--ay); color: var(--murekkep); }
 @media (max-width: 1100px) and (min-aspect-ratio: 4/5) { .yk-kanca { max-width: 23rem; } }
+
+/* stüdyo: hakkımızda. Gece sayfasının tek gündüzü: akşam güneşinde kahramancılık oynayan çocuklar */
+.st-biz { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: center; background: #e2ac66; color: #2b1238; }
+.biz-yazi { padding: clamp(2.8rem, 6vw, 6rem) var(--kenar); display: grid; gap: 1.1rem; }
+.biz-yazi h2 { font-size: clamp(1.7rem, 2.6vw, 2.4rem); color: #7a2130; }
+.biz-yazi .biz-bas { font: 400 clamp(2.3rem, 3.45vw, 4.1rem)/1.12 Anton, Impact, 'Arial Narrow Bold', sans-serif; text-wrap: balance; }
+.biz-yazi p:not(.biz-bas) { font-size: clamp(1.15rem, 1.4vw, 1.35rem); line-height: 1.55; font-weight: 500; }
+.biz-yazi a { text-decoration-thickness: 2px; text-decoration-color: #b8353f; }
+.biz-yazi a:hover { color: #7a2130; }
+.st-biz img { display: block; width: 100%; height: auto; }
+@media (min-width: 821px) {
+  .st-biz { min-height: min(41.66vw, 50rem); }
+  .st-biz picture { position: absolute; inset: 0; z-index: -1; }
+  .st-biz img { height: 100%; object-fit: cover; object-position: 100% 100%; }
+  .biz-yazi { max-width: calc(var(--kenar) + 36.5vw); padding-right: 0; }
+}
+@media (max-width: 820px) {
+  .st-biz { background: linear-gradient(#e6b26c, #d28248 62%); }
+  .biz-yazi { padding-bottom: 1.4rem; }
+  .st-biz img { -webkit-mask-image: linear-gradient(transparent, #000 14%); mask-image: linear-gradient(transparent, #000 14%); }
+}
