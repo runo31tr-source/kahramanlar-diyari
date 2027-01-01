@@ -55,3 +55,7 @@ Sonra tarayıcıda http://localhost:4173 adresini aç.
 
 © 2026 Kahramanlar Diyarı Studios. Oyunun adı, karakterleri, görselleri ve yazıları izinsiz kullanılamaz.
 Yazı tipleri: Anton ve Barlow (SIL Open Font License 1.1).
+
+## Geri sayım
+
+`icerik/ayarlar.json` içindeki `sayac` bölümü ana sayfadaki geri sayımı açar: `hedef` bitiş anı, `baslangic` başlangıç anı (sonundaki `+03:00` Türkiye saati), `tr` ve `en` başlık yazısı. Sayfadaki küçük ışık bu iki an arasında şehirden fenere doğru ilerler. Süre dolunca yazı kendiliğinden `bitti-tr` ve `bitti-en` yazısına döner. Tam sürüm itch.io'ya yüklenince `itchSurum` değerini yeni sürüm yap, geri sayım siteden kalkar.

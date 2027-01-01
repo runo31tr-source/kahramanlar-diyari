@@ -6,6 +6,15 @@
   "youtubeFragman": "EtquXjaqPq4",
   "surum": "7.2",
   "itchSurum": "7.0",
+  "sayac": {
+    "baslangic": "2027-01-01T12:00:00+03:00",
+    "hedef": "2027-01-03T12:00:00+03:00",
+    "paket": 10,
+    "tr": "Karşı Kıyı’ya kalan süre",
+    "en": "Time left until The Far Shore",
+    "bitti-tr": "Karşı Kıyı yayına giriyor",
+    "bitti-en": "The Far Shore is going live"
+  },
   "fragman": {
     "tr": {
       "buyuk": "fragman-tr.mp4",

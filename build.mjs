@@ -34,7 +34,12 @@ function tarih(v, d) {
   return d === 'tr' ? `${g} ${AY.tr[a - 1]} ${y}` : `${AY.en[a - 1]} ${g}, ${y}`;
 }
 const slug = (s) => s.toLocaleLowerCase('tr').replace(/ı/g, 'i').replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's').replace(/ö/g, 'o').replace(/ç/g, 'c').replace(/â/g, 'a').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const tamAlt = (m) => m.tamSurumAlt + (A.itchSurum !== A.surum ? ' ' + m.tamSurumSimdi(A.itchSurum) : '');
+// geri sayım: ayarlar.json'daki "sayac". itchSurum son sürüme eşitlenince kendiliğinden kalkar.
+const SAYAC = A.sayac && A.itchSurum !== A.surum ? { ...A.sayac, h: new Date(A.sayac.hedef) } : null;
+const IST = { timeZone: 'Europe/Istanbul' };
+const gunYaz = (d) => SAYAC ? (d === 'tr' ? `${new Intl.DateTimeFormat('tr-TR', { ...IST, day: 'numeric', month: 'long', weekday: 'long' }).format(SAYAC.h)} günü` : `on ${new Intl.DateTimeFormat('en-US', { ...IST, weekday: 'long', month: 'long', day: 'numeric' }).format(SAYAC.h)}`) : undefined;
+const anYaz = (d) => { const g = gunYaz(d).replace(/^on | günü$/g, ''), s = new Intl.DateTimeFormat(d === 'tr' ? 'tr-TR' : 'en-US', { ...IST, hour: 'numeric', minute: '2-digit' }).format(SAYAC.h); return d === 'tr' ? `${g}, saat ${s.replace(':', '.')} (${M.tr.sayacYer})` : `${g}, ${s} (${M.en.sayacYer})`; };
+const tamAlt = (m, d) => m.tamSurumAlt + (A.itchSurum !== A.surum ? ' ' + m.tamSurumSimdi(A.itchSurum, gunYaz(d)) : '');
 const demoAdres = (p) => (/^https?:/.test(A.demo[p]) ? A.demo[p] : varlik(A.demo[p]));
 const demoBoyut = (p) => (/^https?:/.test(A.demo[p]) ? '' : mb(fs.statSync(path.join('statik', A.demo[p])).size));
 const mb = (b) => `${Math.round(b / 1048576)} MB`;
@@ -178,25 +183,37 @@ const platformlar = (d) => ['windows', 'android', 'linux'].map((p) => {
   return `<li><a class="dugme" href="${demoAdres(p)}" download>${M[d].indirDugme(M[d][p])}</a><span>${demoBoyut(p)}</span></li>`;
 }).join('');
 
+function sayac(d) {
+  const m = M[d], p = PAKET[SAYAC.paket][d];
+  return `<div class="sayac" data-sayac="${SAYAC.hedef}" data-bas="${SAYAC.baslangic}" data-birim="${esc(JSON.stringify(m.sayacBirim))}" data-kaldi="${esc(m.sayacKaldi('%'))}" data-ne="${esc(m.sayacNe('%'))}" data-senin="${m.sayacSenin}">
+    <p class="sayac-ad"><a href="${SAYFA[d].paketler}#${slug(p.ad)}">${SAYAC[d]}</a></p>
+    <p class="sayac-saat" aria-hidden="true">${m.sayacBirim.map((b, i) => `<span><b>${i ? '<i>0</i><i>0</i>' : '<i>0</i>'}</b><small>${b[1]}</small></span>`).join('')}</p>
+    <p class="gizli" data-oku></p>
+    <p class="sayac-ne"><span data-an>${m.sayacNe(anYaz(d))}</span> <span class="sayac-isik">${m.sayacIsik}</span></p>
+    <div class="sayac-bitti" hidden><p class="sayac-ad">${SAYAC['bitti-' + d]}</p><p>${m.sayacBitti}</p><p><a class="dugme" href="${A.itch}" rel="noopener">${m.sayacGit}</a></p></div>
+  </div>`;
+}
+
 // ---------- sayfalar ----------
 function ana(d) {
   const m = M[d], S = SAYFA[d];
   const son = DUYURU.slice(0, 4), ayrintili = DUYURU.find((x) => x.surum) ?? DUYURU[0];
   const secili = [HIKAYE[0], HIKAYE.find((h) => h.paket === 4), HIKAYE.find((h) => h.paket === 10)].filter(Boolean);
   const ilkCumle = (h, n) => h.govde[d].split('\n\n').slice(0, n).map((p) => `<p>${satir(p, d)}</p>`).join('');
-  return `<section class="acilis" data-fener>
+  return `<section class="acilis${SAYAC ? ' sayacli' : ''}" data-fener>
   <div class="sahne" aria-hidden="true">
     <picture class="acik"><source media="(max-aspect-ratio: 4/5)" srcset="${varlik('gorsel/hero-tel-1080.webp')}" width="1080" height="1620"><img src="${varlik('gorsel/hero-1280.webp')}" srcset="${varlik('gorsel/hero-1280.webp')} 1280w, ${varlik('gorsel/hero-1920.webp')} 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high"></picture>
     <picture class="kapali"><source media="(max-aspect-ratio: 4/5)" srcset="${varlik('gorsel/hero-tel-kapali-1080.webp')}" width="1080" height="1620"><img src="${varlik('gorsel/hero-kapali-1280.webp')}" srcset="${varlik('gorsel/hero-kapali-1280.webp')} 1280w, ${varlik('gorsel/hero-kapali-1920.webp')} 1920w" sizes="100vw" width="1920" height="1080" alt=""></picture>
-    <i class="isik lamba"></i><i class="isik karsi"></i>
+    ${SAYAC ? '<svg class="rota"><path/></svg><i class="gecen"></i>' : ''}<i class="isik lamba"></i><i class="isik karsi"></i>
   </div>
+  ${SAYAC ? sayac(d) : ''}
   <div class="isaret-yer"><button class="isaret" type="button" data-bekle="${m.isaretBekle}">${m.isaret}</button></div>
   <p class="cevap" role="status" data-cevap="${esc(m.cevap)}"></p>
   <div class="acilis-yazi">
     <h1>${m.oyunB.map((s) => `<span>${s}</span>`).join(' ')}</h1>
     <p class="slogan">${m.slogan}</p>
     <p class="dugmeler"><a class="dugme" href="${S.indir}">${m.demoIndir}</a><a class="dugme ikinci" href="#fragman">${m.fragmanIzle}</a></p>
-    <p class="haber"><a href="${ayrintili.yol[d]}">${esc(ayrintili[d])}</a></p>
+    ${SAYAC ? '' : `<p class="haber"><a href="${ayrintili.yol[d]}">${esc(ayrintili[d])}</a></p>`}
   </div>
 </section>
 ${fragman(d)}
@@ -236,7 +253,7 @@ ${fragman(d)}
   <div class="sabah-gorsel">${resim('sabah', { sizes: '100vw' })}</div>
   <div class="sar iki">
     <div class="sol"><h2>${m.indirB}</h2><p>${m.indirAlt}</p><a class="gec" href="${S.indir}">${m.indirSayfa}</a></div>
-    <div><ul class="platform">${platformlar(d)}</ul><div class="tam"><h3>${m.tamSurum}</h3><p>${tamAlt(m)}</p><a class="gec" href="${A.itch}" rel="noopener">${m.itchGit}</a></div></div>
+    <div><ul class="platform">${platformlar(d)}</ul><div class="tam"><h3>${m.tamSurum}</h3><p>${tamAlt(m, d)}</p><a class="gec" href="${A.itch}" rel="noopener">${m.itchGit}</a></div></div>
   </div>
 </section>`;
 }
@@ -257,7 +274,7 @@ const paketler = (d) => { const m = M[d]; return `${kapak('g21', m.paketlerB, m.
 <div class="paket-liste">${PAKET.map((p) => { const x = p[d], s = SURUM.find((v) => v.paket === String(p.no)), h = HIKAYE.find((y) => y.paket === p.no && p.no); const im = GALERI.filter((g) => g.paket === p.no && !g.arayuz).map((g) => g.gorsel).filter((g) => g !== p.genis && g !== p.ayni).slice(0, 2); return `<section class="paket" id="${slug(x.ad)}" style="--renk:${p.renk}">
   <div class="paket-gorsel">${resim(p.genis ?? p.gorsel, { sizes: '100vw' })}</div>
   <div class="sar iki">
-    <div class="sol"><h2>${x.ad}${p.yeni ? ` <em>${m.yeni}</em>` : ''}</h2><dl>${x.bolum ? `<div><dt>${m.bolumler}</dt><dd>${x.bolum.replace(/^[^:]+: /, '')}</dd></div>` : ''}${p.sure ? `<div><dt>${m.sure}</dt><dd>${p.sure[d]}</dd></div>` : ''}</dl></div>
+    <div class="sol"><h2>${x.ad}${p.yeni ? ` <em>${m.yeni}</em>` : ''}</h2><dl>${x.bolum ? `<div><dt>${m.bolumler}</dt><dd>${x.bolum.replace(/^[^:]+: /, '')}</dd></div>` : ''}${p.sure ? `<div><dt>${m.sure}</dt><dd>${p.sure[d]}</dd></div>` : ''}${SAYAC && SAYAC.paket === p.no ? `<div class="kalan" data-kalan="${SAYAC.hedef}" data-birim="${esc(JSON.stringify(m.sayacBirim))}"><dt>${m.sayacKalan}</dt><dd>${anYaz(d)}</dd></div>` : ''}</dl></div>
     <div><p class="buyuk">${x.metin}</p>${im.length > 1 ? `<div class="ikili">${im.map((g) => resim(g, { sizes: '(max-width: 820px) 50vw, 30vw' })).join('')}</div>` : ''}<p class="tumu">${s ? `<a class="gec" href="${SAYFA[d].surumler}#v${s.surum.replace('.', '-')}">${m.surumde(s.surum)}</a>` : ''}${h ? `<a class="gec" href="${SAYFA[d].hikaye}#${h.id[d]}">${m.oykusu}</a>` : ''}</p></div>
   </div>
 </section>`; }).join('')}</div>`; };
@@ -268,11 +285,11 @@ const galeri = (d) => { const m = M[d]; const L = GALERI.map((g) => ({ ...g, ad:
   <ul class="kareler">${L.map((g) => `<li data-p="${g.paket}"${g.arayuz ? ' data-a' : ''}><a href="${varlik(`gorsel/${g.ad}-${G[g.ad].en.at(-1)}.webp`)}" data-y="${esc(g[d])}" data-k="${PAKET[g.paket][d].ad}">${resim(g.ad, { sizes: '(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 33vw', alt: g[d] })}</a></li>`).join('')}</ul>
 </section>`; };
 const surumler = (d) => { const m = M[d]; return `${kapak('g31', m.surumlerB, m.surumlerA, '50% 60%')}
-<section class="sar dar surum-bas"><p class="buyuk">${m.surumDurum(A.surum, A.itchSurum)}</p><p><button class="metin-dugme" type="button" data-hepsi data-ac="${m.tumunuAc}" data-kapa="${m.tumunuKapa}">${m.tumunuAc}</button></p></section>
+<section class="sar dar surum-bas"><p class="buyuk">${m.surumDurum(A.surum, A.itchSurum, gunYaz(d))}</p><p><button class="metin-dugme" type="button" data-hepsi data-ac="${m.tumunuAc}" data-kapa="${m.tumunuKapa}">${m.tumunuAc}</button></p></section>
 <section class="sar dar surumler">${SURUM.map((s, i) => `<details id="v${s.surum.replace('.', '-')}"${i < 2 ? ' open' : ''}><summary><span class="no">${s.surum}</span><span class="su-ad">${esc(s[d])}</span><time datetime="${s.ay}">${tarih(s.ay, d)}</time>${s.surum === A.surum && A.surum !== A.itchSurum ? `<em>${m.hazirlaniyor}</em>` : s.surum === A.itchSurum ? `<em class="var">${m.itchte}</em>` : ''}</summary><div class="notlar">${md(s.govde[d], d)}${s.gorsel ? resim(s.gorsel, { sizes: '(max-width: 820px) 100vw, 800px' }) : ''}</div></details>`).join('')}</section>`; };
 const indir = (d) => { const m = M[d]; return `<div class="gunduz">${kapak('sabah', m.indirSB, m.indirSA, '50% 60%')}
 <section class="sar platform-genis">${['windows', 'android', 'linux'].map((p) => `<article><h2>${m[p]}</h2><p><a class="dugme" href="${demoAdres(p)}" download>${m.indirDugme(m[p])}</a> <span class="boyut">${demoBoyut(p)}</span></p><h3>${m.nasil}</h3><ol>${m.adimlar[p].map((a) => `<li>${a}</li>`).join('')}</ol><h3>${m.sistem}</h3><p>${m.gerek[p]}</p></article>`).join('')}</section>
-<section class="sar tam-serit"><div><h2>${m.tamSurum}</h2><p>${tamAlt(m)}</p></div><a class="dugme koyu" href="${A.itch}" rel="noopener">${m.itchGit}</a></section>
+<section class="sar tam-serit"><div><h2>${m.tamSurum}</h2><p>${tamAlt(m, d)}</p></div><a class="dugme koyu" href="${A.itch}" rel="noopener">${m.itchGit}</a></section>
 <section class="sar iki"><h2>${m.kontroller}</h2><div><h3>${m.bilgisayar}</h3><dl class="tuslar">${m.tuslar.map(([k, v]) => `<div><dt><kbd>${k}</kbd></dt><dd>${v}</dd></div>`).join('')}</dl><h3>${m.telefonda}</h3><p>${m.telefon}</p></div></section>
 <section class="sar iki"><h2>${m.sorun}</h2><dl class="sorular">${m.sorular.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></section>
 <section class="sar"><p class="uyari">${m.uyari}</p></section></div>`; };
