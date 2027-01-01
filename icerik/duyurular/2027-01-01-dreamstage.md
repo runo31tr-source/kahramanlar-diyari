@@ -22,7 +22,7 @@ Gösteri başlamadan önce tiyatronun kurallarını hatırla:
 
 **Hikâye fragmanı yayında.** Oyunu kısaca tanıtıyor ve bütün görüntüler oyunun içinden. Yukarıdan izleyebilirsin. 
 
-**Oynanış fragmanı yarın sabah geliyor:** 2 Ocak Cumartesi, Türkiye saatiyle 06.00.
+**Oynanış fragmanı 2 Ocak Cumartesi günü geliyor,** Türkiye saatiyle 11.00'de.
 
 Oyun hâlâ yapım aşamasında. Yeni fotoğrafları ve fragmanları burada paylaşacağız.
 ---en---
@@ -38,6 +38,6 @@ Before the show begins, please remember the house rules:
 
 **The story trailer is out.** It's a short introduction to the game, captured entirely in-game, and you can watch it above. 
 
-**The gameplay trailer arrives tomorrow morning:** Saturday, January 2, 6:00 AM Istanbul time.
+**The gameplay trailer arrives on Saturday, January 2,** at 11:00 AM Istanbul time.
 
 The game is still in development. We'll share new screenshots and trailers here.
