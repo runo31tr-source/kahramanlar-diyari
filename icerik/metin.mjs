@@ -11,6 +11,7 @@ export const STUDYO_SAYFA = {
 // Duyurulardaki "oyun:" satırına bu adlardan biri yazılır. "sayfasi" olan oyunun duyuruları kendi sayfasında açılır.
 export const OYUN = {
   'kahramanlar-diyari': { tr: 'Kahramanlar Diyarı', en: 'Land of Heroes', renk: '#ffd25a', sayfasi: true },
+  yelkovan: { tr: 'Yelkovan', en: 'Yelkovan', renk: '#ffc478' },
   dreamstage: { tr: 'Dreamstage', en: 'Dreamstage', renk: '#ff8f66' },
   studyo: { tr: 'Stüdyodan', en: 'From the studio', renk: '#bdb8dc' },
 };
@@ -20,28 +21,28 @@ export const ST = {
   tr: {
     ad: 'Kahramanlar Diyarı Studios', menu: { oyunlar: 'Oyunlar', duyurular: 'Duyurular' },
     baslikAna: 'Kahramanlar Diyarı Studios: resmi site',
-    aciklamaAna: 'Kahramanlar Diyarı oyununun stüdyosu. Oyunlarımız, duyurular ve yeni korku oyunumuz Dreamstage.',
-    yeni: ['Yeni oyunumuz:', 'Dreamstage'], yeniAlt: 'Bina sabah yıkılacak. Bu gece son bir gösteri var ve altıncı koltuk hâlâ boş.',
+    aciklamaAna: 'Kahramanlar Diyarı oyununun stüdyosu. Oyunlarımız, duyurular ve yeni oyunlarımız Yelkovan ile Dreamstage.',
+    yeni: ['Korku oyunumuz:', 'Dreamstage'], yeniAlt: 'Bina sabah yıkılacak. Bu gece son bir gösteri var ve altıncı koltuk hâlâ boş.',
     yeniOku: 'Duyuruyu oku', otur: 'Yerine geç', oturdu: 'Gösteri sensiz bitmez.',
     oyunlar: 'Oyunlar', kdAlt: 'Üç kahraman, bir ana oyun, on ek paket. Hepsi tek bir uzun hikâye. Windows, Android ve Linux’ta oynanıyor.',
     kdGit: 'Kahramanlar Diyarı’nın sitesi', kdDemo: 'Ücretsiz demoyu indir',
     paketSayac: 'Yeni ek pakete kalan süre', fragmanYer: (z) => `${z}, bu sayfada`, paketYer: (z) => `${z}, itch.io`, paketBitti: 'Yeni ek paket yayına giriyor.', sayaclar: 'Geri sayımlar',
     takip: 'Bizi takip et', sonDuyuru: 'Duyurular', tumDuyuru: 'Bütün duyurular', duyurularA: 'Bütün oyunlarımızdan haberler tek yerde.',
     duyuruGeri: 'Bütün duyurular', stDuyuru: 'Stüdyonun bütün duyuruları', gorselNot: 'Bu resim duyuru için çizildi, oyunun içinden değil.',
-    altYazi: 'Kahramanlar Diyarı görüntüleri oyunun içinden, Dreamstage resmi duyuru için çizildi.', altYaziFragman: 'Ana sayfadaki perde resmi bir çizim, diğer bütün görüntüler oyunların içinden.', yayinda: 'Hikâye fragmanı yayında', izle: 'Fragmanı izle', anaSayfa: 'Ana sayfa',
+    altYazi: 'Kahramanlar Diyarı görüntüleri oyunun içinden, Dreamstage resmi duyuru için çizildi.', altYaziFragman: 'Saat kulesi ve perde resimleri çizim, diğer bütün görüntüler oyunların içinden.', dsKart: 'Yıkılacak bir kukla tiyatrosunda son gösteri. Korku oyunu, yapım aşamasında.', yayinda: 'Hikâye fragmanı yayında', izle: 'Fragmanı izle', anaSayfa: 'Ana sayfa',
   },
   en: {
     ad: 'Land of Heroes Studios', menu: { oyunlar: 'Games', duyurular: 'News' },
     baslikAna: 'Land of Heroes Studios: official site',
-    aciklamaAna: 'The studio behind Land of Heroes. Our games, the latest news, and our new horror game, Dreamstage.',
-    yeni: ['Our new game:', 'Dreamstage'], yeniAlt: 'The building comes down in the morning. Tonight there is one last show, and seat six is still empty.',
+    aciklamaAna: 'The studio behind Land of Heroes. Our games, the latest news, and our new games, Yelkovan and Dreamstage.',
+    yeni: ['Our horror game:', 'Dreamstage'], yeniAlt: 'The building comes down in the morning. Tonight there is one last show, and seat six is still empty.',
     yeniOku: 'Read the announcement', otur: 'Take your seat', oturdu: 'The show can’t end without you.',
     oyunlar: 'Games', kdAlt: 'Three heroes, one main game, ten expansions, and a single long story. Out on Windows, Android and Linux.',
     kdGit: 'Go to the Land of Heroes site', kdDemo: 'Get the free demo',
     paketSayac: 'Time left until the new expansion', fragmanYer: (z) => `${z}, on this page`, paketYer: (z) => `${z}, on itch.io`, paketBitti: 'The new expansion is going live.', sayaclar: 'Countdowns',
     takip: 'Follow us', sonDuyuru: 'News', tumDuyuru: 'All news', duyurularA: 'The latest from all of our games, in one place.',
     duyuruGeri: 'All news', stDuyuru: 'All news from the studio', gorselNot: 'This picture was drawn for the announcement. It isn’t from the game.',
-    altYazi: 'The Land of Heroes pictures were captured in the game. The Dreamstage picture was drawn for the announcement.', altYaziFragman: 'The curtain on the home page is an illustration. Every other picture was captured in the games.', yayinda: 'The story trailer is out', izle: 'Watch the trailer', anaSayfa: 'Home',
+    altYazi: 'The Land of Heroes pictures were captured in the game. The Dreamstage picture was drawn for the announcement.', altYaziFragman: 'The clock tower and the curtain are illustrations. Every other picture was captured in the games.', dsKart: 'One last show in a puppet theater that is about to be torn down. A horror game, still in development.', yayinda: 'The story trailer is out', izle: 'Watch the trailer', anaSayfa: 'Home',
   },
 };
 

@@ -17,6 +17,11 @@
     "bitti-tr": "Karşı Kıyı yayına giriyor",
     "bitti-en": "The Far Shore is going live"
   },
+  "yelkovan": {
+    "cikis": "2027-01-02T12:00:00+03:00",
+    "yayinda": false,
+    "itch": ""
+  },
   "fragmanSayac": {
     "ad": "oynanis",
     "baslangic": "2027-01-01T19:45:00+03:00",

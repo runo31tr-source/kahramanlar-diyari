@@ -19,7 +19,7 @@
 
   // kalan süre: gün, saat, dakika, saniye
   const bol = (h) => { const s = Math.max(0, Math.ceil((h - Date.now()) / 1000)); return [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60]; };
-  const soz = (n, b) => n.slice(0, 3).map((x, i) => `${x} ${b[i][x === 1 ? 0 : 1]}`).join(' ');
+  const soz = (n, b, k = 0) => n.slice(k, 3).map((x, i) => `${x} ${b[i + k][x === 1 ? 0 : 1]}`).join(' ');
   // anı ziyaretçinin kendi saatiyle yaz
   const yerelAn = (h, senin) => { const dil = document.documentElement.lang, t = new Date(h), y = dil === 'tr' ? 'tr-TR' : 'en-US', g = new Intl.DateTimeFormat(y, { weekday: 'long', day: 'numeric', month: 'long' }).format(t), s = new Intl.DateTimeFormat(y, { hour: dil === 'tr' ? '2-digit' : 'numeric', minute: '2-digit' }).format(t); return (dil === 'tr' ? `${g}, saat ${s.replace(':', '.')}` : `${g}, ${s}`) + (t.getTimezoneOffset() === -180 ? '' : ` (${senin})`); };
   const rakamYaz = (kutu, n, birim, ilk = 0) => n.slice(ilk).forEach((x, i) => { const r = i ? String(x).padStart(2, '0') : String(x), b = $('b', kutu[i]); if (b.textContent !== r) b.innerHTML = [...r].map((c) => `<i>${c}</i>`).join(''); const e = birim[i + ilk][x === 1 ? 0 : 1], k = $('small', kutu[i]); if (k.textContent !== e) k.textContent = e; });
@@ -35,9 +35,9 @@
     $('[data-an]', k).textContent = k.dataset.ne.replace('%', yerelAn(h, k.dataset.senin));
     let dk = -1;
     const vur = () => {
-      if (Date.now() >= h) { k.classList.add('bitti'); $('.gs-bitti', k).hidden = false; if (fr) { if (dk >= 0) titre(1300); yayinBekle(k.dataset.bekle); } return; }
+      if (Date.now() >= h) { k.classList.add('bitti'); $('.gs-bitti', k).hidden = false; if (fr && dk >= 0) titre(1300); if (k.dataset.bekle) yayinBekle(k.dataset.bekle); return; }
       const n = bol(h); rakamYaz(kutu, n, birim, ilk);
-      if (n[2] !== dk) { $('[data-oku]', k).textContent = k.dataset.kaldi.replace('%', soz(n, birim)); if (fr && dk >= 0) titre(150); dk = n[2]; } // her dakika başı perdenin arkasındaki lamba bir kez titrer
+      if (n[2] !== dk) { $('[data-oku]', k).textContent = k.dataset.kaldi.replace('%', soz(n, birim, ilk)); if (fr && dk >= 0) titre(150); dk = n[2]; } // her dakika başı perdenin arkasındaki lamba bir kez titrer
       k.classList.add('hazir'); setTimeout(vur, ((h - Date.now()) % 1000) + 12);
     };
     vur();
@@ -141,6 +141,34 @@
       soz.textContent = soz.dataset.soz; soz.classList.add('goster');
       await bekle(8500); soz.classList.remove('goster'); pe.classList.remove('oturdu'); await bekle(700); soz.textContent = ''; b.disabled = false;
     });
+  }
+
+  // Yelkovan'ın saati: on ikiye on iki kalada durur. Çıkışa 12 dakika kala yürümeye başlar, sonra hep Türkiye saatini gösterir.
+  const kule = $('[data-kule]');
+  if (kule) {
+    const h = Date.parse(kule.dataset.kule), DUR = 4248, el = kule, soz = $('.st-cevap', kule), b = $('[data-it]', kule); let itiliyor = false; // 4248 derece: 11 tur + 48 dakika
+    const yuruyor = () => Date.now() >= h - 72e4;
+    const koy = (yel, ak) => { el.style.setProperty('--yel', yel + 'deg'); el.style.setProperty('--ak', ak + 'deg'); };
+    const vur = () => { if (yuruyor()) { const s = (Date.now() / 1000 + 10800) % 86400; kule.classList.add('yuruyor'); if (!itiliyor) koy(s / 10, s / 120); } setTimeout(vur, yuruyor() ? 1000 - Date.now() % 1000 + 8 : Math.min(3e4, h - 72e4 - Date.now() + 8)); };
+    vur();
+    const tak = (c, t, f, g, u) => { const n = c.createBuffer(1, c.sampleRate * u, c.sampleRate), v = n.getChannelData(0); for (let i = 0; i < v.length; i++) v[i] = (Math.random() * 2 - 1) * Math.exp(-i / (c.sampleRate * u * .16)); const k = c.createBufferSource(), q = c.createBiquadFilter(), a = c.createGain(); k.buffer = n; q.type = 'bandpass'; q.frequency.value = f; q.Q.value = 5; a.gain.value = g; k.connect(q).connect(a).connect(c.destination); k.start(t); };
+    b.addEventListener('click', async () => {
+      if (b.disabled) return; b.disabled = true;
+      if (!yuruyor()) {
+        itiliyor = true; try { const c = new AudioContext(), t = c.currentTime + .03; for (let i = 0; i < 5; i++) tak(c, t + i * .085, 2300 + i * 130, .5, .05); tak(c, t + 1.02, 190, 2.4, .5); tak(c, t + 1.03, 95, 2.6, .9); setTimeout(() => c.close(), 2600); } catch { /* ses açılamazsa sessiz */ }
+        if (!sakin) { kule.classList.add('itiliyor'); for (const a of [1.6, 3, 4.2, 5, 5.5]) { koy(DUR + a, 1434); await bekle(85); } for (const a of [5.2, 5.6, 5.1, 5.5, 5.3]) { koy(DUR + a, 1434); await bekle(95); } koy(DUR - .9, 1434); await bekle(130); koy(DUR, 1434); await bekle(260); kule.classList.remove('itiliyor'); }
+        itiliyor = false; soz.textContent = soz.dataset.durgun;
+      } else soz.textContent = soz.dataset.yuruyor;
+      soz.classList.add('goster'); b.disabled = false; await bekle(6500); soz.classList.remove('goster');
+    });
+  }
+  // bölüm listesi kaydıkça büyük saatin yelkovanı o bölüme gelir
+  const bl = $('[data-bolumler]');
+  if (bl) {
+    const saat = $('.buyuk-saat', bl), L = $$('[data-b]', bl); let son = 0;
+    const git = (n) => { if (n === son) return; son = n; saat.style.setProperty('--yel', n * 30 + 'deg'); saat.style.setProperty('--ak', 330 + n * 2.5 + 'deg'); L.forEach((x) => x.classList.toggle('simdi', +x.dataset.b === n)); $$('text', saat).forEach((x) => x.classList.toggle('simdi', +x.dataset.n === n)); };
+    const bak = () => { const o = innerHeight * .46; let n = 1; for (const x of L) if (x.getBoundingClientRect().top < o) n = +x.dataset.b; git(n); };
+    addEventListener('scroll', bak, { passive: true }); addEventListener('resize', bak); bak();
   }
 
   // fragman
