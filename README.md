@@ -63,3 +63,5 @@ Yazı tipleri: Anton ve Barlow (SIL Open Font License 1.1).
 ## Geri sayım
 
 `icerik/ayarlar.json` içindeki `sayac` bölümü Kahramanlar Diyarı'nın ana sayfasındaki geri sayımı açar (stüdyo sayfasında da kalan süre yazar): `hedef` bitiş anı, `baslangic` başlangıç anı (sonundaki `+03:00` Türkiye saati), `tr` ve `en` başlık yazısı. Sayfadaki küçük ışık bu iki an arasında şehirden fenere doğru ilerler. Süre dolunca yazı kendiliğinden `bitti-tr` ve `bitti-en` yazısına döner. Tam sürüm itch.io'ya yüklenince `itchSurum` değerini yeni sürüm yap, geri sayım siteden kalkar.
+
+Aynı dosyadaki `fragmanSayac` bölümü yeni oyunun fragmanına kalan süreyi stüdyo ana sayfasında ve oyunun duyurusunda gösterir (`hedef` bitiş anı, `tr` ve `en` yazı, `bitti-tr` ve `bitti-en` süre dolunca çıkan yazı). Fragman yayınlanınca bölümü sil, sonraki fragman için yeniden ekle.

@@ -10,6 +10,7 @@ gorsel: ds-genis
 konum: 62% 34%
 cizim: evet
 og: og-dreamstage
+sayac: fragman
 ---
 Kahramanlar Diyarı'nda ışığa bakınca evin yolunu buluyordun. Bu kez ışık bir perdenin arkasında ve ona bakmasan daha iyi olur. Yeni oyunumuzun adı **Dreamstage**.
 
@@ -21,7 +22,9 @@ Gösteri başlamadan önce tiyatronun kurallarını hatırla:
 - Ses çıkarma.
 - Seni sevdiğin birinin sesiyle çağırırsa cevap verme.
 
-Oyun hâlâ yapım aşamasında. Fotoğraflarını ve fragmanlarını hazır olduklarında Türkçe ve İngilizce olarak burada paylaşacağız.
+**İlk fragman bugün geliyor:** 1 Ocak, Türkiye saatiyle 19.45. Bu bir hikâye fragmanı, oyunu kısaca tanıtıyor. Oynanış fragmanı daha sonra gelecek, tarihi henüz belli değil.
+
+Oyun hâlâ yapım aşamasında. Fotoğrafları ve fragmanları burada paylaşacağız.
 ---en---
 In Land of Heroes, looking for the light took you home. This time the light is behind a curtain, and you might be better off not looking. Our new game is called **Dreamstage**.
 
@@ -33,4 +36,6 @@ Before the show begins, please remember the house rules:
 - Do not make a sound.
 - If she calls you in a voice you love, do not answer.
 
-The game is still in development. We'll share screenshots and trailers here, in English and Turkish, as soon as they're ready.
+**The first trailer arrives today:** January 1, 7:45 PM Istanbul time. It's a story trailer, a short introduction to the game. A gameplay trailer will follow later and doesn't have a date yet.
+
+The game is still in development. We'll share screenshots and trailers here.

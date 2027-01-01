@@ -228,14 +228,16 @@ html:not(.js) .sayac-saat, .bitti > .sayac-ad, .bitti > .sayac-saat, .bitti > .s
 .st-ust nav a:hover, .st-ust nav a[aria-current] { border-color: var(--lamba); }
 
 /* stüdyo açılışı: perdenin arkasındaki lamba. Yerine geçince perdeye bir gölge daha düşer. */
-.st-acilis { position: relative; min-height: max(40rem, 100svh); display: grid; align-items: end; overflow: hidden; isolation: isolate; background: #08040f; }
-.st-sahne { position: absolute; inset: 0; z-index: -1; }
+.st-acilis { --serit: 0rem; position: relative; min-height: max(44rem, 100svh); display: grid; grid-template: 1fr var(--serit) / minmax(0, 1fr); align-items: end; overflow: hidden; isolation: isolate; background: #08040f; }
+.st-acilis:has(.st-sayaclar) { --serit: 9.6rem; }
+.st-sahne { position: absolute; inset: 0 0 var(--serit); z-index: -1; overflow: hidden; }
 .st-sahne picture, .st-sahne img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.st-sahne img { object-fit: cover; object-position: 30% 50%; }
+.st-sahne img { object-fit: cover; object-position: 100% 45%; }
 .st-sahne::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, var(--gece) 0, rgb(15 11 32 / .3) 7%, transparent 15%), radial-gradient(52% 88% at 0 100%, rgb(8 4 15 / .9) 0, rgb(8 4 15 / .6) 45%, transparent 80%); }
 .st-sahne .alti { opacity: 0; transition: opacity .5s ease-in; }
 .st-acilis.oturdu .alti { opacity: 1; }
 .st-acilis.sonuk .st-sahne { filter: brightness(.07); }
+.st-acilis.titrek .st-sahne { filter: brightness(.3); }
 .st-yazi { padding: 7rem var(--kenar) clamp(2.4rem, 5vw, 4.4rem); max-width: 46rem; display: grid; gap: 1.1rem; }
 .st-yazi h2 { display: grid; gap: .12em; line-height: 1.1; }
 .st-yazi h2 span:first-child { font-size: clamp(1.7rem, 2.9vw, 2.9rem); }
@@ -248,6 +250,30 @@ html:not(.js) [data-otur] { display: none; }
 .st-yazi .st-cevap { min-height: 1.45em; font-weight: 600; color: #ffc79b; opacity: 0; transition: opacity .6s; }
 .st-yazi .st-cevap.goster { opacity: 1; }
 
+/* stüdyo geri sayımları: solda perdenin kırmızısı, sağda denizin mavisi */
+.st-sayaclar { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); height: 100%; }
+.gs { --soluk: #e3b7b4; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .4rem clamp(1.2rem, 2.4vw, 2.6rem); padding: .9rem clamp(1.2rem, 3vw, 3.4rem); text-decoration: none; background: #3d0c1b; color: #fff4ee; }
+.gs-paket { --soluk: #b4bfe8; background: #16225c; color: #eef1fd; }
+.st-sayaclar .gs:first-child { padding-left: var(--kenar); }
+.st-sayaclar .gs:last-child { padding-right: var(--kenar); }
+a.gs-fragman:hover { background: #4d1022; }
+a.gs-paket:hover { background: #1d2c74; }
+.gs-yazi { display: grid; gap: .1rem; line-height: 1.3; }
+.gs-yazi b { font-size: clamp(1.25rem, 1.7vw, 1.6rem); line-height: 1.2; color: #ffa27d; }
+.gs-paket .gs-yazi b { color: var(--lamba); }
+.gs-yazi > span { font-weight: 500; }
+.gs-yazi small { font-size: 1rem; color: var(--soluk); text-wrap: balance; }
+.gs-saat { display: flex; gap: clamp(.7rem, 1.3vw, 1.5rem); }
+.gs-saat > span { display: grid; }
+.gs-saat b { font: 400 clamp(2.7rem, 4.2vw, 4.5rem)/1.08 Anton, Impact, 'Arial Narrow Bold', sans-serif; white-space: nowrap; margin-left: -.03em; }
+.gs-saat i { display: inline-block; width: .5em; text-align: center; font-style: normal; }
+.gs-saat small { font-size: 1rem; line-height: 1.2; color: var(--soluk); }
+.js .gs:not(.hazir):not(.bitti) .gs-saat { visibility: hidden; }
+html:not(.js) .gs-saat, .gs.bitti .gs-saat, .gs.bitti .gs-yazi > span, .gs.bitti .gs-yazi small { display: none; }
+.gs.bitti { align-content: center; }
+.gs-bitti:not([hidden]) { grid-column: 1 / -1; font-size: clamp(1.15rem, 1.5vw, 1.4rem); font-weight: 500; }
+.yazi .gs { padding: 1.3rem 1.5rem; margin-bottom: .6rem; }
+
 /* stüdyo: oyunlar */
 .st-oyunlar { padding-block: clamp(3.4rem, 7vw, 6.5rem); }
 .st-oyunlar > .sar > h2, .st-haberler h2 { margin-bottom: clamp(1.4rem, 2.6vw, 2.3rem); }
@@ -259,10 +285,6 @@ html:not(.js) [data-otur] { display: none; }
 .st-oyun-yazi h3 { font: 400 clamp(2.4rem, 4.4vw, 4.2rem)/1.06 Anton, Impact, 'Arial Narrow Bold', sans-serif; }
 .st-oyun-yazi h3 a { color: var(--lamba); text-decoration: none; }
 .st-oyun-yazi h3 a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .12em; }
-.kalan:not([hidden]) { display: grid; gap: .1rem; }
-.kalan dt { color: var(--ay2); }
-.kalan dd { font-weight: 600; font-variant-numeric: tabular-nums; }
-.st-oyun-yazi .kalan dd { font-size: clamp(1.4rem, 2vw, 1.8rem); line-height: 1.25; }
 
 /* stüdyo: resimli duyuru listesi */
 .st-haberler { padding-block: 0 var(--bosluk); }
@@ -471,18 +493,37 @@ html:not(.js) [data-otur] { display: none; }
   .sayac-ne { max-width: none; font-size: clamp(.92rem, 4.2vw, 1.125rem); }
   .sayac-isik, .sayac-sonu .isaret-yer { display: none; }
 }
-@media (max-aspect-ratio: 3/2) { .st-sahne img { object-position: 58% 50%; } }
+@media (max-height: 720px) and (min-aspect-ratio: 4/5) { /* küçük dizüstü ekranı: iki sayaç da ilk bakışta görünsün */
+  .st-acilis { min-height: max(34rem, 100svh); }
+  .st-acilis:has(.st-sayaclar) { --serit: 8.2rem; }
+  .st-yazi { padding-top: 5.2rem; padding-bottom: 1.2rem; gap: .8rem; }
+  .st-yazi h2 span:last-child { font-size: clamp(3.9rem, 6.6vw, 8.4rem); }
+}
 @media (max-aspect-ratio: 4/5) {
+  .st-acilis { --ust: 0rem; min-height: 0; grid-template: auto / minmax(0, 1fr); } /* sıra: resim, geri sayımlar, yazı */
+  .st-sahne { position: relative; inset: auto; height: calc(var(--ust) + 101vw); }
+  .st-sahne picture { top: var(--ust); height: auto; }
   .st-sahne img { height: auto; object-position: 50% 0; }
-  .st-sahne::after { background: linear-gradient(0deg, var(--gece) 0, rgb(10 5 19 / .88) 32%, rgb(10 5 19 / .3) 44%, transparent 52%); }
-  .st-acilis { min-height: max(100svh, calc(67vw + 24rem)); }
+  .st-sahne::after { background: linear-gradient(0deg, #08040f 0, transparent 9%); }
+  .st-sayaclar { order: 1; height: auto; }
+  .st-yazi { order: 2; padding-top: 1.9rem; max-width: none; background: linear-gradient(#08040f, var(--gece)); }
+  .gs { grid-template-columns: 1fr; align-content: start; gap: .55rem; padding-block: 1rem 1.1rem; }
+  .gs-saat { order: -1; }
 }
 @media (max-width: 640px) {
   .st-ust { padding-block: .8rem .6rem; }
-  .st-sahne picture { top: 4.6rem; }
+  .st-acilis { --ust: 4.6rem; }
+  .gs { padding-inline: .9rem; }
+  .gs-saat { gap: clamp(.45rem, 2.6vw, .8rem); }
+  .gs-saat b { font-size: clamp(1.7rem, 8.6vw, 2.6rem); }
+  .gs-saat small { font-size: 0; }
+  .gs-saat small::after { content: attr(data-k); font-size: .95rem; }
+  .gs-yazi b { font-size: 1.1rem; }
+  .gs-yazi, .gs-yazi small { font-size: .98rem; }
   .st-ust .st-marka { flex: 1 1 100%; }
   .st-ust nav { margin-right: auto; }
   .st-yazi .dugmeler .dugme { flex: 1 1 auto; text-align: center; }
+  .st-yazi h2 span:last-child { font-size: min(3.9rem, 18vw); }
   .st-oyun .dugme { width: 100%; text-align: center; }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -15,6 +15,15 @@
     "bitti-tr": "Karşı Kıyı yayına giriyor",
     "bitti-en": "The Far Shore is going live"
   },
+  "fragmanSayac": {
+    "baslangic": "2027-01-01T17:45:00+03:00",
+    "hedef": "2027-01-01T19:45:00+03:00",
+    "oyun": "dreamstage",
+    "tr": "Hikâye fragmanına kalan süre",
+    "en": "Time left until the story trailer",
+    "bitti-tr": "Hikâye fragmanı birazdan burada.",
+    "bitti-en": "The story trailer will be here any minute."
+  },
   "fragman": {
     "tr": {
       "buyuk": "fragman-tr.mp4",
