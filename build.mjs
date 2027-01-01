@@ -66,6 +66,7 @@ function satir(s, d) { // **kalın**, [yazı](adres)
       if (h === 'sayfa:yelkovan') return `<a href="${YKYOL[d]}">${y}</a>`;
       if (h.startsWith('sayfa:')) return `<a href="${SAYFA[d][h.slice(6)]}">${y}</a>`;
       if (h === 'itch') h = A.itch;
+      if (h === 'itch:yelkovan') h = Y.link;
       return `<a href="${h}" rel="noopener">${y}</a>`;
     });
 }
