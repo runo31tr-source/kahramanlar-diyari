@@ -113,7 +113,7 @@ code { background: rgb(20 28 74 / .1); padding: .1em .35em; border-radius: 3px; 
 .sayac-saat b { font: 400 clamp(3.5rem, min(7.2vw, 12.2svh), 7rem)/1.08 Anton, Impact, 'Arial Narrow Bold', sans-serif; white-space: nowrap; margin-left: -.03em; }
 .sayac-saat i { display: inline-block; width: .5em; text-align: center; font-style: normal; }
 .sayac-saat small { font-size: 1.05rem; font-weight: 500; line-height: 1.2; }
-.sayac-ne { max-width: 21rem; line-height: 1.4; }
+.sayac-ne { max-width: 29rem; line-height: 1.4; }
 .sayac-ne [data-an] { display: block; }
 .sayac .dugme { text-shadow: none; }
 .js .sayac:not(.hazir):not(.bitti) .sayac-saat { visibility: hidden; }
