@@ -227,7 +227,7 @@ function fragman(d) {
 </section>`;
 }
 // yeni oyunun 16:9 oynatıcısı
-const yeniOynatici = (d, f = YENI) => `<div class="oynatici genis" data-oynat="${M[d].fragmanOynat}" data-fragman-yayinda data-yayin="${f.ad}"><video controls preload="none" playsinline poster="${varlik(`video/${f.kapak}`)}" width="${f.w}" height="${f.h}"><source src="${varlik(`video/${f[d].video}-kucuk.mp4`)}" type="video/mp4" media="(max-width: 820px)"><source src="${varlik(`video/${f[d].video}.mp4`)}" type="video/mp4"></video></div>`;
+const yeniOynatici = (d, f = YENI) => `<div class="oynatici genis" data-oynat="${M[d].fragmanOynat}" data-fragman-yayinda data-yayin="${f.ad}"><video controls preload="none" playsinline poster="${varlik(`video/${f[d].kapak ?? f.kapak}`)}" width="${f.w}" height="${f.h}"><source src="${varlik(`video/${f[d].video}-kucuk.mp4`)}" type="video/mp4" media="(max-width: 820px)"><source src="${varlik(`video/${f[d].video}.mp4`)}" type="video/mp4"></video></div>`;
 const yeniFragman = (d, f, i, ek = '') => `<section class="fragman yeni-fragman" id="fragman${i ? '-' + f.ad : ''}">
   <div class="sar">${yeniOynatici(d, f)}
     <div class="fragman-alt"><h2>${f[d].baslik}</h2><p>${f[d].yazi}</p><p class="yan"><a href="${ek || STUDYO_SAYFA[oteki(d)].ana}#fragman${i ? '-' + f.ad : ''}" hreflang="${oteki(d)}" data-dil="${oteki(d)}">${M[d].fragmanDiger}</a></p></div>
@@ -354,7 +354,7 @@ const stDuyuruSatir = (x, d) => `<li><a href="${x.yol[d]}"><span class="kucuk">$
 function stAna(d) {
   const t = ST[d], m = M[d], S = SAYFA[d], yeni = DUYURU.find((x) => x.oyun === 'dreamstage');
   const perde = (ek, sinif, once) => `<picture${sinif ? ` class="${sinif}"` : ''}><source media="(max-aspect-ratio: 4/5)" srcset="${varlik(`gorsel/ds-dik${ek}-720.webp`)} 720w, ${varlik(`gorsel/ds-dik${ek}-1080.webp`)} 1080w" sizes="100vw" width="1080" height="1620"><img src="${varlik(`gorsel/ds-serit${ek}-1944.webp`)}" srcset="${[1296, 1944, 2592].map((e) => `${varlik(`gorsel/ds-serit${ek}-${e}.webp`)} ${e}w`).join(', ')}" sizes="max(100vw, 240vh - 370px)" width="2592" height="1080" alt=""${once ? ' fetchpriority="high"' : ' loading="lazy"'}></picture>`;
-  const yayinda = YENI && `<a class="gs gs-fragman" href="#fragman" data-izle="${YENI.ad}"><span class="gs-yazi"><b>${OYUN[YENI.oyun][d]}</b> <span>${t.yayinda}</span> <small>${YENI[d].sure}</small></span><span class="dugme">${t.izle}</span></a>`;
+  const yayinda = YENI && `<a class="gs gs-fragman" href="#fragman" data-izle="${YENI.ad}"><span class="gs-yazi"><b>${OYUN[YENI.oyun][d]}</b> <span>${YENI[d].yayinda ?? t.yayinda}</span> <small>${YENI[d].sure}</small></span><span class="dugme">${t.izle}</span></a>`;
   const sayaclar = [FRAGMAN ? geriSayim(d, 'fragman', yeni.yol[d]) : yayinda, SAYAC && geriSayim(d, 'paket', S.ana)].filter(Boolean);
   return `${ykAcilis(d, true, sayaclar.length ? `<div class="st-sayaclar" role="group" aria-label="${t.sayaclar}">${sayaclar.join('\n    ')}</div>` : '')}
 <section class="st-acilis ikinci-sahne" data-perde>

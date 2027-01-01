@@ -184,6 +184,7 @@
       const b = Object.assign(document.createElement('button'), { type: 'button', className: 'dugme oynat-dugme', textContent: k.dataset.oynat });
       const oyna = () => { if (!k.classList.contains('bekler')) return; k.classList.remove('bekler'); b.remove(); v.controls = true; v.play(); };
       b.addEventListener('click', oyna); v.addEventListener('click', oyna); k.append(b);
+      v.addEventListener('play', () => $$('.oynatici video').forEach((x) => { if (x !== v) x.pause(); }));
       if (k.dataset.yayin) $$(`[data-izle="${k.dataset.yayin}"]`).forEach((a) => a.addEventListener('click', () => { k.scrollIntoView({ block: 'center' }); oyna(); if (v.paused) v.play(); }));
     }
     if (yt) yt.addEventListener('click', () => { const f = document.createElement('iframe'); f.src = `https://www.youtube-nocookie.com/embed/${yt.dataset.yt}?autoplay=1&rel=0`; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = yt.getAttribute('aria-label'); yt.replaceWith(f); f.focus(); });

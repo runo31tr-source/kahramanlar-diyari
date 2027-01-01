@@ -22,17 +22,15 @@
     "yayinda": false,
     "itch": ""
   },
-  "fragmanSayac": {
-    "ad": "oynanis",
-    "baslangic": "2027-01-01T19:45:00+03:00",
-    "hedef": "2027-01-02T11:00:00+03:00",
-    "oyun": "dreamstage",
-    "tr": "Oynanış fragmanına kalan süre",
-    "en": "Time left until the gameplay trailer",
-    "bitti-tr": "Oynanış fragmanı birazdan burada.",
-    "bitti-en": "The gameplay trailer will be here any minute."
-  },
   "yeniOyunFragmanlari": [
+    {
+      "ad": "oynanis",
+      "oyun": "dreamstage",
+      "w": 1920,
+      "h": 1080,
+      "tr": { "video": "dreamstage-oynanis-tr", "kapak": "dreamstage-oynanis-tr.jpg", "altBaslik": "Son Seyirci", "baslik": "Dreamstage: oynanış fragmanı", "yayinda": "Oynanış fragmanı yayında", "sure": "Çıkış: 15 Ocak", "yazi": "Bütün görüntüler oyunun içinden. Oyun 15 Ocak’ta çıkıyor." },
+      "en": { "video": "dreamstage-gameplay-en", "kapak": "dreamstage-oynanis-en.jpg", "altBaslik": "The Last Spectator", "baslik": "Dreamstage: gameplay trailer", "yayinda": "The gameplay trailer is out", "sure": "Out January 15", "yazi": "Everything was captured in the game. Out January 15." }
+    },
     {
       "ad": "hikaye",
       "oyun": "dreamstage",

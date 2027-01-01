@@ -4,8 +4,8 @@ sira: 9
 oyun: dreamstage
 tr: Yeni oyunumuz: Dreamstage
 en: Our new game: Dreamstage
-ozet-tr: Yıkılacak bir kukla tiyatrosu, yıllar önce kesilmiş bir telefon ve boş kalan altıncı koltuk. Korku oyunumuzun hikâye fragmanı yayında.
-ozet-en: A puppet theater about to be torn down, a phone that was cut off years ago, and an empty sixth seat. The story trailer for our horror game is out.
+ozet-tr: Yıkılacak bir kukla tiyatrosu, yıllar önce kesilmiş bir telefon ve boş kalan altıncı koltuk. Korku oyunumuz 15 Ocak'ta çıkıyor, oynanış fragmanı yayında.
+ozet-en: A puppet theater about to be torn down, a phone that was cut off years ago, and an empty sixth seat. Our horror game comes out on January 15, and the gameplay trailer is here.
 gorsel: ds-tabela
 og: og-dreamstage
 sayac: fragman
@@ -20,11 +20,10 @@ Gösteri başlamadan önce tiyatronun kurallarını hatırla:
 - Ses çıkarma.
 - Seni sevdiğin birinin sesiyle çağırırsa cevap verme.
 
-**Hikâye fragmanı yayında.** Oyunu kısaca tanıtıyor ve bütün görüntüler oyunun içinden. Yukarıdan izleyebilirsin. 
+**Dreamstage 15 Ocak'ta çıkıyor.** Oynanış fragmanı yukarıda, hikâye fragmanı aşağıda. İkisindeki bütün görüntüler oyunun içinden. 
 
-**Oynanış fragmanı 2 Ocak Cumartesi günü geliyor,** Türkiye saatiyle 11.00'de.
 
-Oyun hâlâ yapım aşamasında. Yeni fotoğrafları ve fragmanları burada paylaşacağız.
+Yeni fotoğrafları ve haberleri burada paylaşacağız.
 ---en---
 In Land of Heroes, looking for the light took you home. This time the light is behind a curtain, and you might be better off not looking. Our new game is called **Dreamstage: The Last Spectator**.
 
@@ -36,8 +35,7 @@ Before the show begins, please remember the house rules:
 - Do not make a sound.
 - If she calls you in a voice you love, do not answer.
 
-**The story trailer is out.** It's a short introduction to the game, captured entirely in-game, and you can watch it above. 
+**Dreamstage comes out on January 15.** The gameplay trailer is above and the story trailer is below. Everything in both was captured in the game. 
 
-**The gameplay trailer arrives on Saturday, January 2,** at 11:00 AM Istanbul time.
 
-The game is still in development. We'll share new screenshots and trailers here.
+We'll share new screenshots and news here.
