@@ -19,6 +19,10 @@ const oteki = (d) => (d === 'tr' ? 'en' : 'tr');
 if (process.env.VERCEL_PROJECT_PRODUCTION_URL) A.adres = 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL;
 
 // ---------- yardımcılar ----------
+// Vercel'in ziyaretçi sayacı (Web Analytics): yalnız Vercel'de kurulurken eklenir, çerez kullanmaz
+const SAYAC_KODU = process.env.VERCEL ? `
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>` : '';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const damga = new Map();
 function varlik(p) { // dosyanın içeriği değişince adresi de değişsin
@@ -188,7 +192,7 @@ function sayfa({ d, bolum = 'kd', anahtar, yol, otekiYol, baslik, aciklama, govd
 <style>${YAZITIPI}</style>
 <link rel="stylesheet" href="${varlik('stil.css')}">
 <script>document.documentElement.classList.add('js')</script>
-<script src="${varlik('site.js')}" defer></script>
+<script src="${varlik('site.js')}" defer></script>${SAYAC_KODU}
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>` : ''}
 </head>
 <body class="${studyo ? 'studyo ' : ''}${sinif}">
