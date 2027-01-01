@@ -218,11 +218,16 @@ html:not(.js) .sayac-saat, .bitti > .sayac-ad, .bitti > .sayac-saat, .bitti > .s
 /* stüdyo: oyun sayfalarının üstündeki şerit ve stüdyonun kendi üst bölümü */
 .st-serit { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: var(--st); padding-inline: var(--kenar); background: #0a1030; font-size: 1rem; font-weight: 500; position: relative; z-index: 19; }
 .st-marka { display: flex; align-items: center; gap: .65rem; text-decoration: none; white-space: nowrap; }
-.st-serit img { width: 1.6rem; height: 1.6rem; }
+.st-serit img { width: 2rem; height: 2rem; }
 .st-serit .st-marka:hover span { text-decoration: underline; text-decoration-color: var(--lamba); text-underline-offset: .3em; }
 .st-ust { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem clamp(1.4rem, 3vw, 2.6rem); padding: 1rem var(--kenar); position: relative; z-index: 20; font-weight: 500; }
 .st-ana .st-ust { position: absolute; inset: 0 0 auto; }
-.st-ust .st-marka { margin-right: auto; font: 400 clamp(1.15rem, 1.7vw, 1.5rem)/1.2 Anton, Impact, 'Arial Narrow Bold', sans-serif; color: var(--lamba); }
+.st-ust .st-marka { margin-right: auto; gap: .75rem; }
+.st-ust .st-marka img { width: clamp(2.6rem, 3.5vw, 3.2rem); height: auto; }
+/* logodaki yazı: üstte oyunun adı, altında aralıklı STUDIOS */
+.st-isim { display: grid; justify-items: center; gap: .22rem; text-transform: uppercase; line-height: 1; }
+.st-isim b { font: 400 clamp(1.15rem, 1.6vw, 1.45rem)/1 Anton, Impact, 'Arial Narrow Bold', sans-serif; color: #ffd666; }
+.st-isim small { font-size: clamp(.68rem, .82vw, .78rem); font-weight: 600; letter-spacing: .58em; margin-right: -.58em; }
 .st-ust nav { display: flex; gap: clamp(1.2rem, 2.2vw, 2.1rem); }
 .st-ust nav a { text-decoration: none; padding: .35rem 0; border-bottom: 2px solid transparent; }
 .st-ust nav a:hover, .st-ust nav a[aria-current] { border-color: var(--lamba); }
@@ -304,6 +309,7 @@ html:not(.js) .gs-saat, .gs.bitti .gs-saat, .gs.bitti .gs-yazi > span, .gs.bitti
 .alt { background: var(--gece); padding: clamp(3rem, 6vw, 5rem) var(--kenar); }
 .alt-ic { max-width: 91rem; margin-inline: auto; display: grid; gap: 1.3rem; }
 .alt-ad { font-size: 1.9rem; color: var(--lamba); }
+.alt-logo img { width: auto; height: clamp(8.5rem, 13vw, 11rem); }
 .alt nav { display: flex; flex-wrap: wrap; gap: .4rem 1.7rem; }
 .alt nav a { text-decoration: none; padding: .2rem 0; }
 .alt nav a:hover { color: var(--lamba); }
@@ -512,7 +518,7 @@ html:not(.js) .gs-saat, .gs.bitti .gs-saat, .gs.bitti .gs-yazi > span, .gs.bitti
 }
 @media (max-width: 640px) {
   .st-ust { padding-block: .8rem .6rem; }
-  .st-acilis { --ust: 4.6rem; }
+  .st-acilis { --ust: 5.1rem; }
   .gs { padding-inline: .9rem; }
   .gs-saat { gap: clamp(.45rem, 2.6vw, .8rem); }
   .gs-saat b { font-size: clamp(1.7rem, 8.6vw, 2.6rem); }

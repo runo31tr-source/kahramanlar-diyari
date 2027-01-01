@@ -111,6 +111,7 @@ function resim(ad, o = {}) {
 }
 
 // ---------- ortak parçalar ----------
+const LOGO = Object.fromEntries(DILLER.map((d) => [d, oku(`statik/gorsel/logo-${d}.svg`).match(/viewBox="[-\d.]+ [-\d.]+ ([\d.]+) ([\d.]+)"/).slice(1).map((x) => Math.round(Number(x)))])); // tam logonun ölçüleri
 function sayfa({ d, bolum = 'kd', anahtar, yol, otekiYol, baslik, aciklama, govde, sinif = '', og, jsonld }) {
   const m = M[d], S = SAYFA[d], st = ST[d], SS = STUDYO_SAYFA[d], studyo = bolum === 'studyo';
   const tam = anahtar === 'ana' ? baslik : `${baslik} | ${studyo ? st.ad : m.oyun}`;
@@ -118,13 +119,13 @@ function sayfa({ d, bolum = 'kd', anahtar, yol, otekiYol, baslik, aciklama, govd
   const link = (k, ek = '') => `<a href="${S[k]}"${k === anahtar ? ' aria-current="page"' : ''}${ek}>${m.menu[k]}</a>`;
   const dilLink = (x) => x === d ? `<span aria-current="true" lang="${x}">${x.toUpperCase()}</span>` : `<a href="${otekiYol}" lang="${x}" hreflang="${x}" data-dil="${x}" title="${x === 'tr' ? 'Türkçe' : 'English'}">${x.toUpperCase()}</a>`;
   const dil = `<span class="dil" role="group" aria-label="${m.dil}">${dilLink('tr')}${dilLink('en')}</span>`;
-  const marka = `<img src="/favicon.svg" width="34" height="34" alt=""><span>${st.ad}</span>`;
+  const logo = `<img src="${varlik('gorsel/logo.svg')}" width="44" height="44" alt="">`;
   const stLink = (k) => `<a href="${SS[k]}"${k === anahtar ? ' aria-current="page"' : ''}>${st.menu[k]}</a>`;
   const ust = studyo ? `<header class="st-ust">
-  <a class="st-marka" href="${SS.ana}"${anahtar === 'ana' ? ' aria-current="page"' : ''}>${marka}</a>
+  <a class="st-marka" href="${SS.ana}"${anahtar === 'ana' ? ' aria-current="page"' : ''}>${logo}<span class="st-isim"><b>${m.oyun}</b> <small lang="en">Studios</small></span></a>
   <nav aria-label="${m.gezinti}">${stLink('oyunlar')}${stLink('duyurular')}</nav>
   ${dil}
-</header>` : `<div class="st-serit"><a class="st-marka" href="${SS.ana}">${marka}</a>${dil}</div>
+</header>` : `<div class="st-serit"><a class="st-marka" href="${SS.ana}">${logo}<span>${st.ad}</span></a>${dil}</div>
 <header class="ust">
   <a class="marka" href="${S.ana}"${anahtar === 'ana' ? ' aria-current="page"' : ''}>${m.oyun}</a>
   <button class="menu-dugme" type="button" aria-expanded="false" aria-controls="menu" data-ac="${m.menuAc}" data-kapa="${m.menuKapa}">${m.menuAc}</button>
@@ -136,7 +137,7 @@ function sayfa({ d, bolum = 'kd', anahtar, yol, otekiYol, baslik, aciklama, govd
   const otekiDil = `<a href="${otekiYol}" hreflang="${oteki(d)}" lang="${oteki(d)}" data-dil="${oteki(d)}">${d === 'tr' ? 'English' : 'Türkçe'}</a>`;
   const alt = studyo ? `<footer class="alt">
   <div class="alt-ic">
-    <p class="alt-ad">${st.ad}</p>
+    <p class="alt-logo"><img src="${varlik(`gorsel/logo-${d}.svg`)}" width="${LOGO[d][0]}" height="${LOGO[d][1]}" alt="${st.ad}" loading="lazy"></p>
     <nav aria-label="${m.sayfalar}"><a href="${SS.ana}">${st.anaSayfa}</a><a href="${S.ana}">${m.oyun}</a>${stLink('duyurular')}</nav>
     <nav aria-label="${m.takip}"><a href="${A.itchProfil}" rel="noopener">itch.io</a><a href="${A.youtube}" rel="noopener">YouTube</a>${otekiDil}</nav>
     <p class="alt-not">© 2026–2027 ${st.ad}. ${st.altYazi}</p>
@@ -172,9 +173,9 @@ function sayfa({ d, bolum = 'kd', anahtar, yol, otekiYol, baslik, aciklama, govd
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="${d === 'tr' ? 'tr_TR' : 'en_US'}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon.png" sizes="96x96" type="image/png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="${varlik('favicon.svg')}" type="image/svg+xml">
+<link rel="icon" href="${varlik('favicon.png')}" sizes="96x96" type="image/png">
+<link rel="apple-touch-icon" href="${varlik('apple-touch-icon.png')}">
 <link rel="preload" href="${varlik('yazi/anton-latin-400-normal.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${varlik('yazi/barlow-latin-400-normal.woff2')}" as="font" type="font/woff2" crossorigin>
 <style>${YAZITIPI}</style>
@@ -394,7 +395,7 @@ for (const d of DILLER) {
   const m = M[d], S = SAYFA[d], O = SAYFA[oteki(d)];
   const oyunLd = { '@context': 'https://schema.org', '@type': 'VideoGame', name: m.oyun, alternateName: M[oteki(d)].oyun, url: A.adres + S.ana, image: `${A.adres}/gorsel/og-${d}.jpg`, description: m.aciklamaAna, inLanguage: ['tr', 'en'], genre: ['Action', 'Adventure'], gamePlatform: ['Windows', 'Android', 'Linux'], softwareVersion: A.surum, author: { '@type': 'Organization', name: m.studyo, url: A.adres + STUDYO_SAYFA[d].ana }, sameAs: [A.itch, A.youtube] };
   const st = ST[d], SS = STUDYO_SAYFA[d], SO = STUDYO_SAYFA[oteki(d)];
-  const studyoLd = { '@context': 'https://schema.org', '@type': 'Organization', name: st.ad, alternateName: ST[oteki(d)].ad, url: A.adres + SS.ana, logo: `${A.adres}/apple-touch-icon.png`, description: st.aciklamaAna, sameAs: [A.itchProfil, A.youtube] };
+  const studyoLd = { '@context': 'https://schema.org', '@type': 'Organization', name: st.ad, alternateName: ST[oteki(d)].ad, url: A.adres + SS.ana, logo: `${A.adres}/gorsel/logo-512.png`, description: st.aciklamaAna, sameAs: [A.itchProfil, A.youtube] };
   yaz(SS.ana, sayfa({ d, bolum: 'studyo', anahtar: 'ana', yol: SS.ana, otekiYol: SO.ana, baslik: st.baslikAna, aciklama: st.aciklamaAna, govde: stAna(d), sinif: 'st-ana', og: `og-studyo-${d}`, jsonld: studyoLd }));
   yaz(SS.duyurular, sayfa({ d, bolum: 'studyo', anahtar: 'duyurular', yol: SS.duyurular, otekiYol: SO.duyurular, baslik: st.sonDuyuru, aciklama: st.duyurularA, govde: stDuyurular(d), og: `og-studyo-${d}` }));
   yaz(S.ana, sayfa({ d, anahtar: 'ana', yol: S.ana, otekiYol: O.ana, baslik: m.baslikAna, aciklama: m.aciklamaAna, govde: ana(d), sinif: 'anasayfa', jsonld: oyunLd }));
