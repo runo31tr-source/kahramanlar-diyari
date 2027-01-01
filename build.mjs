@@ -41,12 +41,12 @@ const gunYaz = (d) => SAYAC ? (d === 'tr' ? `${new Intl.DateTimeFormat('tr-TR', 
 const anYaz = (d) => { const g = gunYaz(d).replace(/^on | günü$/g, ''), s = new Intl.DateTimeFormat(d === 'tr' ? 'tr-TR' : 'en-US', { ...IST, hour: 'numeric', minute: '2-digit' }).format(SAYAC.h); return d === 'tr' ? `${g}, saat ${s.replace(':', '.')} (${M.tr.sayacYer})` : `${g}, ${s} (${M.en.sayacYer})`; };
 // stüdyo ana sayfasındaki geri sayımlar: yeni oyunun fragmanı (ayarlar.json "fragmanSayac") ve Kahramanlar Diyarı'nın ek paketi ("sayac")
 const FRAGMAN = A.fragmanSayac ?? null;
-const YENI = A.yeniOyunFragman ?? null; // yeni oyunun yayındaki fragmanı: geri sayımın yerine geçer
-const saatYaz = (z, d) => { const t = new Date(z), y = d === 'tr' ? 'tr-TR' : 'en-US', g = new Intl.DateTimeFormat(y, { ...IST, weekday: 'long', day: 'numeric', month: 'long' }).format(t), s = new Intl.DateTimeFormat(y, { ...IST, hour: 'numeric', minute: '2-digit' }).format(t); return d === 'tr' ? `${g}, saat ${s.replace(':', '.')} (${M.tr.sayacYer})` : `${g}, ${s} (${M.en.sayacYer})`; };
+const YENILER = A.yeniOyunFragmanlari ?? [], YENI = YENILER[0] ?? null; // yeni oyunun yayındaki fragmanları, en yenisi başta
+const saatYaz = (z, d) => { const t = new Date(z), y = d === 'tr' ? 'tr-TR' : 'en-US', g = new Intl.DateTimeFormat(y, { ...IST, weekday: 'long', day: 'numeric', month: 'long' }).format(t), s = new Intl.DateTimeFormat(y, { ...IST, hour: d === 'tr' ? '2-digit' : 'numeric', minute: '2-digit' }).format(t); return d === 'tr' ? `${g}, saat ${s.replace(':', '.')} (${M.tr.sayacYer})` : `${g}, ${s} (${M.en.sayacYer})`; };
 function geriSayim(d, tur, href) {
   const m = M[d], t = ST[d], f = tur === 'fragman', z = f ? FRAGMAN : SAYAC, oyun = f ? FRAGMAN.oyun : 'kahramanlar-diyari', ne = f ? t.fragmanYer : t.paketYer;
   const ilk = new Date(z.hedef) - new Date(z.baslangic) < 864e5 ? 1 : 0; // bir günden kısaysa "gün" yazılmaz
-  return `<${href ? `a href="${href}"` : 'div'} class="gs gs-${f ? 'fragman' : 'paket'}" data-gs="${z.hedef}" data-ilk="${ilk}" data-birim="${esc(JSON.stringify(m.sayacBirim))}" data-kaldi="${esc(m.sayacKaldi('%'))}" data-ne="${esc(ne('%'))}" data-senin="${m.sayacSenin}">
+  return `<${href ? `a href="${href}"` : 'div'} class="gs gs-${f ? 'fragman' : 'paket'}" data-gs="${z.hedef}" data-ilk="${ilk}" data-birim="${esc(JSON.stringify(m.sayacBirim))}" data-kaldi="${esc(m.sayacKaldi('%'))}" data-ne="${esc(ne('%'))}" data-senin="${m.sayacSenin}"${f ? ` data-bekle="${FRAGMAN.ad}"` : ''}>
       <span class="gs-yazi"><b>${OYUN[oyun][d]}</b> <span>${f ? FRAGMAN[d] : t.paketSayac}</span> <small data-an>${ne(saatYaz(z.hedef, d))}</small></span>
       <span class="gs-saat" aria-hidden="true">${m.sayacBirim.map((b, i) => `<span><b>${i > ilk ? '<i>0</i><i>0</i>' : '<i>0</i>'}</b><small data-k="${m.sayacKisa[i]}">${b[1]}</small></span>`).slice(ilk).join('')}</span>
       <span class="gizli" data-oku></span><span class="gs-bitti" hidden>${f ? FRAGMAN['bitti-' + d] : t.paketBitti}</span>
@@ -219,7 +219,12 @@ function fragman(d) {
 </section>`;
 }
 // yeni oyunun 16:9 oynatıcısı
-const yeniOynatici = (d) => `<div class="oynatici genis" data-oynat="${M[d].fragmanOynat}" data-fragman-yayinda><video controls preload="none" playsinline poster="${varlik(`video/${YENI.kapak}`)}" width="${YENI.w}" height="${YENI.h}"><source src="${varlik(`video/${YENI[d].video}`)}" type="video/mp4"></video></div>`;
+const yeniOynatici = (d, f = YENI) => `<div class="oynatici genis" data-oynat="${M[d].fragmanOynat}" data-fragman-yayinda data-yayin="${f.ad}"><video controls preload="none" playsinline poster="${varlik(`video/${f.kapak}`)}" width="${f.w}" height="${f.h}"><source src="${varlik(`video/${f[d].video}-kucuk.mp4`)}" type="video/mp4" media="(max-width: 820px)"><source src="${varlik(`video/${f[d].video}.mp4`)}" type="video/mp4"></video></div>`;
+const yeniFragman = (d, f, i, ek = '') => `<section class="fragman yeni-fragman" id="fragman${i ? '-' + f.ad : ''}">
+  <div class="sar">${yeniOynatici(d, f)}
+    <div class="fragman-alt"><h2>${f[d].baslik}</h2><p>${f[d].yazi}</p><p class="yan"><a href="${ek || STUDYO_SAYFA[oteki(d)].ana}#fragman${i ? '-' + f.ad : ''}" hreflang="${oteki(d)}" data-dil="${oteki(d)}">${M[d].fragmanDiger}</a></p></div>
+  </div>
+</section>`;
 const duyuruSatir = (x, d) => `<li><a href="${x.yol[d]}"><time datetime="${x.zaman}">${tarih(x.zaman, d)}</time><h3>${esc(x[d])}</h3><p>${esc(x['ozet-' + d])}</p></a></li>`;
 const platformlar = (d) => ['windows', 'android', 'linux'].map((p) => {
   return `<li><a class="dugme" href="${demoAdres(p)}" download>${M[d].indirDugme(M[d][p])}</a><span>${demoBoyut(p)}</span></li>`;
@@ -304,7 +309,7 @@ const duyurular = (d) => `${kapak('g29', M[d].duyurularB, M[d].duyurularA, '50% 
 const duyuru = (x, d) => `<article class="yazi">
   ${YENI && x.sayac === 'fragman' ? `<div class="yazi-video" id="fragman"><div class="sar">${yeniOynatici(d)}</div></div>` : `<div class="yazi-gorsel">${resim(x.gorsel, { once: true, stil: x.konum ? `object-position:${x.konum}` : '' })}</div>`}
   <div class="sar dar">${x.cizim ? `<p class="gorsel-not">${ST[d].gorselNot}</p>` : ''}<p class="ust-bilgi"><time datetime="${x.zaman}">${tarih(x.zaman, d)}</time></p><h1>${esc(x[d])}</h1>${FRAGMAN && x.sayac === 'fragman' ? geriSayim(d, 'fragman') : ''}${md(x.govde[d], d)}
-  <p class="tumu">${x.surum ? `<a class="gec" href="${SAYFA[d].surumler}#v${x.surum.replace('.', '-')}">${M[d].ilgiliSurum(x.surum)}</a>` : ''}${OYUN[x.oyun].sayfasi ? `<a class="gec" href="${SAYFA[d].duyurular}">${M[d].duyuruGeri}</a>` : `<a class="gec" href="${STUDYO_SAYFA[d].duyurular}">${ST[d].duyuruGeri}</a>`}</p></div>
+  <p class="tumu">${x.surum ? `<a class="gec" href="${SAYFA[d].surumler}#v${x.surum.replace('.', '-')}">${M[d].ilgiliSurum(x.surum)}</a>` : ''}${OYUN[x.oyun].sayfasi ? `<a class="gec" href="${SAYFA[d].duyurular}">${M[d].duyuruGeri}</a>` : `<a class="gec" href="${STUDYO_SAYFA[d].duyurular}">${ST[d].duyuruGeri}</a>`}</p></div>${YENI && x.sayac === 'fragman' ? YENILER.slice(1).map((f, i) => yeniFragman(d, f, i + 1, x.yol[oteki(d)])).join('') : ''}
 </article>`;
 const hikaye = (d) => `${kapak('hero', M[d].hikayeB, M[d].hikayeA, '72% 38%')}
 <section class="kod"><div class="sar iki"><h2>${M[d].hikayeKod}</h2><dl>${M[d].kod.map(([k, v], i) => `<div><dt>${k}</dt><dd>${v}</dd><i style="--n:${i + 1}" aria-hidden="true">${'<b></b>'.repeat(i + 1)}</i></div>`).join('')}</dl></div></section>
@@ -341,25 +346,21 @@ const stDuyuruSatir = (x, d) => `<li><a href="${x.yol[d]}"><span class="kucuk">$
 function stAna(d) {
   const t = ST[d], m = M[d], S = SAYFA[d], yeni = DUYURU.find((x) => x.oyun === 'dreamstage');
   const perde = (ek, sinif, once) => `<picture${sinif ? ` class="${sinif}"` : ''}><source media="(max-aspect-ratio: 4/5)" srcset="${varlik(`gorsel/ds-dik${ek}-720.webp`)} 720w, ${varlik(`gorsel/ds-dik${ek}-1080.webp`)} 1080w" sizes="100vw" width="1080" height="1620"><img src="${varlik(`gorsel/ds-serit${ek}-1944.webp`)}" srcset="${[1296, 1944, 2592].map((e) => `${varlik(`gorsel/ds-serit${ek}-${e}.webp`)} ${e}w`).join(', ')}" sizes="max(100vw, 240vh - 370px)" width="2592" height="1080" alt=""${once ? ' fetchpriority="high"' : ' loading="lazy"'}></picture>`;
-  const yayinda = YENI && `<a class="gs gs-fragman" href="#fragman" data-izle><span class="gs-yazi"><b>${OYUN[YENI.oyun][d]}</b> <span>${t.yayinda}</span> <small>${YENI[d].sure}</small></span><span class="dugme">${t.izle}</span></a>`;
-  const sayaclar = [yayinda || (FRAGMAN && geriSayim(d, 'fragman', yeni.yol[d])), SAYAC && geriSayim(d, 'paket', S.ana)].filter(Boolean);
+  const yayinda = YENI && `<a class="gs gs-fragman" href="#fragman" data-izle="${YENI.ad}"><span class="gs-yazi"><b>${OYUN[YENI.oyun][d]}</b> <span>${t.yayinda}</span> <small>${YENI[d].sure}</small></span><span class="dugme">${t.izle}</span></a>`;
+  const sayaclar = [FRAGMAN ? geriSayim(d, 'fragman', yeni.yol[d]) : yayinda, SAYAC && geriSayim(d, 'paket', S.ana)].filter(Boolean);
   return `<section class="st-acilis" data-perde>
   <div class="st-sahne" aria-hidden="true">${perde('', '', true)}${perde('-alti', 'alti')}</div>
   <div class="st-yazi">
     <h1 class="gizli">${t.ad}</h1>
     <h2><span>${t.yeni[0]}</span> <span>${t.yeni[1]}</span>${YENI ? ` <span>${YENI[d].altBaslik}</span>` : ''}</h2>
     <p>${t.yeniAlt}</p>
-    <div class="dugmeler">${YENI ? `<a class="dugme" href="#fragman" data-izle>${t.izle}</a>` : ''}<a class="dugme${YENI ? ' ikinci' : ''}" href="${yeni.yol[d]}">${t.yeniOku}</a><button class="dugme ikinci" type="button" data-otur>${t.otur}</button></div>
+    <div class="dugmeler">${YENI ? `<a class="dugme" href="#fragman" data-izle="${YENI.ad}">${t.izle}</a>` : ''}<a class="dugme${YENI ? ' ikinci' : ''}" href="${yeni.yol[d]}">${t.yeniOku}</a><button class="dugme ikinci" type="button" data-otur>${t.otur}</button></div>
     <p class="st-cevap" role="status" data-soz="${esc(t.oturdu)}"></p>
   </div>
   ${sayaclar.length ? `<div class="st-sayaclar" role="group" aria-label="${t.sayaclar}">${sayaclar.join('\n    ')}</div>` : ''}
 </section>
-${YENI ? `<section class="fragman yeni-fragman" id="fragman">
-  <div class="sar">${yeniOynatici(d)}
-    <div class="fragman-alt"><h2>${t.yeni[1]}: ${YENI[d].altBaslik}</h2><p>${YENI[d].yazi}</p><p class="yan"><a href="${STUDYO_SAYFA[oteki(d)].ana}#fragman" hreflang="${oteki(d)}" data-dil="${oteki(d)}">${m.fragmanDiger}</a></p></div>
-  </div>
-</section>
-` : ''}<section class="st-oyunlar" id="${d === 'tr' ? 'oyunlar' : 'games'}">
+${YENILER.map((f, i) => yeniFragman(d, f, i)).join('\n')}
+<section class="st-oyunlar" id="${d === 'tr' ? 'oyunlar' : 'games'}">
   <div class="sar">
     <h2>${t.oyunlar}</h2>
     <article class="st-oyun">

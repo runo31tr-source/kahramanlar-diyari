@@ -283,7 +283,8 @@ html:not(.js) .gs-saat, .gs.bitti .gs-saat, .gs.bitti .gs-yazi > span, .gs.bitti
 /* yeni oyunun fragmanı: 16:9, ekrana sığacak kadar */
 .oynatici.genis { background: #000; }
 .oynatici.genis video { aspect-ratio: 16 / 9; }
-.yeni-fragman .sar, .yazi-video .sar { max-width: min(100rem, calc((100svh - 9rem) * 16 / 9 + 2 * var(--kenar))); }
+.yeni-fragman .sar, .yazi .yazi-video .sar { max-width: min(100rem, calc((100svh - 9rem) * 16 / 9 + 2 * var(--kenar))); }
+.yazi .yazi-video .sar { margin-top: 1rem; }
 .yeni-fragman { padding-block: clamp(2.6rem, 5vw, 4.6rem) 0; }
 .gs .dugme { justify-self: end; }
 

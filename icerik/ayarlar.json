@@ -18,14 +18,26 @@
     "bitti-en": "The Far Shore is going live"
   },
   "fragmanSayac": {
-    "baslangic": "2027-01-01T17:45:00+03:00",
-    "hedef": "2027-01-01T19:45:00+03:00",
+    "ad": "oynanis",
+    "baslangic": "2027-01-01T19:45:00+03:00",
+    "hedef": "2027-01-02T06:00:00+03:00",
     "oyun": "dreamstage",
-    "tr": "Hikâye fragmanına kalan süre",
-    "en": "Time left until the story trailer",
-    "bitti-tr": "Hikâye fragmanı birazdan burada.",
-    "bitti-en": "The story trailer will be here any minute."
+    "tr": "Oynanış fragmanına kalan süre",
+    "en": "Time left until the gameplay trailer",
+    "bitti-tr": "Oynanış fragmanı birazdan burada.",
+    "bitti-en": "The gameplay trailer will be here any minute."
   },
+  "yeniOyunFragmanlari": [
+    {
+      "ad": "hikaye",
+      "oyun": "dreamstage",
+      "kapak": "dreamstage-hikaye.jpg",
+      "w": 1920,
+      "h": 1080,
+      "tr": { "video": "dreamstage-hikaye-tr", "altBaslik": "Son Seyirci", "baslik": "Dreamstage: hikâye fragmanı", "sure": "2 dakika 10 saniye", "yazi": "Türkçe seslendirmeli. Bütün görüntüler oyunun içinden." },
+      "en": { "video": "dreamstage-story-en", "altBaslik": "The Last Spectator", "baslik": "Dreamstage: story trailer", "sure": "2 minutes 18 seconds", "yazi": "With English voices. Everything was captured in the game." }
+    }
+  ],
   "fragman": {
     "tr": {
       "buyuk": "fragman-tr.mp4",
