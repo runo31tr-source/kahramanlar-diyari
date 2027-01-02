@@ -59,10 +59,10 @@ const Y = A.yelkovan, DS = A.dreamstage; Y.link = Y.itch || A.itchProfil; DS.lin
  // Yelkovan: "yayinda" true olunca geri sayım kalkar, indirme düğmesi gelir
 const saatYaz = (z, d) => { const t = new Date(z), y = d === 'tr' ? 'tr-TR' : 'en-US', g = new Intl.DateTimeFormat(y, { ...IST, weekday: 'long', day: 'numeric', month: 'long' }).format(t), s = new Intl.DateTimeFormat(y, { ...IST, hour: d === 'tr' ? '2-digit' : 'numeric', minute: '2-digit' }).format(t); return d === 'tr' ? `${g}, saat ${s.replace(':', '.')} (${M.tr.sayacYer})` : `${g}, ${s} (${M.en.sayacYer})`; };
 function geriSayim(d, tur, href) {
-  const m = M[d], t = ST[d], f = tur === 'fragman', yk = tur === 'yelkovan' ? YK[d] : tur === 'dreamstage' && DSM[d], z = yk ? { hedef: (tur === 'yelkovan' ? Y : DS).cikis, baslangic: tur === 'yelkovan' ? '2027-01-01T23:30:00+03:00' : '2027-01-02T11:00:00+03:00', ad: tur } : f ? FRAGMAN : SAYAC, oyun = yk ? tur : f ? FRAGMAN.oyun : 'kahramanlar-diyari', ne = yk ? (DEMO && href && tur === 'dreamstage' ? yk.demo.yer : yk.yer) : f ? t.fragmanYer : t.paketYer;
+  const m = M[d], t = ST[d], f = tur === 'fragman', yk = tur === 'yelkovan' ? YK[d] : tur === 'dreamstage' && DSM[d], z = yk ? { hedef: (tur === 'yelkovan' ? Y : DS).cikis, baslangic: tur === 'yelkovan' ? '2027-01-01T23:30:00+03:00' : '2027-01-02T11:00:00+03:00', ad: tur } : f ? FRAGMAN : SAYAC, oyun = yk ? tur : f ? FRAGMAN.oyun : 'kahramanlar-diyari', ne = yk ? yk.yer : f ? t.fragmanYer : t.paketYer;
   const ilk = new Date(z.hedef) - new Date(z.baslangic) < 864e5 ? 1 : 0; // bir günden kısaysa "gün" yazılmaz
   return `<${href ? `a href="${href}"` : 'div'} class="gs gs-${tur === 'dreamstage' ? 'fragman gs-ds' : yk ? 'yk' : f ? 'fragman' : 'paket'}" data-gs="${z.hedef}" data-ilk="${ilk}" data-birim="${esc(JSON.stringify(m.sayacBirim))}" data-kaldi="${esc(m.sayacKaldi('%'))}" data-ne="${esc(ne('%'))}" data-senin="${m.sayacSenin}"${f || yk ? ` data-bekle="${z.ad}"` : ''}>
-      <span class="gs-yazi"><b>${OYUN[oyun][d]}</b> <span>${yk ? yk.sayac : f ? FRAGMAN[d] : t.paketSayac}</span> <small data-an>${ne(saatYaz(z.hedef, d))}</small></span>
+      <span class="gs-yazi"><b>${OYUN[oyun][d]}</b> <span>${yk ? yk.sayac : f ? FRAGMAN[d] : t.paketSayac}</span> <small data-an>${ne(saatYaz(z.hedef, d))}</small>${DEMO && href && tur === 'dreamstage' ? ` <small data-demo>${yk.demo.kart}</small>` : ''}</span>
       <span class="gs-saat" aria-hidden="true">${m.sayacBirim.map((b, i) => `<span><b>${i > ilk ? '<i>0</i><i>0</i>' : '<i>0</i>'}</b><small data-k="${m.sayacKisa[i]}">${b[1]}</small></span>`).slice(ilk).join('')}</span>
       <span class="gizli" data-oku></span><span class="gs-bitti" hidden>${yk ? `${yk.bitti} ${href ? '' : `<a class="dugme" href="${(tur === 'yelkovan' ? Y : DS).link}" rel="noopener">${yk.itch}</a>`}` : f ? FRAGMAN['bitti-' + d] : t.paketBitti}</span>
     </${href ? 'a' : 'div'}>`;
@@ -372,7 +372,7 @@ function stAna(d) {
   <div class="st-yazi">
     <h2><span>${t.yeni[0]}</span> <span>${t.yeni[1]}</span>${YENI ? ` <span>${YENI[d].altBaslik}</span>` : ''}</h2>
     <p>${t.yeniAlt}${DEMO ? ` <b data-demo>${DSM[d].demo.var}</b>` : ''}</p>
-    <div class="dugmeler">${DEMO ? `<a class="dugme" href="${DS.link}" rel="noopener">${DSM[d].demo.dugme}</a>` : ''}${YENI ? `<a class="dugme${DEMO ? ' ikinci' : ''}" href="#fragman" data-izle="${YENI.ad}">${t.izle}</a>` : ''}<a class="dugme${YENI || DEMO ? ' ikinci' : ''}" href="${DSYOL[d].ana}">${YK[d].sayfa}</a><button class="dugme ikinci" type="button" data-otur>${t.otur}</button></div>
+    <div class="dugmeler">${DEMO ? `<a class="dugme" href="${DS.link}" rel="noopener">${DSM[d].demo.dugme}</a>` : ''}${YENI && !DEMO ? `<a class="dugme" href="#fragman" data-izle="${YENI.ad}">${t.izle}</a>` : ''}<a class="dugme${YENI || DEMO ? ' ikinci' : ''}" href="${DSYOL[d].ana}">${YK[d].sayfa}</a><button class="dugme ikinci" type="button" data-otur>${t.otur}</button></div>
     <p class="st-cevap" role="status" data-soz="${esc(t.oturdu)}"></p>
   </div>
 </section>
