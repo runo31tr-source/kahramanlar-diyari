@@ -55,10 +55,11 @@ const anYaz = (d) => { const g = gunYaz(d).replace(/^on | günü$/g, ''), s = ne
 // stüdyo ana sayfasındaki geri sayımlar: yeni oyunun fragmanı (ayarlar.json "fragmanSayac") ve Kahramanlar Diyarı'nın ek paketi ("sayac")
 const FRAGMAN = A.fragmanSayac ?? null;
 const YENILER = A.yeniOyunFragmanlari ?? [], YENI = YENILER[0] ?? null; // yeni oyunun yayındaki fragmanları, en yenisi başta
-const Y = A.yelkovan, DS = A.dreamstage; Y.link = Y.itch || A.itchProfil; DS.link = DS.itch || A.itchProfil; // Yelkovan: "yayinda" true olunca geri sayım kalkar, indirme düğmesi gelir
+const Y = A.yelkovan, DS = A.dreamstage; Y.link = Y.itch || A.itchProfil; DS.link = DS.itch || A.itchProfil; const DEMO = DS.demo && !DS.yayinda; // DEMO: Dreamstage'in ücretsiz demosu itch.io'da
+ // Yelkovan: "yayinda" true olunca geri sayım kalkar, indirme düğmesi gelir
 const saatYaz = (z, d) => { const t = new Date(z), y = d === 'tr' ? 'tr-TR' : 'en-US', g = new Intl.DateTimeFormat(y, { ...IST, weekday: 'long', day: 'numeric', month: 'long' }).format(t), s = new Intl.DateTimeFormat(y, { ...IST, hour: d === 'tr' ? '2-digit' : 'numeric', minute: '2-digit' }).format(t); return d === 'tr' ? `${g}, saat ${s.replace(':', '.')} (${M.tr.sayacYer})` : `${g}, ${s} (${M.en.sayacYer})`; };
 function geriSayim(d, tur, href) {
-  const m = M[d], t = ST[d], f = tur === 'fragman', yk = tur === 'yelkovan' ? YK[d] : tur === 'dreamstage' && DSM[d], z = yk ? { hedef: (tur === 'yelkovan' ? Y : DS).cikis, baslangic: tur === 'yelkovan' ? '2027-01-01T23:30:00+03:00' : '2027-01-02T11:00:00+03:00', ad: tur } : f ? FRAGMAN : SAYAC, oyun = yk ? tur : f ? FRAGMAN.oyun : 'kahramanlar-diyari', ne = yk ? yk.yer : f ? t.fragmanYer : t.paketYer;
+  const m = M[d], t = ST[d], f = tur === 'fragman', yk = tur === 'yelkovan' ? YK[d] : tur === 'dreamstage' && DSM[d], z = yk ? { hedef: (tur === 'yelkovan' ? Y : DS).cikis, baslangic: tur === 'yelkovan' ? '2027-01-01T23:30:00+03:00' : '2027-01-02T11:00:00+03:00', ad: tur } : f ? FRAGMAN : SAYAC, oyun = yk ? tur : f ? FRAGMAN.oyun : 'kahramanlar-diyari', ne = yk ? (DEMO && href && tur === 'dreamstage' ? yk.demo.yer : yk.yer) : f ? t.fragmanYer : t.paketYer;
   const ilk = new Date(z.hedef) - new Date(z.baslangic) < 864e5 ? 1 : 0; // bir günden kısaysa "gün" yazılmaz
   return `<${href ? `a href="${href}"` : 'div'} class="gs gs-${tur === 'dreamstage' ? 'fragman gs-ds' : yk ? 'yk' : f ? 'fragman' : 'paket'}" data-gs="${z.hedef}" data-ilk="${ilk}" data-birim="${esc(JSON.stringify(m.sayacBirim))}" data-kaldi="${esc(m.sayacKaldi('%'))}" data-ne="${esc(ne('%'))}" data-senin="${m.sayacSenin}"${f || yk ? ` data-bekle="${z.ad}"` : ''}>
       <span class="gs-yazi"><b>${OYUN[oyun][d]}</b> <span>${yk ? yk.sayac : f ? FRAGMAN[d] : t.paketSayac}</span> <small data-an>${ne(saatYaz(z.hedef, d))}</small></span>
@@ -325,7 +326,7 @@ const duyurular = (d) => `${kapak('g29', M[d].duyurularB, M[d].duyurularA, '50% 
 <section class="sar dar"><ul class="duyuru-liste genis">${KD_DUYURU.map((x) => duyuruSatir(x, d)).join('')}</ul><p class="tumu alt-bosluk"><a class="gec" href="${STUDYO_SAYFA[d].duyurular}">${ST[d].stDuyuru}</a></p></section>`;
 const duyuru = (x, d) => `<article class="yazi">
   ${YENI && x.sayac === 'fragman' ? `<div class="yazi-video" id="fragman"><div class="sar">${yeniOynatici(d)}</div></div>` : `<div class="yazi-gorsel">${resim(x.gorsel, { once: true, stil: x.konum ? `object-position:${x.konum}` : '' })}</div>`}
-  <div class="sar dar">${x.cizim ? `<p class="gorsel-not">${ST[d].gorselNot}</p>` : ''}<p class="ust-bilgi"><time datetime="${x.zaman}">${tarih(x.zaman, d)}</time></p><h1>${esc(x[d])}</h1>${FRAGMAN && x.sayac === 'fragman' ? geriSayim(d, 'fragman') : x.sayac === 'yelkovan' ? (Y.yayinda ? ykYayinda(d) : geriSayim(d, 'yelkovan')) : x.oyun === 'dreamstage' ? (DS.yayinda ? `<div class="yk-yayinda" data-yayin="dreamstage"><p>${DSM[d].yayinda}</p><a class="dugme" href="${DS.link}" rel="noopener">${DSM[d].indir}</a></div>` : geriSayim(d, 'dreamstage')) : ''}${md(x.govde[d], d)}
+  <div class="sar dar">${x.cizim ? `<p class="gorsel-not">${ST[d].gorselNot}</p>` : ''}<p class="ust-bilgi"><time datetime="${x.zaman}">${tarih(x.zaman, d)}</time></p><h1>${esc(x[d])}</h1>${FRAGMAN && x.sayac === 'fragman' ? geriSayim(d, 'fragman') : x.sayac === 'yelkovan' ? (Y.yayinda ? ykYayinda(d) : geriSayim(d, 'yelkovan')) : x.oyun === 'dreamstage' ? (DS.yayinda ? `<div class="yk-yayinda" data-yayin="dreamstage"><p>${DSM[d].yayinda}</p><a class="dugme" href="${DS.link}" rel="noopener">${DSM[d].indir}</a></div>` : geriSayim(d, 'dreamstage') + (DEMO ? `<p class="dugmeler"><a class="dugme" href="${DS.link}" rel="noopener">${DSM[d].demo.dugme}</a></p>` : '')) : ''}${md(x.govde[d], d)}
   <p class="tumu">${x.surum ? `<a class="gec" href="${SAYFA[d].surumler}#v${x.surum.replace('.', '-')}">${M[d].ilgiliSurum(x.surum)}</a>` : ''}${OSITE[x.oyun] ? `<a class="gec" href="${OSITE[x.oyun].yol[d].ana}">${OSITE[x.oyun].m[d].geri}</a>` : ''}${OYUN[x.oyun].sayfasi ? `<a class="gec" href="${SAYFA[d].duyurular}">${M[d].duyuruGeri}</a>` : `<a class="gec" href="${STUDYO_SAYFA[d].duyurular}">${ST[d].duyuruGeri}</a>`}</p></div>${YENI && x.sayac === 'fragman' ? YENILER.slice(1).map((f, i) => yeniFragman(d, f, i + 1, x.yol[oteki(d)])).join('') : ''}
 </article>`;
 const hikaye = (d) => `${kapak('hero', M[d].hikayeB, M[d].hikayeA, '72% 38%')}
@@ -370,8 +371,8 @@ function stAna(d) {
   <div class="st-sahne" aria-hidden="true">${perde('', '', true)}${perde('-alti', 'alti')}</div>
   <div class="st-yazi">
     <h2><span>${t.yeni[0]}</span> <span>${t.yeni[1]}</span>${YENI ? ` <span>${YENI[d].altBaslik}</span>` : ''}</h2>
-    <p>${t.yeniAlt}</p>
-    <div class="dugmeler">${YENI ? `<a class="dugme" href="#fragman" data-izle="${YENI.ad}">${t.izle}</a>` : ''}<a class="dugme${YENI ? ' ikinci' : ''}" href="${DSYOL[d].ana}">${YK[d].sayfa}</a><button class="dugme ikinci" type="button" data-otur>${t.otur}</button></div>
+    <p>${t.yeniAlt}${DEMO ? ` <b data-demo>${DSM[d].demo.var}</b>` : ''}</p>
+    <div class="dugmeler">${DEMO ? `<a class="dugme" href="${DS.link}" rel="noopener">${DSM[d].demo.dugme}</a>` : ''}${YENI ? `<a class="dugme${DEMO ? ' ikinci' : ''}" href="#fragman" data-izle="${YENI.ad}">${t.izle}</a>` : ''}<a class="dugme${YENI || DEMO ? ' ikinci' : ''}" href="${DSYOL[d].ana}">${YK[d].sayfa}</a><button class="dugme ikinci" type="button" data-otur>${t.otur}</button></div>
     <p class="st-cevap" role="status" data-soz="${esc(t.oturdu)}"></p>
   </div>
 </section>
@@ -387,7 +388,7 @@ ${YENILER.map((f, i) => yeniFragman(d, f, i)).join('\n')}
         <p class="dugmeler"><a class="dugme" href="${S.ana}">${t.kdGit}</a><a class="dugme ikinci" href="${S.indir}">${t.kdDemo}</a></p>
       </div>
     </article>
-    <div class="st-ikili">${[[YKYOL[d], 'yk-kapak', YK[d].tamAd, Y.yayinda ? YK[d].kartAltYayin : YK[d].kartAlt, '#ffc478', Y.link], [DSYOL[d].ana, 'ds-tabela', OYUN.dreamstage[d], t.dsKart, '#ff8f66', DS.link]].map(([h, g, ad, alt, renk, itch]) => `<article><a class="kare" href="${h}" tabindex="-1" aria-hidden="true">${resim(g, { sizes: '(max-width: 820px) 100vw, 46vw' })}</a><h3><a href="${h}" style="color:${renk}">${ad}</a></h3><p>${alt}</p><p class="tumu"><a class="gec" href="${h}">${YK[d].sayfa}</a><a class="gec" href="${itch}" rel="noopener">${YK[d].itchAd}</a></p></article>`).join('')}</div>
+    <div class="st-ikili">${[[YKYOL[d], 'yk-kapak', YK[d].tamAd, Y.yayinda ? YK[d].kartAltYayin : YK[d].kartAlt, '#ffc478', Y.link], [DSYOL[d].ana, 'ds-tabela', OYUN.dreamstage[d], t.dsKart + (DEMO ? ` ${DSM[d].demo.kart}` : ''), '#ff8f66', DS.link, DEMO && DSM[d].demo.dugme]].map(([h, g, ad, alt, renk, itch, itchAd]) => `<article><a class="kare" href="${h}" tabindex="-1" aria-hidden="true">${resim(g, { sizes: '(max-width: 820px) 100vw, 46vw' })}</a><h3><a href="${h}" style="color:${renk}">${ad}</a></h3><p>${alt}</p><p class="tumu"><a class="gec" href="${h}">${YK[d].sayfa}</a><a class="gec" href="${itch}" rel="noopener">${itchAd || YK[d].itchAd}</a></p></article>`).join('')}</div>
   </div>
 </section>
 <section class="st-haberler">
@@ -507,14 +508,14 @@ function dsAcilis(d) {
   <div class="ds-yazi">
     <p class="st-cevap" role="status" data-soz="${esc(t.onarCevap)}"></p>
     <h1><span class="gizli">${t.ad}: </span>${t.alt}</h1>
-    <p class="ds-kanca">${t.kanca}</p>
-    <p class="dugmeler">${DS.yayinda ? `<a class="dugme" href="${DS.link}" rel="noopener">${t.indir}</a>` : ''}<a class="dugme${DS.yayinda ? ' ikinci' : ''}" href="#fragman" data-izle="oynanis">${t.izle}</a>${DS.yayinda ? `<a class="dugme ikinci" href="${DSYOL[d].hikaye}">${t.oku}</a>` : `<a class="dugme ikinci" href="${DS.link}" rel="noopener">${t.itchAd}</a><button class="dugme ikinci" type="button" data-onar>${t.onar}</button>`}</p>
+    <p class="ds-kanca">${t.kanca}${DEMO ? ` <b data-demo>${t.demo.var}</b>` : ''}</p>
+    <p class="dugmeler">${DS.yayinda || DEMO ? `<a class="dugme" href="${DS.link}" rel="noopener">${DEMO ? t.demo.dugme : t.indir}</a>` : ''}<a class="dugme${DS.yayinda || DEMO ? ' ikinci' : ''}" href="#fragman" data-izle="oynanis">${t.izle}</a>${DS.yayinda ? `<a class="dugme ikinci" href="${DSYOL[d].hikaye}">${t.oku}</a>` : `${DEMO ? '' : `<a class="dugme ikinci" href="${DS.link}" rel="noopener">${t.itchAd}</a>`}<button class="dugme ikinci" type="button" data-onar>${t.onar}</button>`}</p>
   </div>
 </section>`;
 }
 const dsBilet = (d, h = 'h2') => { const t = DSM[d], b = t.bilet; return `<section class="ds-bilet-yer"${DS.yayinda ? ' data-yayin="dreamstage"' : ''}><div class="ds-bilet">
-  <div class="govde"><p class="koltuk">${b.koltuk} <b>${b.no}</b></p><div><${h}>${t.ad}</${h}><p class="ne"><span>${b.gun}</span> <span>${b.saat}</span></p><p>${DS.yayinda ? b.yaziYayin : b.yazi}</p></div></div>
-  <div class="kocan"><a class="dugme" href="${DS.link}" rel="noopener">${DS.yayinda ? t.indir : t.itch}</a></div>
+  <div class="govde"><p class="koltuk">${b.koltuk} <b>${b.no}</b></p><div><${h}>${t.ad}</${h}><p class="ne"><span>${b.gun}</span> <span>${b.saat}</span></p><p>${DS.yayinda ? b.yaziYayin : DEMO ? t.demo.bilet : b.yazi}</p></div></div>
+  <div class="kocan"><a class="dugme" href="${DS.link}" rel="noopener">${DS.yayinda ? t.indir : DEMO ? t.demo.dugme : t.itch}</a></div>
 </div><p class="ds-uyari"><b>${t.uyariB}:</b> ${t.uyari}</p></section>`; };
 // altı koltuk: beşi dolu, altıncısı boş
 const dsKoltuklar = `<svg class="ds-koltuklar" viewBox="0 0 660 150" aria-hidden="true">${Array.from({ length: 6 }, (_, i) => `<g transform="translate(${i * 110} 0)"${i === 5 ? ' class="bos"' : ''}><path class="k" d="M18 62q0-16 16-16h42q16 0 16 16v56H18z"/><path class="o" d="M8 104h12v40H8zM90 104h12v40H90zM14 116h82v22H14z"/>${i < 5 ? `<path class="b" d="M55 ${[20, 26, 16, 24, 22][i]}a17 17 0 0 1 9 31q17 5 17 27v30H29v-30q0-22 17-27a17 17 0 0 1 9-31z"/>` : ''}</g>`).join('')}</svg>`;
@@ -543,9 +544,9 @@ ${dsFragman(d, 'oynanis', 'oynanis')}
 ${dsBilet(d)}`; },
   galeri: (d) => osGaleri('dreamstage', d, 'ds-12', '50% 60%'),
   duyurular: (d) => osDuyurular('dreamstage', d, DS_DUYURU),
-  indir: (d) => { const t = DSM[d]; return `<section class="os-indir"><div class="sar"><h1>${t.tamAd}</h1><p class="buyuk">${DS.yayinda ? t.indirAYayin : t.indirA}</p>${DS.yayinda ? '' : geriSayim(d, 'dreamstage')}</div></section>
+  indir: (d) => { const t = DSM[d]; return `<section class="os-indir"><div class="sar"><h1>${t.tamAd}</h1><p class="buyuk">${DS.yayinda ? t.indirAYayin : DEMO ? t.demo.indirA : t.indirA}</p>${DEMO ? `<p class="dugmeler"><a class="dugme" href="${DS.link}" rel="noopener">${t.demo.dugme}</a></p>` : ''}${DS.yayinda ? '' : geriSayim(d, 'dreamstage')}</div></section>
 ${dsBilet(d)}
-<section class="os-tus"><div class="sar iki"><h2>${t.kurB}</h2><ol class="os-adim">${t.kur.map((x) => `<li>${x}</li>`).join('')}</ol></div></section>
+<section class="os-tus"><div class="sar iki"><h2>${DEMO ? t.demo.kurB : t.kurB}</h2><ol class="os-adim">${(DEMO ? t.demo : t).kur.map((x) => `<li>${x}</li>`).join('')}</ol></div></section>
 <section class="os-tus"><div class="sar iki"><h2>${t.bilgiB}</h2>${bilgiListe(t.bilgi)}</div></section>
 <section class="os-tus"><div class="sar iki"><h2>${t.tusB}</h2>${tusListe(t.tus)}</div></section>`; },
 };
@@ -576,7 +577,7 @@ for (const d of DILLER) {
   const dsLd = { '@context': 'https://schema.org', '@type': 'VideoGame', name: DSM[d].tamAd, alternateName: DSM[oteki(d)].tamAd, url: A.adres + DSYOL[d].ana, image: `${A.adres}/gorsel/og-dreamstage-${d}.jpg`, description: DSM[d].aciklama, datePublished: DS.cikis.slice(0, 10), genre: ['Horror'], gamePlatform: ['Windows'], author: { '@type': 'Organization', name: st.ad, url: A.adres + SS.ana }, sameAs: [DS.link] };
   for (const [ad, P, og, ld] of [['yelkovan', yelkovan, 'og-yelkovan', ykLd], ['dreamstage', dreamstage, 'og-dreamstage', dsLd]]) {
     const o = OSITE[ad], t = o.m[d];
-    for (const k of ['ana', ...OSAYFA, 'indir']) yaz(o.yol[d][k], sayfa({ d, bolum: ad, anahtar: k, yol: o.yol[d][k], otekiYol: o.yol[oteki(d)][k], baslik: k === 'ana' ? t.tamAd : t.menu[k], aciklama: { ana: t.aciklama, hikaye: t.hikayeA, oynanis: t.oynanisA, galeri: t.fotoA, duyurular: t.duyurularA, indir: o === OSITE.yelkovan && Y.yayinda || o === OSITE.dreamstage && DS.yayinda ? t.indirAYayin : t.indirA }[k], govde: P[k](d), sinif: k === 'ana' ? 'anasayfa' : `s-${k}`, og: `${og}-${d}`, jsonld: k === 'ana' ? ld : undefined }));
+    for (const k of ['ana', ...OSAYFA, 'indir']) yaz(o.yol[d][k], sayfa({ d, bolum: ad, anahtar: k, yol: o.yol[d][k], otekiYol: o.yol[oteki(d)][k], baslik: k === 'ana' ? t.tamAd : t.menu[k], aciklama: { ana: DEMO && ad === 'dreamstage' ? t.demo.aciklama : t.aciklama, hikaye: t.hikayeA, oynanis: t.oynanisA, galeri: t.fotoA, duyurular: t.duyurularA, indir: o === OSITE.yelkovan && Y.yayinda || o === OSITE.dreamstage && DS.yayinda ? t.indirAYayin : DEMO && ad === 'dreamstage' ? t.demo.indirA : t.indirA }[k], govde: P[k](d), sinif: k === 'ana' ? 'anasayfa' : `s-${k}`, og: `${og}-${d}`, jsonld: k === 'ana' ? ld : undefined }));
   }
   yaz(S.ana, sayfa({ d, anahtar: 'ana', yol: S.ana, otekiYol: O.ana, baslik: m.baslikAna, aciklama: m.aciklamaAna, govde: ana(d), sinif: 'anasayfa', jsonld: oyunLd }));
   for (const [k, f, b, a] of [['duyurular', duyurular, m.duyurularB, m.duyurularA], ['hikaye', hikaye, m.hikayeB, m.hikayeA], ['paketler', paketler, m.paketlerB, m.paketlerA], ['galeri', galeri, m.galeriB, m.galeriA], ['surumler', surumler, m.surumlerB, m.surumlerA], ['indir', indir, m.indirSB, m.indirSA]])

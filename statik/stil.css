@@ -921,3 +921,5 @@ html:not(.js) [data-onar] { display: none; }
 .os-indir .dugmeler { margin-top: 1.5rem; }
 .os-indir:has(.gs.bitti) .dugmeler { display: none; } /* sayaç bitince düğme sayacın içinde */
 @media (max-width: 640px) { .yk .os-indir .gs-yk, .yazi .gs-yk { grid-template-columns: 1fr; gap: .7rem; } }
+[data-demo] { font-weight: 600; color: #ffd9a0; white-space: nowrap; }
+.ds-acilis [data-demo] { color: var(--lamba); }
