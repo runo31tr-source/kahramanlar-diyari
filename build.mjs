@@ -166,7 +166,7 @@ function sayfa({ d, bolum = 'kd', anahtar, yol, otekiYol, baslik, aciklama, govd
   <div class="alt-ic">
     <p class="alt-ad">${os ? os.marka(d) : m.oyun}</p>
     <nav aria-label="${m.sayfalar}">${(os ? [...OSAYFA, 'indir'] : ['duyurular', 'hikaye', 'paketler', 'galeri', 'surumler', 'indir']).map((k) => link(k)).join('')}</nav>
-    <nav aria-label="${m.takip}"><a href="${SS.ana}">${st.ad}</a>${sosyal(os ? A.itchProfil : A.itch).join('')}${otekiDil}</nav>
+    <nav aria-label="${m.takip}"><a href="${SS.ana}">${st.ad}</a>${sosyal(os ? { yelkovan: Y, dreamstage: DS }[bolum].link : A.itch).join('')}${otekiDil}</nav>
     ${os ? '' : `<p class="alt-not">${m.uyari}</p>`}
     <p class="alt-not">© 2026–2027 ${st.ad}. ${os ? om.dipnot : m.altYazi}</p>
   </div>
@@ -387,7 +387,7 @@ ${YENILER.map((f, i) => yeniFragman(d, f, i)).join('\n')}
         <p class="dugmeler"><a class="dugme" href="${S.ana}">${t.kdGit}</a><a class="dugme ikinci" href="${S.indir}">${t.kdDemo}</a></p>
       </div>
     </article>
-    <div class="st-ikili">${[[YKYOL[d], 'yk-kapak', YK[d].tamAd, Y.yayinda ? YK[d].kartAltYayin : YK[d].kartAlt, '#ffc478'], [DSYOL[d].ana, 'ds-tabela', OYUN.dreamstage[d], t.dsKart, '#ff8f66']].map(([h, g, ad, alt, renk]) => `<article><a class="kare" href="${h}" tabindex="-1" aria-hidden="true">${resim(g, { sizes: '(max-width: 820px) 100vw, 46vw' })}</a><h3><a href="${h}" style="color:${renk}">${ad}</a></h3><p>${alt}</p></article>`).join('')}</div>
+    <div class="st-ikili">${[[YKYOL[d], 'yk-kapak', YK[d].tamAd, Y.yayinda ? YK[d].kartAltYayin : YK[d].kartAlt, '#ffc478', Y.link], [DSYOL[d].ana, 'ds-tabela', OYUN.dreamstage[d], t.dsKart, '#ff8f66', DS.link]].map(([h, g, ad, alt, renk, itch]) => `<article><a class="kare" href="${h}" tabindex="-1" aria-hidden="true">${resim(g, { sizes: '(max-width: 820px) 100vw, 46vw' })}</a><h3><a href="${h}" style="color:${renk}">${ad}</a></h3><p>${alt}</p><p class="tumu"><a class="gec" href="${h}">${YK[d].sayfa}</a><a class="gec" href="${itch}" rel="noopener">${YK[d].itchAd}</a></p></article>`).join('')}</div>
   </div>
 </section>
 <section class="st-haberler">
@@ -429,7 +429,7 @@ function ykAcilis(d, anaSayfa, alt = '') {
     ${anaSayfa ? `<h1 class="gizli">${ST[d].ad}</h1>` : ''}<${h}><span class="yk-seri">${t.seri}</span> ${ykAd(d)}</${h}>
     <p class="yk-kanca">${t.kanca}</p>
     ${Y.yayinda ? ykYayinda(d) : geriSayim(d, 'yelkovan')}
-    <p class="dugmeler">${anaSayfa ? `<a class="dugme" href="${YKYOL[d]}">${t.sayfa}</a>` : `<a class="dugme" href="${YKSAYFA[d].hikaye}">${t.oku}</a>`}<button class="dugme ikinci" type="button" data-it>${t.it}</button></p>
+    <p class="dugmeler">${anaSayfa ? `<a class="dugme" href="${YKYOL[d]}">${t.sayfa}</a>` : `<a class="dugme" href="${YKSAYFA[d].hikaye}">${t.oku}</a>`}${Y.yayinda ? '' : `<a class="dugme ikinci" href="${Y.link}" rel="noopener">${t.itchAd}</a>`}<button class="dugme ikinci" type="button" data-it>${t.it}</button></p>
     <p class="st-cevap" role="status" data-durgun="${esc(t.kipirdamaz)}" data-yuruyor="${esc(t.isliyor)}"></p>
   </div>
   ${alt}
@@ -508,7 +508,7 @@ function dsAcilis(d) {
     <p class="st-cevap" role="status" data-soz="${esc(t.onarCevap)}"></p>
     <h1><span class="gizli">${t.ad}: </span>${t.alt}</h1>
     <p class="ds-kanca">${t.kanca}</p>
-    <p class="dugmeler">${DS.yayinda ? `<a class="dugme" href="${DS.link}" rel="noopener">${t.indir}</a>` : ''}<a class="dugme${DS.yayinda ? ' ikinci' : ''}" href="#fragman" data-izle="oynanis">${t.izle}</a><a class="dugme ikinci" href="${DSYOL[d].hikaye}">${t.oku}</a>${DS.yayinda ? '' : `<button class="dugme ikinci" type="button" data-onar>${t.onar}</button>`}</p>
+    <p class="dugmeler">${DS.yayinda ? `<a class="dugme" href="${DS.link}" rel="noopener">${t.indir}</a>` : ''}<a class="dugme${DS.yayinda ? ' ikinci' : ''}" href="#fragman" data-izle="oynanis">${t.izle}</a>${DS.yayinda ? `<a class="dugme ikinci" href="${DSYOL[d].hikaye}">${t.oku}</a>` : `<a class="dugme ikinci" href="${DS.link}" rel="noopener">${t.itchAd}</a><button class="dugme ikinci" type="button" data-onar>${t.onar}</button>`}</p>
   </div>
 </section>`;
 }

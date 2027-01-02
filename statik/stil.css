@@ -915,3 +915,4 @@ html:not(.js) [data-onar] { display: none; }
   .ds-pano .gs-saat { gap: .7rem; }
   .ds-pano .gs-saat b { font-size: clamp(1.35rem, 3vw, 1.9rem); }
 }
+.st-ikili .tumu { margin-top: .2rem; }
