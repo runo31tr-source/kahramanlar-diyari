@@ -779,14 +779,18 @@ html:not(.js) [data-it] { display: none; }
 .ds .dugme.ikinci:hover:not([disabled]) { background: var(--ay); color: var(--murekkep); }
 .ds .dugme.ikinci[disabled] { color: var(--ay2); border-color: var(--ay2); cursor: default; }
 .ds .yazi h1 { font-size: clamp(2.1rem, 4.8vw, 3.8rem); }
-.ds-acilis { --h: calc(100svh - var(--st)); --g: max(100vw, min(177.78svh - 1.7778 * var(--st), 138vw)); --gh: calc(var(--g) * .5625); position: relative; isolation: isolate; overflow: hidden; min-height: max(var(--h), calc(.6 * var(--gh) + 17.5rem)); display: grid; align-items: end; background: var(--gece); }
+.ds-acilis { --h: calc(100svh - var(--st)); --g: max(100vw, min(177.78svh - 1.7778 * var(--st), 138vw)); --gh: calc(var(--g) * .5625); --y: clamp(0px, var(--gh) - var(--h), .12 * var(--gh)); position: relative; isolation: isolate; overflow: hidden; min-height: max(var(--h), calc(.6 * var(--gh) - var(--y) + 16.7rem)); display: grid; align-items: end; background: var(--gece); }
 .ds-sahne { position: absolute; inset: 0; z-index: -1; }
 .ds-sahne::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(58% 40% at 50% 100%, rgb(18 10 14 / .94) 0, rgb(18 10 14 / .78) 52%, transparent), linear-gradient(0deg, var(--gece) 0, transparent 24%), linear-gradient(rgb(18 10 14 / .8) 0, transparent 14%); }
-.ds-kare { position: absolute; top: 0; left: 50%; width: var(--g); aspect-ratio: 16 / 9; transform: translateX(-50%); -webkit-mask-image: linear-gradient(#000 88%, transparent); mask-image: linear-gradient(#000 88%, transparent); }
+/* ekran basıksa resim yukarı kayar, düğmeler ilk bakışta görünür */
+.ds-kare { position: absolute; top: calc(-1 * var(--y)); left: 50%; width: var(--g); aspect-ratio: 16 / 9; transform: translateX(-50%); -webkit-mask-image: linear-gradient(#000 88%, transparent); mask-image: linear-gradient(#000 88%, transparent); }
 .ds-kare > img { max-width: none; }
 .ds-kare > img:first-child { width: 100%; height: 100%; }
 .ds-kare > img:not(:first-child) { position: absolute; left: 14.0625%; top: 20.5556%; width: 71.875%; height: auto; opacity: 0; -webkit-mask-image: radial-gradient(closest-side, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent), linear-gradient(transparent, #000 12%, #000 90%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
 .ds-acilis[data-hal="e"] .k-e, .ds-acilis[data-hal="a"] .k-a, .ds-acilis[data-hal="tam"] .k-tam, .ds-acilis[data-hal="sonuk"] .k-sonuk, .ds-acilis.tam:not([data-hal="sonuk"]) .k-tam { opacity: 1; }
+/* katmanlar hazır beklesin ki kısa yanıp sönmeler kaçmasın */
+.ds-kare > img:not(:first-child) { will-change: opacity; }
+.ds-acilis.tam [data-onar] { display: none; }
 .ds-acilis[data-hal="sonuk"] .ds-kare > img:first-child { filter: brightness(.72); }
 /* tabelanın altındaki pano: oyundaki panonun tam üstüne oturur */
 .ds-pano { position: absolute; left: 27.9%; top: 49.1%; width: 44.15%; min-height: 9.9%; display: grid; align-content: center; padding: .45em 1.1em .4em; z-index: 1; color: #1b1722; background: linear-gradient(90deg, rgb(120 128 150 / .35), transparent 16% 84%, rgb(120 128 150 / .35)), linear-gradient(#d3d8e4, #efeae2 62%, #f8e9cf); box-shadow: inset 0 0 0 2px #6d5233, 0 .5rem 1.6rem rgb(0 0 0 / .45); }
@@ -890,7 +894,7 @@ html:not(.js) [data-onar] { display: none; }
   .ds-bilet .govde { grid-template-columns: auto minmax(0, 1fr); }
 }
 @media (max-aspect-ratio: 4/5) {
-  .ds-acilis { --g: 138vw; min-height: 0; display: block; }
+  .ds-acilis { --g: 138vw; --y: 0px; min-height: 0; display: block; }
   .ds-sahne { position: relative; height: calc(76vw + 1rem); margin-top: 3.6rem; }
   .ds-sahne::after { background: linear-gradient(0deg, var(--gece) 0, transparent 26%), linear-gradient(var(--gece) 0, transparent 14%); }
   .ds-pano { left: 17%; width: 66%; top: 47.6%; min-height: 0; padding: .55rem .6rem .5rem; }
@@ -904,4 +908,10 @@ html:not(.js) [data-onar] { display: none; }
   .ds-yazi { width: 100%; padding-top: .4rem; padding-bottom: 2.2rem; }
   .ds-yazi .dugmeler .dugme { flex: 1 1 auto; }
   .ds-yazi .st-cevap { bottom: calc(100% + .1rem); }
+}
+@media (max-width: 1000px) and (min-aspect-ratio: 4/5) { /* yan çevrilmiş telefon, küçük tablet */
+  .ds-pano { padding: .35em .6em; }
+  .ds-pano .gs-yazi, .ds-pano .gs-saat small { font-size: .84rem; }
+  .ds-pano .gs-saat { gap: .7rem; }
+  .ds-pano .gs-saat b { font-size: clamp(1.35rem, 3vw, 1.9rem); }
 }

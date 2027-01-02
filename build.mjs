@@ -325,7 +325,7 @@ const duyurular = (d) => `${kapak('g29', M[d].duyurularB, M[d].duyurularA, '50% 
 <section class="sar dar"><ul class="duyuru-liste genis">${KD_DUYURU.map((x) => duyuruSatir(x, d)).join('')}</ul><p class="tumu alt-bosluk"><a class="gec" href="${STUDYO_SAYFA[d].duyurular}">${ST[d].stDuyuru}</a></p></section>`;
 const duyuru = (x, d) => `<article class="yazi">
   ${YENI && x.sayac === 'fragman' ? `<div class="yazi-video" id="fragman"><div class="sar">${yeniOynatici(d)}</div></div>` : `<div class="yazi-gorsel">${resim(x.gorsel, { once: true, stil: x.konum ? `object-position:${x.konum}` : '' })}</div>`}
-  <div class="sar dar">${x.cizim ? `<p class="gorsel-not">${ST[d].gorselNot}</p>` : ''}<p class="ust-bilgi"><time datetime="${x.zaman}">${tarih(x.zaman, d)}</time></p><h1>${esc(x[d])}</h1>${FRAGMAN && x.sayac === 'fragman' ? geriSayim(d, 'fragman') : x.sayac === 'yelkovan' ? (Y.yayinda ? ykYayinda(d) : geriSayim(d, 'yelkovan')) : x.oyun === 'dreamstage' && !DS.yayinda ? geriSayim(d, 'dreamstage') : ''}${md(x.govde[d], d)}
+  <div class="sar dar">${x.cizim ? `<p class="gorsel-not">${ST[d].gorselNot}</p>` : ''}<p class="ust-bilgi"><time datetime="${x.zaman}">${tarih(x.zaman, d)}</time></p><h1>${esc(x[d])}</h1>${FRAGMAN && x.sayac === 'fragman' ? geriSayim(d, 'fragman') : x.sayac === 'yelkovan' ? (Y.yayinda ? ykYayinda(d) : geriSayim(d, 'yelkovan')) : x.oyun === 'dreamstage' ? (DS.yayinda ? `<div class="yk-yayinda" data-yayin="dreamstage"><p>${DSM[d].yayinda}</p><a class="dugme" href="${DS.link}" rel="noopener">${DSM[d].indir}</a></div>` : geriSayim(d, 'dreamstage')) : ''}${md(x.govde[d], d)}
   <p class="tumu">${x.surum ? `<a class="gec" href="${SAYFA[d].surumler}#v${x.surum.replace('.', '-')}">${M[d].ilgiliSurum(x.surum)}</a>` : ''}${OSITE[x.oyun] ? `<a class="gec" href="${OSITE[x.oyun].yol[d].ana}">${OSITE[x.oyun].m[d].geri}</a>` : ''}${OYUN[x.oyun].sayfasi ? `<a class="gec" href="${SAYFA[d].duyurular}">${M[d].duyuruGeri}</a>` : `<a class="gec" href="${STUDYO_SAYFA[d].duyurular}">${ST[d].duyuruGeri}</a>`}</p></div>${YENI && x.sayac === 'fragman' ? YENILER.slice(1).map((f, i) => yeniFragman(d, f, i + 1, x.yol[oteki(d)])).join('') : ''}
 </article>`;
 const hikaye = (d) => `${kapak('hero', M[d].hikayeB, M[d].hikayeA, '72% 38%')}
@@ -364,7 +364,7 @@ function stAna(d) {
   const t = ST[d], m = M[d], S = SAYFA[d], yeni = DUYURU.find((x) => x.oyun === 'dreamstage');
   const perde = (ek, sinif, once) => `<picture${sinif ? ` class="${sinif}"` : ''}><source media="(max-aspect-ratio: 4/5)" srcset="${varlik(`gorsel/ds-dik${ek}-720.webp`)} 720w, ${varlik(`gorsel/ds-dik${ek}-1080.webp`)} 1080w" sizes="100vw" width="1080" height="1620"><img src="${varlik(`gorsel/ds-serit${ek}-1944.webp`)}" srcset="${[1296, 1944, 2592].map((e) => `${varlik(`gorsel/ds-serit${ek}-${e}.webp`)} ${e}w`).join(', ')}" sizes="max(100vw, 240vh - 370px)" width="2592" height="1080" alt=""${once ? ' fetchpriority="high"' : ' loading="lazy"'}></picture>`;
   const yayinda = YENI && `<a class="gs gs-fragman" href="#fragman" data-izle="${YENI.ad}"><span class="gs-yazi"><b>${OYUN[YENI.oyun][d]}</b> <span>${YENI[d].yayinda ?? t.yayinda}</span> <small>${YENI[d].sure}</small></span><span class="dugme">${t.izle}</span></a>`;
-  const sayaclar = [FRAGMAN ? geriSayim(d, 'fragman', yeni.yol[d]) : DS.yayinda ? yayinda : geriSayim(d, 'dreamstage', DSYOL[d].ana), SAYAC && geriSayim(d, 'paket', S.ana)].filter(Boolean);
+  const sayaclar = [FRAGMAN ? geriSayim(d, 'fragman', yeni.yol[d]) : DS.yayinda ? `<a class="gs gs-fragman gs-ds" href="${DSYOL[d].ana}" data-yayin="dreamstage"><span class="gs-yazi"><b>${DSM[d].ad}</b> <span>${DSM[d].yayinda}</span></span><span class="dugme">${YK[d].sayfa}</span></a>` : geriSayim(d, 'dreamstage', DSYOL[d].ana), SAYAC && geriSayim(d, 'paket', S.ana)].filter(Boolean);
   return `${ykAcilis(d, true, sayaclar.length ? `<div class="st-sayaclar" role="group" aria-label="${t.sayaclar}">${sayaclar.join('\n    ')}</div>` : '')}
 <section class="st-acilis ikinci-sahne" data-perde>
   <div class="st-sahne" aria-hidden="true">${perde('', '', true)}${perde('-alti', 'alti')}</div>
@@ -512,7 +512,7 @@ function dsAcilis(d) {
   </div>
 </section>`;
 }
-const dsBilet = (d, h = 'h2') => { const t = DSM[d], b = t.bilet; return `<section class="ds-bilet-yer"><div class="ds-bilet">
+const dsBilet = (d, h = 'h2') => { const t = DSM[d], b = t.bilet; return `<section class="ds-bilet-yer"${DS.yayinda ? ' data-yayin="dreamstage"' : ''}><div class="ds-bilet">
   <div class="govde"><p class="koltuk">${b.koltuk} <b>${b.no}</b></p><div><${h}>${t.ad}</${h}><p class="ne"><span>${b.gun}</span> <span>${b.saat}</span></p><p>${DS.yayinda ? b.yaziYayin : b.yazi}</p></div></div>
   <div class="kocan"><a class="dugme" href="${DS.link}" rel="noopener">${DS.yayinda ? t.indir : t.itch}</a></div>
 </div><p class="ds-uyari"><b>${t.uyariB}:</b> ${t.uyari}</p></section>`; };
