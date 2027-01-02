@@ -20,7 +20,7 @@ Gösteri başlamadan önce tiyatronun kurallarını hatırla:
 - Ses çıkarma.
 - Seni sevdiğin birinin sesiyle çağırırsa cevap verme.
 
-**Dreamstage 15 Ocak'ta çıkıyor.** Oynanış fragmanı yukarıda, hikâye fragmanı aşağıda. İkisindeki bütün görüntüler oyunun içinden. 
+**Dreamstage 15 Ocak Cuma günü, Türkiye saatiyle 20.00'de çıkıyor.** Oyunu itch.io sayfamızdan indireceksin. Oynanış fragmanı yukarıda, hikâye fragmanı aşağıda. İkisindeki bütün görüntüler oyunun içinden. 
 
 
 Yeni fotoğrafları ve haberleri burada paylaşacağız.
@@ -35,7 +35,7 @@ Before the show begins, please remember the house rules:
 - Do not make a sound.
 - If she calls you in a voice you love, do not answer.
 
-**Dreamstage comes out on January 15.** The gameplay trailer is above and the story trailer is below. Everything in both was captured in the game. 
+**Dreamstage comes out on Friday, January 15 at 8:00 PM Istanbul time,** on our itch.io page. The gameplay trailer is above and the story trailer is below. Everything in both was captured in the game. 
 
 
 We'll share new screenshots and news here.
