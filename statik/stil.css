@@ -923,3 +923,5 @@ html:not(.js) [data-onar] { display: none; }
 @media (max-width: 640px) { .yk .os-indir .gs-yk, .yazi .gs-yk { grid-template-columns: 1fr; gap: .7rem; } }
 [data-demo] { font-weight: 600; color: #ffd9a0; white-space: nowrap; }
 .ds-acilis [data-demo] { color: var(--lamba); }
+.yk-yayinda .yk-indirim { flex-basis: 100%; margin: 0; font-size: 1.125rem; font-weight: 400; line-height: 1.45; }
+.yk-indirim b { font-weight: 600; color: #ffc478; }

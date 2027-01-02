@@ -4,6 +4,9 @@
   const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
   const sakin = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // süresi dolan yazı (indirim) kendiliğinden kalksın
+  $$('[data-bitis]').forEach((e) => { const k = Date.parse(e.dataset.bitis) - Date.now(); if (k <= 0) e.remove(); else if (k < 2 ** 31) setTimeout(() => e.remove(), k); });
+
   // dil seçimi hatırlansın
   $$('[data-dil]').forEach((a) => a.addEventListener('click', () => { document.cookie = `dil=${a.dataset.dil};path=/;max-age=31536000;samesite=lax`; }));
 

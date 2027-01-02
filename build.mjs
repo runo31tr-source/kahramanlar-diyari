@@ -388,7 +388,7 @@ ${YENILER.map((f, i) => yeniFragman(d, f, i)).join('\n')}
         <p class="dugmeler"><a class="dugme" href="${S.ana}">${t.kdGit}</a><a class="dugme ikinci" href="${S.indir}">${t.kdDemo}</a></p>
       </div>
     </article>
-    <div class="st-ikili">${[[YKYOL[d], 'yk-kapak', YK[d].tamAd, Y.yayinda ? YK[d].kartAltYayin : YK[d].kartAlt, '#ffc478', Y.link], [DSYOL[d].ana, 'ds-tabela', OYUN.dreamstage[d], t.dsKart + (DEMO ? ` ${DSM[d].demo.kart}` : ''), '#ff8f66', DS.link, DEMO && DSM[d].demo.dugme]].map(([h, g, ad, alt, renk, itch, itchAd]) => `<article><a class="kare" href="${h}" tabindex="-1" aria-hidden="true">${resim(g, { sizes: '(max-width: 820px) 100vw, 46vw' })}</a><h3><a href="${h}" style="color:${renk}">${ad}</a></h3><p>${alt}</p><p class="tumu"><a class="gec" href="${h}">${YK[d].sayfa}</a><a class="gec" href="${itch}" rel="noopener">${itchAd || YK[d].itchAd}</a></p></article>`).join('')}</div>
+    <div class="st-ikili">${[[YKYOL[d], 'yk-kapak', YK[d].tamAd, (Y.yayinda ? YK[d].kartAltYayin : YK[d].kartAlt) + (INDIRIM ? ` <b data-bitis="${INDIRIM}">${YK[d].indirimKisa}</b>` : ''), '#ffc478', Y.link], [DSYOL[d].ana, 'ds-tabela', OYUN.dreamstage[d], t.dsKart + (DEMO ? ` ${DSM[d].demo.kart}` : ''), '#ff8f66', DS.link, DEMO && DSM[d].demo.dugme]].map(([h, g, ad, alt, renk, itch, itchAd]) => `<article><a class="kare" href="${h}" tabindex="-1" aria-hidden="true">${resim(g, { sizes: '(max-width: 820px) 100vw, 46vw' })}</a><h3><a href="${h}" style="color:${renk}">${ad}</a></h3><p>${alt}</p><p class="tumu"><a class="gec" href="${h}">${YK[d].sayfa}</a><a class="gec" href="${itch}" rel="noopener">${itchAd || YK[d].itchAd}</a></p></article>`).join('')}</div>
   </div>
 </section>
 <section class="st-haberler">
@@ -420,7 +420,9 @@ const stDuyurular = (d) => `<section class="st-haberler sayfa">
 // ---------- Yelkovan ----------
 const ibreler = (sinif, ek = '') => `<svg class="ibreler ${sinif}" viewBox="-1 -1 2 2" aria-hidden="true">${ek}<path class="ak" d="${IBRE.akrep}"/><path class="yel" fill-rule="evenodd" d="${IBRE.yelkovan}"/><circle class="gobek" r=".05"/></svg>`;
 const ykAd = (d) => `<span class="gizli">${YK[d].ad}</span><span class="yk-ad${d === 'en' ? ' yk-en' : ''}" aria-hidden="true">${d === 'en' ? '' : 'YELK'}<svg viewBox="-1 -1 2 2"><circle r=".865" fill="none" stroke="currentColor" stroke-width=".27"/><path class="yel" d="M0 .12V-.6" stroke="currentColor" stroke-width=".13"/><path class="ak" d="M0 .12V-.42" stroke="currentColor" stroke-width=".19"/></svg>${d === 'en' ? 'WINDCHASER' : 'VAN'}</span>`;
-const ykYayinda = (d) => `<div class="yk-yayinda" data-yayin="yelkovan"><p>${YK[d].yayinda}</p><a class="dugme" href="${Y.link}" rel="noopener">${YK[d].indir}</a></div>`;
+// itch.io indirimi (ayarlar.json yelkovan.indirimBitis): bitiş saatinde site.js yazıyı kaldırır, sonraki kurulumda hiç yazılmaz
+const INDIRIM = Y.yayinda && Y.indirimBitis && Date.now() < Date.parse(Y.indirimBitis) ? Y.indirimBitis : '';
+const ykYayinda = (d) => `<div class="yk-yayinda" data-yayin="yelkovan"><p>${YK[d].yayinda}</p><a class="dugme" href="${Y.link}" rel="noopener">${YK[d].indir}</a>${INDIRIM ? `<p class="yk-indirim" data-bitis="${INDIRIM}">${YK[d].indirim}</p>` : ''}</div>`;
 // açılış: canlı ibreli saat kulesi. Saat 11.48'de durur; çıkışa 12 dakika kala yürümeye başlar, çıkışta iki ibre on ikide buluşur (site.js)
 function ykAcilis(d, anaSayfa, alt = '') {
   const t = YK[d], h = anaSayfa ? 'h2' : 'h1';
