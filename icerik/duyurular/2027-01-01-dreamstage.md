@@ -23,7 +23,7 @@ Gösteri başlamadan önce tiyatronun kurallarını hatırla:
 **Dreamstage 15 Ocak Cuma günü, Türkiye saatiyle 20.00'de çıkıyor.** Oyunu itch.io sayfamızdan indireceksin. Oynanış fragmanı yukarıda, hikâye fragmanı aşağıda. İkisindeki bütün görüntüler oyunun içinden. 
 
 
-Yeni fotoğrafları ve haberleri burada paylaşacağız.
+Hikâye, oynanış ve fotoğraflar [Dreamstage'in sitesinde](sayfa:dreamstage).
 ---en---
 In Land of Heroes, looking for the light took you home. This time the light is behind a curtain, and you might be better off not looking. Our new game is called **Dreamstage: The Last Spectator**.
 
@@ -38,4 +38,4 @@ Before the show begins, please remember the house rules:
 **Dreamstage comes out on Friday, January 15 at 8:00 PM Istanbul time,** on our itch.io page. The gameplay trailer is above and the story trailer is below. Everything in both was captured in the game. 
 
 
-We'll share new screenshots and news here.
+The story, the gameplay and the screenshots are on [the Dreamstage site](sayfa:dreamstage).

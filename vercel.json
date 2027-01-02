@@ -16,6 +16,8 @@
     {"source": "/tr/fotograflar", "destination": "/tr/kahramanlar-diyari/fotograflar", "permanent": true},
     {"source": "/tr/surumler", "destination": "/tr/kahramanlar-diyari/surumler", "permanent": true},
     {"source": "/tr/indir", "destination": "/tr/kahramanlar-diyari/indir", "permanent": true},
+    {"source": "/tr/duyurular/yeni-oyunumuz-dreamstage", "destination": "/tr/dreamstage/duyurular/yeni-oyunumuz-dreamstage", "permanent": true},
+    {"source": "/en/news/our-new-game-dreamstage", "destination": "/en/dreamstage/news/our-new-game-dreamstage", "permanent": true},
     {"source": "/en/story", "destination": "/en/land-of-heroes/story", "permanent": true},
     {"source": "/en/expansions", "destination": "/en/land-of-heroes/expansions", "permanent": true},
     {"source": "/en/screenshots", "destination": "/en/land-of-heroes/screenshots", "permanent": true},

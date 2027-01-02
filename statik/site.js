@@ -176,6 +176,22 @@
     addEventListener('scroll', bak, { passive: true }); addEventListener('resize', bak); bak();
   }
 
+  // Dreamstage tabelası: E ile A sönük, arada bir yanmaya çalışırlar. Oyun çıkınca ikisi de yanar. (Saniyede üçten az yanıp söner.)
+  const tb = $('[data-tabela]');
+  if (tb) {
+    const h = Date.parse(tb.dataset.tabela), hal = (x) => { tb.dataset.hal = x; }, oynat = async (L) => { for (const [x, ms] of L) { hal(x); await bekle(ms); } hal(''); };
+    let mesgul = false;
+    const yak = async () => { mesgul = true; if (!sakin) await oynat([['e', 260], ['', 240], ['tam', 420], ['sonuk', 380]]); tb.classList.add('tam'); };
+    const kendi = async () => { for (;;) { await bekle(6000 + Math.random() * 9000); if (tb.classList.contains('tam')) return; if (document.hidden || mesgul) continue; const k = Math.random() < .5 ? 'e' : 'a'; mesgul = true; await oynat([[k, 180], ['', 260], [k, 500 + Math.random() * 900]]); mesgul = false; } };
+    if (!tb.classList.contains('tam')) { if (!sakin) kendi(); const kalan = h - Date.now(); if (kalan <= 0) tb.classList.add('tam'); else if (kalan < 2e9) setTimeout(yak, kalan); }
+    const b = $('[data-onar]', tb), soz = $('.st-cevap', tb);
+    if (b) b.addEventListener('click', async () => {
+      if (mesgul || tb.classList.contains('tam')) return; b.disabled = mesgul = true; soz.classList.remove('goster');
+      await oynat(sakin ? [['tam', 1800]] : [['e', 300], ['', 260], ['a', 300], ['tam', 1900], ['a', 320], ['tam', 360]]);
+      mesgul = false; soz.textContent = soz.dataset.soz; soz.classList.add('goster'); b.disabled = false; await bekle(6000); soz.classList.remove('goster');
+    });
+  }
+
   // fragman
   for (const k of $$('.oynatici')) {
     const v = $('video', k), yt = $('.yt', k);
@@ -210,7 +226,7 @@
     d.innerHTML = `<img alt=""><footer><p></p><button type="button" data-o>${ga.dataset.onceki}</button><button type="button" data-i>${ga.dataset.sonraki}</button><button type="button" data-k>${ga.dataset.kapat}</button></footer>`;
     document.body.append(d);
     let no = 0; const acik = () => li.filter((l) => !l.hidden).map((l) => $('a', l));
-    const goster = (n) => { const l = acik(); no = (n + l.length) % l.length; const a = l[no], r = $('img', d); r.src = a.href; r.alt = a.dataset.y; $('p', d).textContent = `${a.dataset.k}: ${a.dataset.y}`; };
+    const goster = (n) => { const l = acik(); no = (n + l.length) % l.length; const a = l[no], r = $('img', d); r.src = a.href; r.alt = a.dataset.y; $('p', d).textContent = a.dataset.k ? `${a.dataset.k}: ${a.dataset.y}` : a.dataset.y; };
     ga.addEventListener('click', (e) => { const a = e.target.closest('.kareler a'); if (!a || e.metaKey || e.ctrlKey) return; e.preventDefault(); goster(acik().indexOf(a)); d.showModal(); });
     d.addEventListener('click', (e) => { if (e.target.closest('[data-o]')) goster(no - 1); else if (e.target.closest('[data-i]')) goster(no + 1); else if (e.target.closest('[data-k]')) d.close(); });
     d.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') goster(no - 1); if (e.key === 'ArrowRight') goster(no + 1); });
