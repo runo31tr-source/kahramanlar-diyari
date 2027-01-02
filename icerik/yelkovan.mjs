@@ -1,7 +1,7 @@
-// Kahramanlar Diyarı: Yelkovan sayfasının yazıları. Oyunun sürprizleri (Akrep kim, o gece ne oldu, sonlar) bilerek yazılmadı.
+// Kahramanlar Diyarı: Yelkovan sayfasının yazıları. İngilizcesi Land of Heroes: Windchaser; adlar itch.io sayfasındaki gibi (Ege: Ethan, Halil Usta: Hal, Akrep: the Scorpion, Guguk: Cuckoo). Oyunun sürprizleri (Akrep kim, o gece ne oldu, sonlar) bilerek yazılmadı.
 export const YKSAYFA = {
   tr: { ana: '/tr/yelkovan', hikaye: '/tr/yelkovan/hikaye', oynanis: '/tr/yelkovan/oynanis', galeri: '/tr/yelkovan/fotograflar', duyurular: '/tr/yelkovan/duyurular', indir: '/tr/yelkovan/indir' },
-  en: { ana: '/en/yelkovan', hikaye: '/en/yelkovan/story', oynanis: '/en/yelkovan/gameplay', galeri: '/en/yelkovan/screenshots', duyurular: '/en/yelkovan/news', indir: '/en/yelkovan/download' },
+  en: { ana: '/en/windchaser', hikaye: '/en/windchaser/story', oynanis: '/en/windchaser/gameplay', galeri: '/en/windchaser/screenshots', duyurular: '/en/windchaser/news', indir: '/en/windchaser/download' },
 };
 export const YOL = { tr: YKSAYFA.tr.ana, en: YKSAYFA.en.ana };
 // saatin ibreleri: birim kadranın yarıçapı, ikisi de 12'yi gösterir (kapak resmindeki çizimin aynısı)
@@ -45,30 +45,30 @@ export const YK = {
     bilgiB: 'Bilgiler', bilgi: [['Platform', 'Windows'], ['Dil', 'Türkçe ve İngilizce, ikisi de seslendirmeli'], ['Bölüm', 'On iki bölüm, iki ayrı son'], ['Zorluk', 'Kolay, Normal, Zor'], ['Oyuncu', 'Tek kişilik']],
   },
   en: {
-    ad: 'Yelkovan', seri: 'Land of Heroes', tamAd: 'Land of Heroes: Yelkovan',
+    ad: 'Windchaser', seri: 'Land of Heroes', tamAd: 'Land of Heroes: Windchaser',
     aciklama: 'A clock tower that stopped at twelve minutes to twelve, twelve years ago, and the young man flying toward it. A new story from Land of Heroes, out January 2 on itch.io.',
-    kanca: 'Twelve years ago the clock stopped at twelve minutes to twelve. That night, Ege was holding his brother’s hand.',
-    sayac: 'Time left until the game is out', yer: (z) => `${z}, on itch.io`, bitti: 'Yelkovan is going live.', yayinda: 'Yelkovan is out.', itch: 'Open the itch.io page', itchAd: 'itch.io page', indir: 'Get it on itch.io',
-    oku: 'Read the story', sayfa: 'Go to the game’s site', duyuru: 'Read the announcement', it: 'Push the minute hand', kipirdamaz: 'It won’t budge. Wait for January 2, 7:48 PM Istanbul time.', isliyor: 'The clock is running again.', kapakAlt: 'A giant clock tower. Its dial reads twelve minutes to twelve, and Ege is flying in front of it in a winged suit.',
+    kanca: 'Twelve years ago the clock stopped at twelve minutes to twelve. That night, Ethan was holding his brother’s hand.',
+    sayac: 'Time left until the game is out', yer: (z) => `${z}, on itch.io`, bitti: 'Windchaser is going live.', yayinda: 'Windchaser is out.', itch: 'Open the itch.io page', itchAd: 'itch.io page', indir: 'Get it on itch.io',
+    oku: 'Read the story', sayfa: 'Go to the game’s site', duyuru: 'Read the announcement', it: 'Push the minute hand', kipirdamaz: 'It won’t budge. Wait for January 2, 7:48 PM Istanbul time.', isliyor: 'The clock is running again.', kapakAlt: 'A giant clock tower. Its dial reads twelve minutes to twelve, and Ethan is flying in front of it in a winged suit.',
     hikayeB: 'Twelve minutes to twelve',
-    hikaye: ['Halil, a master clockmaker, built a giant clock tower in the middle of the gulf to power the whole city. On its opening night the mainspring, the heart of the tower, was about to burst. His grandsons stopped it with their bare hands: Tan, and Ege, who was twelve.', 'Then the floor gave way. Ege caught his brother’s hand. It slipped, Tan fell, and the clock stopped.'],
-    soz: 'I let go of his hand.', sozAlt: 'Ege grew up with that sentence.',
-    hikaye2: 'Twelve years have passed. Ege takes off for the first time in a suit he built from his grandfather’s drawings, and someone in a mask is there to meet him: Akrep.',
-    ibreB: 'The long hand and the short hand', ibreA: 'In Turkish, a clock’s minute hand is the yelkovan, the wind chaser. Its hour hand is the akrep, the scorpion. They meet at twelve.',
-    ibreler: [['yelkovan', 'Yelkovan', 'Ege. He is twenty-four, and Halil is his grandfather. He built his winged suit himself from the old man’s drawings, and he wears a scarf around his neck.'], ['akrep', 'Akrep', 'He wears a mask, and he shows up on Ege’s very first flight. Nobody knows who he is.']],
+    hikaye: ['Hal, a master clockmaker, built a giant clock tower in the middle of the gulf to power the whole city. On its opening night the mainspring, the heart of the tower, was about to burst. His two grandsons stopped it with their bare hands. Ethan, the younger one, was twelve.', 'Then the floor gave way. Ethan caught his brother’s hand. It slipped, his brother fell, and the clock stopped.'],
+    soz: 'I let go of his hand.', sozAlt: 'Ethan grew up with that sentence.',
+    hikaye2: 'Twelve years have passed. Ethan takes off for the first time in a suit he built from his grandfather’s drawings, and someone in a mask is there to meet him: the Scorpion.',
+    ibreB: 'The long hand and the short hand', ibreA: 'In Turkish, a clock’s minute hand is called the wind chaser, and its hour hand is called the scorpion. They meet at twelve.',
+    ibreler: [['yelkovan', 'The Windchaser', 'Ethan. He is twenty-four, and Hal is his grandfather. He built his winged suit himself from the old man’s drawings, and he wears a scarf around his neck.'], ['akrep', 'The Scorpion', 'He wears a mask, and he shows up on Ethan’s very first flight. Nobody knows who he is.']],
     bolumB: 'Twelve chapters', bolumA: 'Three acts, twelve stops around the dial. Near the end you make a choice, and there are two endings.',
     perdeler: [
       ['Act 1: Wind', [['Wind Chaser', 'Your first flight, in a suit you built from your grandfather’s drawings. A train car is falling off the bridge, and you have to hold it in the air.'], ['The Hive', 'At the old harbor you find a factory that builds flying machines. One of its gears carries your grandfather’s mark.'], ['The Centipede', 'You chase a giant machine between the skyscrapers.']]],
-      ['Act 2: South Wind', [['Fog', 'A ferry with three hundred passengers disappears in the fog.'], ['Windhold', 'In the middle of a storm, you fight a giant machine called the Pincer.'], ['Broken Wing', 'Your wings have torn off, and you are alone in the sea.'], ['Fully Wound', 'Halil left a recording behind.']]],
+      ['Act 2: South Wind', [['Fog', 'A ferry with three hundred passengers disappears in the fog.'], ['Windhold', 'In the middle of a storm, you fight a giant machine called the Pincer.'], ['Broken Wing', 'Your wings have torn off, and you are alone in the sea.'], ['Fully Wound', 'Hal left a recording behind.']]],
       ['Act 3: Midnight', [['The Still Quarter', 'In streets where time has stopped, you come face to face with your own echo.'], ['The Siege', 'Three giant machines enter the city. This time the whole city is on your side.'], ['Countdown', 'Rain falls upward and ferries fly. You climb through the wreckage to the tower.'], ['Midnight', 'The last fight, and a single choice.'], ['Morning', 'You’ll see this one when you play it.']]],
     ],
     cikisB: 'Saturday, January 2, 8:00 PM', cikis: 'The itch.io page is already up, and the game will be there at 8:00 PM Istanbul time. The clock on this site wakes up with it: the hands start moving at 7:48, and at 8:00 sharp they meet at twelve.', cikti: 'The game is out now on itch.io. The clock on this site woke up with it, and it tells the real time in Istanbul.',
-    haberB: 'News', kartAlt: 'A clock tower that stopped twelve years ago, and the young man flying toward it. Out January 2 on itch.io.', kartAltYayin: 'A clock tower that stopped twelve years ago, and the young man flying toward it. Out now on itch.io.', geri: 'The Yelkovan site',
-    menu: { hikaye: 'Story', oynanis: 'Gameplay', galeri: 'Screenshots', duyurular: 'News', indir: 'Download' }, duyurularA: 'The latest on Yelkovan.', dipnot: 'All screenshots were captured in the game. The clock tower at the top and the picture in the announcement are illustrations.',
+    haberB: 'News', kartAlt: 'A clock tower that stopped twelve years ago, and the young man flying toward it. Out January 2 on itch.io.', kartAltYayin: 'A clock tower that stopped twelve years ago, and the young man flying toward it. Out now on itch.io.', geri: 'The Windchaser site',
+    menu: { hikaye: 'Story', oynanis: 'Gameplay', galeri: 'Screenshots', duyurular: 'News', indir: 'Download' }, duyurularA: 'The latest on Windchaser.', dipnot: 'All screenshots were captured in the game. The clock tower at the top and the picture in the announcement are illustrations.',
     hikayeGit: 'The full story', hikayeA: 'Twelve years ago the clock stopped at twelve minutes to twelve.',
     zB: 'The wind winds your suit', zA: 'There’s a mainspring at the heart of the suit. Speed winds it, and the tighter it gets, the stronger you are. Skim past buildings and it fills up even faster. If the suit takes damage, speed up again, because the wind repairs it too.', zGit: 'How it plays',
     fotoB: 'Screenshots', fotoA: 'All captured in the game. Tap one to see it larger.', fotoGit: 'All screenshots',
-    dostB: 'By your side', dost: [['Guguk', 'A bird Ege built out of a cuckoo clock. He tells the time, gives advice, and never stops talking.'], ['Defne', 'The voice of Gulf Rescue on the radio. Wherever the city needs help, she’s the first to let you know.']],
+    dostB: 'By your side', dost: [['Cuckoo', 'A bird Ethan built out of a cuckoo clock. He tells the time, gives advice, and never stops talking.'], ['Gulf Rescue', 'A voice on the radio. Wherever the city needs help, she’s the first to let you know.']],
     oynanisA: 'The faster you fly, the stronger you get.', yetB: 'What you can do',
     yet: [['Arrows', 'Lock on to your targets, then let them all go at once.'], ['Vortex', 'Pulls enemies together. It can put out a fire, too.'], ['Still Moment', 'When the mainspring is fully wound, you can slow down time.'], ['Pulse', 'Finds what you can’t see. It’s how you search for the ferry in the fog.'], ['Dodge', 'Slip aside just before the hit lands.'], ['Twelve Wings', 'Your biggest move. You let all twelve wings go at once.']],
     sehirB: 'Free flight over the gulf', sehirA: 'After chapter three you can fly around the city as you like. There are four kinds of jobs on the map. The more you do, the more the city trusts you, and that trust opens the next chapters.',
@@ -81,15 +81,15 @@ export const YK = {
 };
 // fotoğraflar: resim adı, Türkçe, İngilizce
 export const YKG = [
-  ['yk-sehir', 'Ege gece gökdelenlerin üstünde.', 'Ege above the skyscrapers at night.'],
+  ['yk-sehir', 'Ege gece gökdelenlerin üstünde.', 'Ethan above the skyscrapers at night.'],
   ['yk-ucus', 'Gün batarken Körfez’in üstünde.', 'Over the gulf at sunset.'],
   ['yk-kirkayak', 'Kırkayak binaların arasına giriyor.', 'The Centipede dives between the buildings.'],
-  ['yk-kadran', 'Ege saatin akrebinde duruyor. Guguk da yanında.', 'Ege stands on the tower’s hour hand, with Guguk beside him.'],
-  ['yk-kule', 'Ege saat kulesinin önünden geçiyor.', 'Ege flies past the clock tower.'],
+  ['yk-kadran', 'Ege saatin akrebinde duruyor. Guguk da yanında.', 'Ethan stands on the tower’s hour hand, with Cuckoo beside him.'],
+  ['yk-kule', 'Ege saat kulesinin önünden geçiyor.', 'Ethan flies past the clock tower.'],
   ['yk-korfez', 'Körfez, saat kulesi ve şehir.', 'The gulf, the clock tower and the city.'],
   ['yk-kovan', 'Kovan havalanıyor.', 'The Hive takes off.'],
   ['yk-kopru', 'Köprüye yetişmeye çalışıyorsun.', 'You’re trying to reach the bridge in time.'],
-  ['yk-guguk', 'Ege ile Guguk bir çatının kenarında.', 'Ege and Guguk at the edge of a roof.'],
+  ['yk-guguk', 'Ege ile Guguk bir çatının kenarında.', 'Ethan and Cuckoo at the edge of a roof.'],
   ['yk-dev', 'Kuşatma: şehre giren dev makinelerden biri.', 'The Siege: one of the giant machines entering the city.'],
   ['yk-kiskac', 'Kıskaç, Rüzgârlık platformunda.', 'The Pincer on the Windhold platform.'],
   ['yk-fener', 'Sabah, fenerin önünde.', 'Morning at the lighthouse.'],

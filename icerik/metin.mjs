@@ -11,7 +11,7 @@ export const STUDYO_SAYFA = {
 // Duyurulardaki "oyun:" satırına bu adlardan biri yazılır. "sayfasi" olan oyunun duyuruları kendi sayfasında açılır.
 export const OYUN = {
   'kahramanlar-diyari': { tr: 'Kahramanlar Diyarı', en: 'Land of Heroes', renk: '#ffd25a', sayfasi: true },
-  yelkovan: { tr: 'Yelkovan', en: 'Yelkovan', renk: '#ffc478' },
+  yelkovan: { tr: 'Yelkovan', en: 'Windchaser', renk: '#ffc478' },
   dreamstage: { tr: 'Dreamstage', en: 'Dreamstage', renk: '#ff8f66' },
   studyo: { tr: 'Stüdyodan', en: 'From the studio', renk: '#bdb8dc' },
 };
@@ -36,7 +36,7 @@ export const ST = {
     ad: 'Land of Heroes Studios', menu: { oyunlar: 'Games', duyurular: 'News', hakkimizda: 'About us' },
     biz: 'We’re a team of four, and all of us are in high school.', bizAlt: (k, y, s) => `It all started with a game that one of us used to play with their cousins as a little kid. That game inspired us to start Land of Heroes Studios. Today we’re working on ${k}, ${y} and ${s}.`, bizResim: 'Three kids playing superheroes in the street. On the wall, their shadows have turned into heroes with a cape, magic and rockets.',
     baslikAna: 'Land of Heroes Studios: official site',
-    aciklamaAna: 'The studio behind Land of Heroes. Our games, the latest news, and our new games, Yelkovan and Dreamstage.',
+    aciklamaAna: 'The studio behind Land of Heroes. Our games, the latest news, and our new games, Windchaser and Dreamstage.',
     yeni: ['Our horror game:', 'Dreamstage'], yeniAlt: 'The building comes down in the morning. Tonight there is one last show, and seat six is still empty.',
     yeniOku: 'Read the announcement', otur: 'Take your seat', oturdu: 'The show can’t end without you.',
     oyunlar: 'Games', kdAlt: 'Three heroes, one main game, ten expansions, and a single long story. Out on Windows, Android and Linux.',

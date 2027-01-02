@@ -578,8 +578,10 @@ html:not(.js) .gs-saat, .gs.bitti .gs-saat, .gs.bitti .gs-yazi > span, .gs.bitti
 .yk-yazi { padding: 7rem var(--kenar) clamp(1.6rem, 3.4vw, 3.2rem); max-width: 50rem; display: grid; gap: 1.05rem; }
 .yk-yazi h1:not(.gizli), .yk-yazi h2 { display: grid; gap: .5rem; font-size: inherit; line-height: 1; }
 .yk-seri { font-size: clamp(1.5rem, 2.5vw, 2.5rem); }
-.yk-ad { font-size: clamp(4.2rem, 9.4vw, 10.6rem); line-height: .98; color: var(--lamba); white-space: nowrap; margin-left: -.02em; }
+.yk-ad { --b: clamp(4.2rem, 9.4vw, 10.6rem); font-size: var(--b); line-height: .98; color: var(--lamba); white-space: nowrap; margin-left: -.02em; }
 .yk-ad svg { display: inline-block; width: .86em; height: .86em; margin-inline: .035em .03em; vertical-align: baseline; overflow: visible; }
+.yk-ad.yk-en { font-size: calc(var(--b) * .7); } /* WINDCHASER daha uzun: genişliği YELKOVAN kadar olsun */
+.yk-en svg { margin-inline: .02em .15em; }
 .yk-ad .yel { transform: rotate(var(--yel)); }
 .yk-ad .ak { transform: rotate(var(--ak)); }
 .yk-kanca { font-size: clamp(1.15rem, 1.5vw, 1.4rem); line-height: 1.45; max-width: 30rem; }
@@ -674,7 +676,7 @@ html:not(.js) [data-it] { display: none; }
   .yk-acilis, .yk-acilis.seritli { min-height: max(35rem, 100svh); }
   .yk-acilis.seritli { --serit: 7.6rem; }
   .yk-yazi { padding-top: 5rem; padding-bottom: 1rem; gap: .75rem; }
-  .yk-ad { font-size: clamp(4.2rem, 7.6vw, 8rem); }
+  .yk-ad { --b: clamp(4.2rem, 7.6vw, 8rem); }
   .yk-yazi .st-cevap { min-height: 0; position: absolute; left: var(--kenar); bottom: calc(var(--serit) + .1rem); font-size: 1rem; }
 }
 @media (max-aspect-ratio: 4/5) {
@@ -684,7 +686,7 @@ html:not(.js) [data-it] { display: none; }
   .yk-sahne::after { background: linear-gradient(0deg, #04131a 0, rgb(4 19 26 / .6) 9%, transparent 22%); }
   .kule-ibre { left: 51.85%; top: 39.506%; width: 68.89%; }
   .yk-yazi { position: relative; padding-top: 0; margin-top: -3.2vw; max-width: none; background: linear-gradient(transparent, #04131a 3rem); padding-bottom: 1.6rem; }
-  .yk-ad { font-size: min(21.6vw, 10.6rem); }
+  .yk-ad { --b: min(21.6vw, 10.6rem); }
   .yk-yazi .gs { grid-template-columns: 1fr; gap: .7rem; }
   .st-acilis.ikinci-sahne { --ust: 0rem; min-height: 0; }
 }
@@ -726,8 +728,8 @@ html:not(.js) [data-it] { display: none; }
 /* ---------- oyunların kendi siteleri: ortak ---------- */
 .oyun-site .st-serit { background: rgb(0 0 0 / .42); }
 .oyun-site .marka { display: flex; align-items: baseline; }
-.ust .yk-ad, .alt-ad .yk-ad { --yel: 288deg; --ak: 354deg; font-size: 1.75rem; line-height: 1; }
-.alt-ad .yk-ad { font-size: 2.1rem; }
+.ust .yk-ad, .alt-ad .yk-ad { --b: 1.75rem; --yel: 288deg; --ak: 354deg; line-height: 1; }
+.alt-ad .yk-ad { --b: 2.1rem; }
 .oyun-site .kapak::after { background: linear-gradient(color-mix(in srgb, var(--gece) 12%, transparent) 20%, color-mix(in srgb, var(--gece) 55%, transparent) 62%, var(--gece)); }
 .oyun-site .kapak { min-height: clamp(20rem, 44vw, 38rem); }
 .oyun-site .buyuk-resim, .oyun-site .buyuk-resim::backdrop { background: #07090c; }
