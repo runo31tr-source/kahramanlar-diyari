@@ -491,7 +491,7 @@ ${ykCikis(d)}`; },
 ${ykCikis(d)}`; },
   galeri: (d) => osGaleri('yelkovan', d, 'yk-korfez', '50% 50%'),
   duyurular: (d) => osDuyurular('yelkovan', d, YK_DUYURU),
-  indir: (d) => { const t = YK[d]; return `<section class="os-indir"><div class="sar"><h1>${t.tamAd}</h1><p class="buyuk">${Y.yayinda ? t.indirAYayin : t.indirA}</p>${Y.yayinda ? ykYayinda(d) : geriSayim(d, 'yelkovan')}</div></section>
+  indir: (d) => { const t = YK[d]; return `<section class="os-indir"><div class="sar"><h1>${t.tamAd}</h1><p class="buyuk">${Y.yayinda ? t.indirAYayin : t.indirA}</p>${Y.yayinda ? ykYayinda(d) : `${geriSayim(d, 'yelkovan')}<p class="dugmeler"><a class="dugme" href="${Y.link}" rel="noopener">${t.itch}</a></p>`}</div></section>
 <section class="os-tus"><div class="sar iki"><h2>${t.kurB}</h2><ol class="os-adim">${t.kur.map((x) => `<li>${x}</li>`).join('')}</ol></div></section>
 <section class="os-tus"><div class="sar iki"><h2>${t.bilgiB}</h2>${bilgiListe(t.bilgi)}</div></section>
 <section class="os-tus"><div class="sar iki"><div class="sol"><h2>${t.tusB}</h2><p>${t.tusA}</p></div>${tusListe(t.tus)}</div></section>`; },
