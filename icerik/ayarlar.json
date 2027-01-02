@@ -25,7 +25,7 @@
   "dreamstage": {
     "cikis": "2027-01-15T20:00:00+03:00",
     "yayinda": false,
-    "demo": false,
+    "demo": true,
     "itch": "https://kahramanlar-diyari-std.itch.io/dream-stage"
   },
   "yeniOyunFragmanlari": [
